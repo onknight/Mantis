@@ -375,6 +375,243 @@ function mantisCivitaiDownload(model, versionId, button) {
     }, model.name, true, null, model);
 }
 
+// ---------------- Model update checks ----------------
+
+/** Folder (inside each model type's folder) where the one previous version of an updated model is kept. */
+const mantisBackupFolder = 'Mantis_Backups';
+
+/** Wraps a Mantis API call as a promise. */
+function mantisApi(name, data) {
+    return new Promise((resolve, reject) => {
+        genericRequest(name, data, resolve, 0, reject);
+    });
+}
+
+/** Lists all local models of one type (eg 'Stable-Diffusion' or 'LoRA'). */
+async function mantisListLocalModels(subtype) {
+    let data = await mantisApi('ListModels', { 'path': '', 'depth': 20, 'subtype': subtype, 'allowRemote': false });
+    return data.files || [];
+}
+
+/** Model name without its file extension, eg 'Folder/model'. */
+function mantisNoExt(name) {
+    let dot = name.lastIndexOf('.');
+    let slash = name.lastIndexOf('/');
+    return dot > slash ? name.substring(0, dot) : name;
+}
+
+/** Re-scans the model folders, then calls back. */
+function mantisRefreshModels() {
+    return new Promise(resolve => {
+        let finished = false;
+        let finish = () => {
+            if (!finished) {
+                finished = true;
+                resolve();
+            }
+        };
+        refreshParameterValues(true, null, finish);
+        setTimeout(finish, 15000); // don't wait forever if the refresh has nothing to report
+    });
+}
+
+/** Checks every Civitai-downloaded checkpoint and LoRA for a newer version, and lists backups that can be reverted. */
+async function mantisCheckForUpdates() {
+    let panel = getRequiredElementById('mantis_updates');
+    let button = getRequiredElementById('mantis_update_check_button');
+    panel.style.display = '';
+    panel.innerHTML = '<div class="mantis-updates-title">Checking your models for updates...</div>';
+    button.disabled = true;
+    let showPaid = getRequiredElementById('mantis_civitai_show_paid').checked;
+    let updates = [];
+    let backups = [];
+    try {
+        let byCivitaiId = {};
+        for (let subtype of ['Stable-Diffusion', 'LoRA']) {
+            for (let file of await mantisListLocalModels(subtype)) {
+                if (file.name.startsWith(`${mantisBackupFolder}/`)) {
+                    backups.push({ subtype: subtype, file: file });
+                    continue;
+                }
+                let url = getCivitUrlGuessFor(file);
+                if (!url) {
+                    continue;
+                }
+                let [id, versId] = modelDownloader.parseCivitaiUrl(url);
+                if (!id || !versId) {
+                    continue;
+                }
+                (byCivitaiId[id] = byCivitaiId[id] || []).push({ subtype: subtype, file: file, versId: `${versId}` });
+            }
+        }
+        let ids = Object.keys(byCivitaiId);
+        let done = 0;
+        let worker = async () => {
+            while (ids.length > 0) {
+                let id = ids.shift();
+                try {
+                    let data = await mantisApi('ForwardMetadataRequest', { 'url': `https://civitai.red/api/v1/models/${id}` });
+                    let model = data.response;
+                    if (model && model.modelVersions) {
+                        let usable = model.modelVersions.filter(v => mantisCivitaiIsDownloadable(v) && (showPaid || mantisCivitaiIsFree(v)));
+                        let newest = usable[0];
+                        for (let local of byCivitaiId[id]) {
+                            let localIndex = model.modelVersions.findIndex(v => `${v.id}` == local.versId);
+                            let newestIndex = newest ? model.modelVersions.indexOf(newest) : -1;
+                            if (newest && `${newest.id}` != local.versId && (localIndex == -1 || newestIndex < localIndex)) {
+                                let current = localIndex == -1 ? null : model.modelVersions[localIndex];
+                                updates.push({ ...local, model: model, newest: newest, currentName: current ? current.name : 'older version' });
+                            }
+                        }
+                    }
+                }
+                catch (e) {
+                    console.log(`Mantis update check failed for Civitai model ${id}: ${e}`);
+                }
+                done++;
+                panel.querySelector('.mantis-updates-title').innerText = `Checking your models for updates... ${done} checked`;
+            }
+        };
+        await Promise.all([worker(), worker(), worker()]);
+    }
+    catch (e) {
+        panel.innerHTML = `<div class="mantis-updates-title">Could not check for updates: ${escapeHtml(`${e}`)}</div>`;
+        button.disabled = false;
+        return;
+    }
+    button.disabled = false;
+    mantisShowUpdates(updates, backups);
+}
+
+/** Shows the list of available updates and revertable backups. */
+function mantisShowUpdates(updates, backups) {
+    let panel = getRequiredElementById('mantis_updates');
+    panel.innerHTML = '';
+    let title = createDiv(null, 'mantis-updates-title');
+    title.innerText = updates.length == 0 ? 'All your Civitai models are up to date.' : `${updates.length} update${updates.length == 1 ? '' : 's'} available`;
+    panel.appendChild(title);
+    for (let update of updates) {
+        let row = createDiv(null, 'mantis-update-row');
+        let name = mantisNoExt(update.file.name);
+        row.innerHTML = `<span class="mantis-update-badge">UPDATE</span>
+            <span class="mantis-update-name">${escapeHtml(name)}</span>
+            <span class="mantis-update-versions">${escapeHtml(update.currentName)} &rarr; ${escapeHtml(update.newest.name)}</span>
+            <button class="basic-button mantis-civitai-download">Update</button>
+            <span class="mantis-update-status"></span>`;
+        row.querySelector('button').addEventListener('click', (e) => mantisDoUpdate(update, row, e.target));
+        panel.appendChild(row);
+    }
+    if (backups.length > 0) {
+        let backupTitle = createDiv(null, 'mantis-updates-title');
+        backupTitle.innerText = 'Previous versions you can go back to';
+        panel.appendChild(backupTitle);
+        for (let backup of backups) {
+            let row = createDiv(null, 'mantis-update-row');
+            let name = mantisNoExt(backup.file.name.substring(mantisBackupFolder.length + 1));
+            row.innerHTML = `<span class="mantis-update-name">${escapeHtml(name)}</span>
+                <span class="mantis-update-versions">${backup.subtype == 'LoRA' ? 'LoRA' : 'Checkpoint'} backup</span>
+                <button class="basic-button">Revert</button>
+                <span class="mantis-update-status"></span>`;
+            row.querySelector('button').addEventListener('click', (e) => mantisDoRevert(backup, row, e.target));
+            panel.appendChild(row);
+        }
+    }
+}
+
+/** Downloads a model through Mantis, reporting progress. Resolves when done, rejects on error. */
+function mantisDownloadModel(url, type, name, metadata, onProgress) {
+    return new Promise((resolve, reject) => {
+        makeWSRequest('DoModelDownloadWS', { 'url': url, 'type': type, 'name': name, 'metadata': metadata }, data => {
+            if (data.overall_percent) {
+                onProgress(data.current_percent || data.overall_percent);
+            }
+            else if (data.success) {
+                resolve();
+            }
+        }, 0, e => reject(e));
+    });
+}
+
+/** Updates one model: keeps the old file as the single backup, then downloads the new version in its place. */
+async function mantisDoUpdate(update, row, button) {
+    let status = row.querySelector('.mantis-update-status');
+    let name = mantisNoExt(update.file.name);
+    let backupName = `${mantisBackupFolder}/${name}`;
+    let subtype = update.subtype;
+    button.disabled = true;
+    try {
+        status.innerText = 'Getting details...';
+        let meta = await new Promise((resolve, reject) => {
+            modelDownloader.getCivitaiMetadata(`${update.model.id}`, `${update.newest.id}`, (rawData, rawVersion, metadata, modelType, downloadUrl, img, imgs, errMsg) => {
+                if (!rawData || errMsg) {
+                    reject(errMsg || 'Could not get the new version details from Civitai.');
+                    return;
+                }
+                resolve({ metadata: metadata, downloadUrl: downloadUrl });
+            }, update.model.name, true, null, update.model);
+        });
+        status.innerText = 'Backing up the old version...';
+        await mantisRefreshModels();
+        let existingBackups = await mantisListLocalModels(subtype);
+        let oldBackup = existingBackups.find(f => mantisNoExt(f.name) == backupName);
+        if (oldBackup) {
+            await mantisApi('DeleteModel', { 'modelName': oldBackup.name, 'subtype': subtype });
+        }
+        await mantisApi('RenameModel', { 'oldName': update.file.name, 'newName': backupName, 'subtype': subtype });
+        status.innerText = 'Downloading the new version...';
+        try {
+            await mantisDownloadModel(meta.downloadUrl, subtype, name, JSON.stringify(meta.metadata), (pct) => {
+                status.innerText = `Downloading... ${roundToStr(pct * 100, 1)}%`;
+            });
+        }
+        catch (e) {
+            status.innerText = 'Download failed, putting the old version back...';
+            await mantisRefreshModels();
+            let list = await mantisListLocalModels(subtype);
+            let backup = list.find(f => mantisNoExt(f.name) == backupName);
+            if (backup) {
+                await mantisApi('RenameModel', { 'oldName': backup.name, 'newName': name, 'subtype': subtype });
+            }
+            throw e;
+        }
+        await mantisRefreshModels();
+        status.innerText = 'Updated! The old version is saved as a backup.';
+        button.innerText = 'Done';
+    }
+    catch (e) {
+        status.innerText = `Update failed: ${e}`;
+        button.disabled = false;
+    }
+}
+
+/** Puts a backup back: removes the current version and restores the previous one. */
+async function mantisDoRevert(backup, row, button) {
+    let status = row.querySelector('.mantis-update-status');
+    let name = mantisNoExt(backup.file.name.substring(mantisBackupFolder.length + 1));
+    let subtype = backup.subtype;
+    if (!confirm(`Go back to the previous version of ${name}?\nThe newer version will be deleted.`)) {
+        return;
+    }
+    button.disabled = true;
+    try {
+        status.innerText = 'Reverting...';
+        await mantisRefreshModels();
+        let list = await mantisListLocalModels(subtype);
+        let current = list.find(f => mantisNoExt(f.name) == name);
+        if (current) {
+            await mantisApi('DeleteModel', { 'modelName': current.name, 'subtype': subtype });
+        }
+        await mantisApi('RenameModel', { 'oldName': backup.file.name, 'newName': name, 'subtype': subtype });
+        await mantisRefreshModels();
+        status.innerText = 'Reverted to the previous version.';
+        button.innerText = 'Done';
+    }
+    catch (e) {
+        status.innerText = `Revert failed: ${e}`;
+        button.disabled = false;
+    }
+}
+
 // ---------------- Restart ----------------
 
 /** Restarts Mantis, then reloads this page once it's back up. */

@@ -44,9 +44,11 @@
                 </select>
                 <input type="text" id="mantis_civitai_search" placeholder="Search Civitai..." autocomplete="off">
                 <button class="basic-button mantis-civitai-search-button" onclick="mantisCivitaiSearch()">Search</button>
+                <button class="basic-button" id="mantis_update_check_button" onclick="mantisCheckForUpdates()" title="Checks your Civitai models for newer versions">Check for Updates</button>
                 <label class="mantis-civitai-paid-toggle" title="Also show models that cost Buzz to download"><input type="checkbox" id="mantis_civitai_show_paid" autocomplete="off"> Show paid models</label>
                 <span class="mantis-civitai-status" id="mantis_civitai_status"></span>
             </div>
+            <div class="mantis-updates" id="mantis_updates" style="display:none"></div>
             <div class="mantis-civitai-downloads" id="mantis_civitai_downloads"></div>
             <div class="mantis-civitai-grid" id="mantis_civitai_grid"></div>
             <div class="mantis-civitai-more-wrap"><button class="basic-button" id="mantis_civitai_more" onclick="mantisCivitaiMore()" style="display:none">Load More</button></div>

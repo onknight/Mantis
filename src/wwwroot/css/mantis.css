@@ -169,3 +169,39 @@
     opacity: 0;
     pointer-events: none;
 }
+
+/* Model update checks */
+.mantis-updates {
+    border: 1px solid var(--light-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: var(--background-panel);
+}
+.mantis-updates-title {
+    font-weight: bold;
+    margin: 4px 0 8px;
+}
+.mantis-update-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-top: 1px solid var(--light-border);
+}
+.mantis-update-badge {
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background: #00D2FF;
+    color: #0B1116;
+}
+.mantis-update-name {
+    font-weight: bold;
+}
+.mantis-update-versions,
+.mantis-update-status {
+    color: var(--text-soft);
+}

@@ -1,6 +1,45 @@
 <p align="center">
   <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
+</p><p align="center">
+  <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
 </p>
+
+# Mantis (Forked From SwarmUI)
+
+## Why I Built Mantis
+
+I love SwarmUI, but there were a few friction points in my day-to-day workflow that I wanted to solve directly inside the UI. I got tired of constantly jumping out to a separate file editor, and I wanted a built-in model browser where I could actually find and download models without leaving the app—so I built those right in. I also stripped out the features and clutter I didn't use to create something more **slimmed down, compact, and fierce**.
+
+Mantis runs completely isolated from any existing legacy SwarmUI installation, so you can experiment, tweak, and generate without risking your stable setup.
+
+## Screenshots
+
+### Start / Splash Screen
+![Start Splash Screen](https://github.com/onknight/Mantis/raw/master/start%20Splash%20Screen.jpg)
+
+### Generate
+![Mantis Generate](https://github.com/onknight/Mantis/raw/master/Mantis.Generated%20.png)
+
+### Edit
+![Mantis Edit](https://github.com/onknight/Mantis/raw/master/Mantis%20Edit%20.png)
+
+### Finished Output
+![Finished](https://github.com/onknight/Mantis/raw/master/Finished.png)
+
+### Utilities & Civitai Browser
+![Utilities](https://github.com/onknight/Mantis/raw/master/Utilities.png)
+
+### Server Info
+![Server](https://github.com/onknight/Mantis/raw/master/Server.png)
+
+### User Settings
+![User Settings](https://github.com/onknight/Mantis/raw/master/user.png)
+
+# Getting Started
+
+- Follow the install instructions on the page.
+- After you submit, be patient—some of the install processing takes a few minutes (downloading models, etc.).
+- See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there
 
 # Mantis (Forked From SwarmUI)
 

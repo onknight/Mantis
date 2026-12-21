@@ -10,7 +10,7 @@
 function mantisHideComfyWorkflowTab() {
     let button = document.getElementById('maintab_comfyworkflow');
     if (button && button.parentElement) {
-        button.parentElement.style.display = 'none';
+        button.parentElement.classList.add('mantis-hidden');
     }
 }
 
@@ -364,7 +364,14 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let id of ['mantis_civitai_type', 'mantis_civitai_base', 'mantis_civitai_sort']) {
         let elem = document.getElementById(id);
         if (elem) {
-            elem.addEventListener('change', () => mantisCivitaiSearch());
+            let saved = localStorage.getItem(`mantis_${id}`);
+            if (saved != null && [...elem.options].some(o => o.value == saved)) {
+                elem.value = saved;
+            }
+            elem.addEventListener('change', () => {
+                localStorage.setItem(`mantis_${id}`, elem.value);
+                mantisCivitaiSearch();
+            });
         }
     }
     let finishedButton = document.getElementById('mantisfinishedtabbutton');

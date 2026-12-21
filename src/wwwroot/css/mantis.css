@@ -113,3 +113,8 @@
     text-align: center;
     margin: 16px 0 30px;
 }
+
+/* Tabs Mantis doesn't use. !important so Swarm's permission code can't re-show them. */
+.mantis-hidden {
+    display: none !important;
+}

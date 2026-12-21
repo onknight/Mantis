@@ -4,19 +4,19 @@
     <li class="nav-item" role="presentation">
         <a class="nav-link active translate" data-bs-toggle="tab" href="#Utilities-Info-Tab" aria-selected="true" role="tab">Info</a>
     </li>
-    <li class="nav-item" role="presentation" data-requiredpermission="use_tokenizer">
+    <li class="nav-item mantis-hidden" role="presentation" data-requiredpermission="use_tokenizer">
         <a class="nav-link translate" data-bs-toggle="tab" id="cliptokentabbutton" href="#Utilities-CLIP-Token-Tab" aria-selected="false" tabindex="-1" role="tab">CLIP Tokenization</a>
     </li>
-    <li class="nav-item" role="presentation" data-requiredpermission="pickle2safetensors">
+    <li class="nav-item mantis-hidden" role="presentation" data-requiredpermission="pickle2safetensors">
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-Pickle2Safetensor-Tab" aria-selected="false" tabindex="-1" role="tab">Pickle To Safetensors</a>
     </li>
-    <li class="nav-item" role="presentation" data-requiredpermission="extra_loras">
+    <li class="nav-item mantis-hidden" role="presentation" data-requiredpermission="extra_loras">
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-LoraExtractor-Tab" id="loraextractortabbutton" aria-selected="false" tabindex="-1" role="tab">LoRA Extractor</a>
     </li>
     <li class="nav-item" role="presentation" data-requiredpermission="download_models">
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-Civitai-Tab" id="mantiscivitaitabbutton" aria-selected="false" tabindex="-1" role="tab">Civitai</a>
     </li>
-    <li class="nav-item" role="presentation" data-requiredpermission="download_models" style="display:none"> @* Mantis: replaced by the Civitai browser *@
+    <li class="nav-item mantis-hidden" role="presentation" data-requiredpermission="download_models"> @* Mantis: replaced by the Civitai browser *@
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-ModelDownloader-Tab" id="modeldownloadertabbutton" aria-selected="false" tabindex="-1" role="tab">Model Downloader</a>
     </li>
 </ul>
@@ -24,11 +24,11 @@
     <div class="tab-pane" id="Utilities-Civitai-Tab" role="tabpanel">
         <div class="mantis-civitai">
             <div class="mantis-civitai-bar">
-                <select id="mantis_civitai_type" title="Kind of model">
+                <select autocomplete="off" id="mantis_civitai_type" title="Kind of model">
                     <option value="Checkpoint">Checkpoints</option>
                     <option value="LORA">LoRAs</option>
                 </select>
-                <select id="mantis_civitai_base" title="Base model">
+                <select autocomplete="off" id="mantis_civitai_base" title="Base model">
                     <option value="">All bases</option>
                     <option value="Illustrious">Illustrious</option>
                     <option value="Pony">Pony</option>
@@ -37,7 +37,7 @@
                     <option value="SD 1.5">SD 1.5</option>
                     <option value="Flux.1 D">Flux</option>
                 </select>
-                <select id="mantis_civitai_sort" title="Sort order">
+                <select autocomplete="off" id="mantis_civitai_sort" title="Sort order">
                     <option value="Newest">Newest</option>
                     <option value="Most Downloaded">Most Downloaded</option>
                     <option value="Highest Rated">Highest Rated</option>

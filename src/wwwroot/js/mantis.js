@@ -229,7 +229,11 @@ function mantisCivitaiLoad(url) {
         let items = response.items || [];
         let grid = getRequiredElementById('mantis_civitai_grid');
         for (let model of items) {
-            if (!model.modelVersions || model.modelVersions.length == 0 || mantisCivitaiModels[model.id]) {
+            if (!model.modelVersions || mantisCivitaiModels[model.id]) {
+                continue;
+            }
+            model.modelVersions = model.modelVersions.filter(v => mantisCivitaiIsFree(v));
+            if (model.modelVersions.length == 0 || (model.availability && model.availability != 'Public')) {
                 continue;
             }
             mantisCivitaiModels[model.id] = model;
@@ -237,13 +241,31 @@ function mantisCivitaiLoad(url) {
         }
         mantisCivitaiNextPage = response.metadata ? response.metadata.nextPage : null;
         more.style.display = mantisCivitaiNextPage ? '' : 'none';
-        status.innerText = grid.children.length == 0 ? 'Nothing found. Try other filters.' : '';
+        status.innerText = grid.children.length == 0 ? (mantisCivitaiNextPage ? 'Only paid models on this page. Try Load More or other filters.' : 'Nothing found. Try other filters.') : '';
     }, 0, e => {
         if (searchId != mantisCivitaiSearchId) {
             return;
         }
         status.innerText = `Could not reach Civitai: ${e}`;
     });
+}
+
+/** True if a model version is free to download now (not paid early access). */
+function mantisCivitaiIsFree(version) {
+    if (version.availability && version.availability != 'Public') {
+        return false;
+    }
+    let ends = version.earlyAccessEndsAt || version.earlyAccessDeadline;
+    if (ends && new Date(ends) > new Date()) {
+        return false;
+    }
+    if (version.earlyAccessConfig && version.earlyAccessConfig.chargeForDownload) {
+        let until = version.earlyAccessConfig.timeframeEndsAt || ends;
+        if (!until || new Date(until) > new Date()) {
+            return false;
+        }
+    }
+    return true;
 }
 
 /** Picks the first still image of a model version, for the card picture. */

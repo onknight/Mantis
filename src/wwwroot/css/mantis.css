@@ -1,0 +1,115 @@
+/* Mantis layout styles (colours come from the theme). */
+
+/* Edit tab toolbar */
+.mantis-edit-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 46px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--light-border);
+}
+.mantis-edit-toolbar .basic-button {
+    padding: 4px 14px;
+}
+.mantis-edit-hint {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+}
+
+/* Civitai browser */
+.mantis-civitai {
+    padding: 10px 14px;
+}
+.mantis-civitai-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.mantis-civitai-bar select,
+.mantis-civitai-bar input {
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+.mantis-civitai-bar input {
+    min-width: 260px;
+    flex: 1 1 260px;
+    max-width: 480px;
+}
+.mantis-civitai-status {
+    color: var(--text-soft);
+}
+.mantis-civitai-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.mantis-civitai-downloads .active-model-download-card {
+    width: 260px;
+}
+.mantis-civitai-downloads .card-img-top {
+    max-height: 160px;
+    object-fit: cover;
+}
+.mantis-civitai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+}
+.mantis-civitai-card {
+    background: var(--background-panel);
+    border: 1px solid var(--light-border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.mantis-civitai-picture {
+    height: 300px;
+    background: var(--background-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-soft);
+}
+.mantis-civitai-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.mantis-civitai-info {
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mantis-civitai-name {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mantis-civitai-meta {
+    color: var(--text-soft);
+    font-size: 0.85rem;
+}
+.mantis-civitai-version {
+    width: 100%;
+    padding: 3px 6px;
+    border-radius: 6px;
+}
+.mantis-civitai-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.mantis-civitai-link {
+    font-size: 0.85rem;
+}
+.mantis-civitai-more-wrap {
+    text-align: center;
+    margin: 16px 0 30px;
+}

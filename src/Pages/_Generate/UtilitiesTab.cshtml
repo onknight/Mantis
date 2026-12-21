@@ -14,10 +14,43 @@
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-LoraExtractor-Tab" id="loraextractortabbutton" aria-selected="false" tabindex="-1" role="tab">LoRA Extractor</a>
     </li>
     <li class="nav-item" role="presentation" data-requiredpermission="download_models">
+        <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-Civitai-Tab" id="mantiscivitaitabbutton" aria-selected="false" tabindex="-1" role="tab">Civitai</a>
+    </li>
+    <li class="nav-item" role="presentation" data-requiredpermission="download_models" style="display:none"> @* Mantis: replaced by the Civitai browser *@
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-ModelDownloader-Tab" id="modeldownloadertabbutton" aria-selected="false" tabindex="-1" role="tab">Model Downloader</a>
     </li>
 </ul>
 <div class="tab-content scroll-within-tab">
+    <div class="tab-pane" id="Utilities-Civitai-Tab" role="tabpanel">
+        <div class="mantis-civitai">
+            <div class="mantis-civitai-bar">
+                <select id="mantis_civitai_type" title="Kind of model">
+                    <option value="Checkpoint">Checkpoints</option>
+                    <option value="LORA">LoRAs</option>
+                </select>
+                <select id="mantis_civitai_base" title="Base model">
+                    <option value="">All bases</option>
+                    <option value="Illustrious">Illustrious</option>
+                    <option value="Pony">Pony</option>
+                    <option value="SDXL 1.0">SDXL</option>
+                    <option value="NoobAI">NoobAI</option>
+                    <option value="SD 1.5">SD 1.5</option>
+                    <option value="Flux.1 D">Flux</option>
+                </select>
+                <select id="mantis_civitai_sort" title="Sort order">
+                    <option value="Newest">Newest</option>
+                    <option value="Most Downloaded">Most Downloaded</option>
+                    <option value="Highest Rated">Highest Rated</option>
+                </select>
+                <input type="text" id="mantis_civitai_search" placeholder="Search Civitai..." autocomplete="off">
+                <button class="basic-button mantis-civitai-search-button" onclick="mantisCivitaiSearch()">Search</button>
+                <span class="mantis-civitai-status" id="mantis_civitai_status"></span>
+            </div>
+            <div class="mantis-civitai-downloads" id="mantis_civitai_downloads"></div>
+            <div class="mantis-civitai-grid" id="mantis_civitai_grid"></div>
+            <div class="mantis-civitai-more-wrap"><button class="basic-button" id="mantis_civitai_more" onclick="mantisCivitaiMore()" style="display:none">Load More</button></div>
+        </div>
+    </div>
     <div class="tab-pane show active" id="Utilities-Info-Tab" role="tabpanel">
         <div class="card border-secondary mb-3 card-center-container">
             <div class="card-header">Utilities</div>

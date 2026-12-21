@@ -174,6 +174,139 @@ function mantisClosePicture() {
     editor.Layers.reset_layers(true);
 }
 
+// ---------------- Civitai browser ----------------
+
+/** The models currently shown, by Civitai model id. */
+let mantisCivitaiModels = {};
+/** Address of the next page of results, if there is one. */
+let mantisCivitaiNextPage = null;
+/** Counts searches, so an old slow answer can't overwrite a newer one. */
+let mantisCivitaiSearchId = 0;
+
+/** Builds the Civitai search address from the pull-downs and search box. */
+function mantisCivitaiBuildUrl() {
+    let params = new URLSearchParams();
+    params.set('limit', '24');
+    params.set('types', getRequiredElementById('mantis_civitai_type').value);
+    params.set('sort', getRequiredElementById('mantis_civitai_sort').value);
+    let base = getRequiredElementById('mantis_civitai_base').value;
+    if (base) {
+        params.set('baseModels', base);
+    }
+    let query = getRequiredElementById('mantis_civitai_search').value.trim();
+    if (query) {
+        params.set('query', query);
+    }
+    return `https://civitai.red/api/v1/models?${params.toString()}`;
+}
+
+/** Runs a fresh search. */
+function mantisCivitaiSearch() {
+    getRequiredElementById('mantis_civitai_grid').innerHTML = '';
+    mantisCivitaiModels = {};
+    mantisCivitaiLoad(mantisCivitaiBuildUrl());
+}
+
+/** Loads the next page of results. */
+function mantisCivitaiMore() {
+    if (mantisCivitaiNextPage) {
+        mantisCivitaiLoad(mantisCivitaiNextPage);
+    }
+}
+
+/** Fetches one page of results through Mantis (which talks to Civitai for us) and adds the cards. */
+function mantisCivitaiLoad(url) {
+    let searchId = ++mantisCivitaiSearchId;
+    let status = getRequiredElementById('mantis_civitai_status');
+    let more = getRequiredElementById('mantis_civitai_more');
+    status.innerText = 'Searching Civitai...';
+    more.style.display = 'none';
+    genericRequest('ForwardMetadataRequest', { 'url': url }, data => {
+        if (searchId != mantisCivitaiSearchId) {
+            return;
+        }
+        let response = data.response || {};
+        let items = response.items || [];
+        let grid = getRequiredElementById('mantis_civitai_grid');
+        for (let model of items) {
+            if (!model.modelVersions || model.modelVersions.length == 0 || mantisCivitaiModels[model.id]) {
+                continue;
+            }
+            mantisCivitaiModels[model.id] = model;
+            grid.appendChild(mantisCivitaiCard(model));
+        }
+        mantisCivitaiNextPage = response.metadata ? response.metadata.nextPage : null;
+        more.style.display = mantisCivitaiNextPage ? '' : 'none';
+        status.innerText = grid.children.length == 0 ? 'Nothing found. Try other filters.' : '';
+    }, 0, e => {
+        if (searchId != mantisCivitaiSearchId) {
+            return;
+        }
+        status.innerText = `Could not reach Civitai: ${e}`;
+    });
+}
+
+/** Picks the first still image of a model version, for the card picture. */
+function mantisCivitaiPicture(version) {
+    let images = (version.images || []).filter(i => i.type == 'image' || !i.type);
+    return images.length > 0 ? images[0].url : null;
+}
+
+/** Makes one model card: picture, name, maker, version pick, and a Download button. */
+function mantisCivitaiCard(model) {
+    let card = createDiv(null, 'mantis-civitai-card');
+    let firstVersion = model.modelVersions[0];
+    let picture = mantisCivitaiPicture(firstVersion);
+    let downloads = model.stats && model.stats.downloadCount ? model.stats.downloadCount.toLocaleString() : '0';
+    let versionOptions = model.modelVersions.map(v => `<option value="${v.id}">${escapeHtml(v.name)} (${escapeHtml(v.baseModel || '?')})</option>`).join('');
+    card.innerHTML = `
+        <div class="mantis-civitai-picture">${picture ? `<img loading="lazy" src="${escapeHtmlNoBr(picture)}" alt="">` : '<span>No picture</span>'}</div>
+        <div class="mantis-civitai-info">
+            <div class="mantis-civitai-name" title="${escapeHtmlNoBr(model.name)}">${escapeHtml(model.name)}</div>
+            <div class="mantis-civitai-meta">${escapeHtml(model.creator ? model.creator.username : '')} &middot; ${downloads} downloads</div>
+            <select class="mantis-civitai-version">${versionOptions}</select>
+            <div class="mantis-civitai-actions">
+                <button class="basic-button mantis-civitai-download">Download</button>
+                <a class="mantis-civitai-link" href="https://civitai.red/models/${model.id}" target="_blank" rel="noreferrer noopener">View on Civitai</a>
+            </div>
+        </div>`;
+    let select = card.querySelector('.mantis-civitai-version');
+    let img = card.querySelector('.mantis-civitai-picture img');
+    select.addEventListener('change', () => {
+        let version = model.modelVersions.find(v => `${v.id}` == select.value);
+        let pic = version ? mantisCivitaiPicture(version) : null;
+        if (img && pic) {
+            img.src = pic;
+        }
+    });
+    card.querySelector('.mantis-civitai-download').addEventListener('click', (e) => {
+        mantisCivitaiDownload(model, select.value, e.target);
+    });
+    return card;
+}
+
+/** Downloads the chosen version into the right model folder, with its picture and details. */
+function mantisCivitaiDownload(model, versionId, button) {
+    button.disabled = true;
+    button.innerText = 'Getting details...';
+    modelDownloader.getCivitaiMetadata(`${model.id}`, `${versionId}`, (rawData, rawVersion, metadata, modelType, downloadUrl, img, imgs, errMsg) => {
+        button.disabled = false;
+        button.innerText = 'Download';
+        if (!rawData || errMsg) {
+            showError(errMsg || 'Could not get the details for that model from Civitai.');
+            return;
+        }
+        if (!modelType) {
+            showError(`Mantis doesn't know where to put this kind of model (${rawData.type}).`);
+            return;
+        }
+        let name = `${rawData.name}_${rawVersion.name}`.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+        let fakeDownloader = { activeZone: getRequiredElementById('mantis_civitai_downloads') };
+        let download = new ActiveModelDownload(fakeDownloader, name, downloadUrl, img, modelType, JSON.stringify(metadata));
+        download.download();
+    }, model.name, true, null, model);
+}
+
 // ---------------- Restart ----------------
 
 /** Restarts Mantis, then reloads this page once it's back up. */
@@ -211,6 +344,28 @@ document.addEventListener('DOMContentLoaded', () => {
     let tabButton = document.getElementById('mantisedittabbutton');
     if (tabButton) {
         tabButton.addEventListener('shown.bs.tab', () => mantisEnsureEditor());
+    }
+    let civitaiButton = document.getElementById('mantiscivitaitabbutton');
+    if (civitaiButton) {
+        civitaiButton.addEventListener('shown.bs.tab', () => {
+            if (getRequiredElementById('mantis_civitai_grid').children.length == 0) {
+                mantisCivitaiSearch();
+            }
+        });
+    }
+    let civitaiSearchBox = document.getElementById('mantis_civitai_search');
+    if (civitaiSearchBox) {
+        civitaiSearchBox.addEventListener('keydown', (e) => {
+            if (e.key == 'Enter') {
+                mantisCivitaiSearch();
+            }
+        });
+    }
+    for (let id of ['mantis_civitai_type', 'mantis_civitai_base', 'mantis_civitai_sort']) {
+        let elem = document.getElementById(id);
+        if (elem) {
+            elem.addEventListener('change', () => mantisCivitaiSearch());
+        }
     }
     let finishedButton = document.getElementById('mantisfinishedtabbutton');
     if (finishedButton) {

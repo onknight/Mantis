@@ -1,3 +1,8 @@
+
+<p align="center">
+  <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
+</p>
+
 # Mantis (Forked From SwarmUI)
 
 - Follow the install instructions on the page.
@@ -14,7 +19,7 @@
 - Current version targets .NET 8, but a future version will target .NET 10, so install both:
   - Install DotNET 8 SDK from https://dotnet.microsoft.com/en-us/download/dotnet/8.0 (Make sure to get the SDK x64 for Windows)
   - Install DotNET 10 SDK from https://dotnet.microsoft.com/en-us/download/dotnet/10.0 (Make sure to get the SDK x64 for Windows)
-- Open a terminal to the folder you want Mantis in and run `git clone <YOUR-MANTIS-REPO-URL>`
+- Open a terminal to the folder you want Mantis in and run `git clone https://github.com/onknight/Mantis`
 - Open the folder and run `launch-windows.bat`
 
 # Installing on Linux
@@ -41,8 +46,8 @@
 ### Linux Manual Install
 
 - Run shell commands:
-  - `git clone <YOUR-MANTIS-REPO-URL>`
-  - `cd Mantis` *(or your repo folder name)*
+  - `git clone https://github.com/onknight/Mantis`
+  - `cd Mantis`
 - Current version targets .NET 8, but a future version will target .NET 10, so install both:
   - You can run shell command `./launchtools/linux-dotnet-install.sh`, or separately follow the instructions at:
     - <https://dotnet.microsoft.com/en-us/download/dotnet/8.0> and also <https://dotnet.microsoft.com/en-us/download/dotnet/10.0> (you need `dotnet-sdk-8.0`/`dotnet-sdk-10.0`, as that includes all relevant sub-packages)
@@ -71,33 +76,4 @@
 - If you don't have Python, install it: `brew install python@3.11` and `brew install virtualenv`
   - Python 3.11, 3.12, 3.10 are all fine. 3.13 might work. Do not use 3.14 or later.
 - Change the directory (`cd`) to the folder where you want to install Mantis.
-- Clone the Mantis GitHub repository: `git clone <YOUR-MANTIS-REPO-URL>`.
-- `cd Mantis` and run the installation script: `./launch-macos.sh`.
-- Wait for the web browser to open, and follow the install instructions on-page.
-- See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there.
-
-# Installing With Docker
-
-See [Docs/Docker.md](/docs/Docker.md) for detailed instructions on using Mantis in Docker.
-
-# Documentation
-
-See [the documentation folder](/docs/README.md).
-
-# Motivations
-
-Mantis is a custom fork of **SwarmUI** designed to offer a streamlined, tailored local AI workflow—including isolated operation from legacy SwarmUI installs, simplified Civitai browsing/utilities, and direct memory management controls—while retaining SwarmUI's core power.
-
-The original "Swarm" name is in reference to the key function of the upstream UI: enabling a 'swarm' of GPUs to all generate images for the same user at once (especially for large grid generations).
-
-See [the motivations document](/docs/Motivations.md) for the upstream motivations on technical choices.
-
-# Legal
-
-This project (forked from SwarmUI):
-- embeds a copy of [7-zip](https://7-zip.org/download.html) (LGPL).
-- has the ability to auto-install [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (GPL).
-- has the option to use as a backend [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) (AGPL).
-- can automatically install [christophschuhmann/improved-aesthetic-predictor](https://github.com/christophschuhmann/improved-aesthetic-predictor) (Apache2) and [yuvalkirstain/PickScore](https://github.com/yuvalkirstain/PickScore) (MIT).
-- can automatically install [git-for-windows](https://git-for-windows.com/) (GPLv2).
-- can automatically install MIT/BSD/Apache2/PythonSoftwareFoundation pip packages: [spandrel](https://pypi.org/project/spandrel/), [dill](https://pypi.org/project/dill/), [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/), [opencv-python-headless](https://pypi.org/project/opencv-python-headless/), [matplotlib](https://pypi.org/project/matplotlib/), [rembg](https://pypi.org/project/rembg/), [kornia](https://pypi.org/project/kornia/), [Cython](https://pypi.org/project/Cython/)
+- Clone the Mantis GitHub repository: `git clone

@@ -205,3 +205,19 @@
 .mantis-update-status {
     color: var(--text-soft);
 }
+
+/* Mantis logo in the empty image area on the Generate tab */
+.welcome_message:has(.mantis-idle-logo) {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mantis-idle-logo {
+    max-height: 90%;
+    max-width: 90%;
+    object-fit: contain;
+    border-radius: 12px;
+    opacity: 0.92;
+    box-shadow: 0 0 30px rgba(0, 230, 118, 0.18);
+}

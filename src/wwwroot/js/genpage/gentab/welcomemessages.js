@@ -26,7 +26,9 @@ function automaticWelcomeMessage(override = null) {
     if (div.innerHTML.trim() != '') {
         return;
     }
-    return; // Mantis: no welcome message
+    // Mantis: no welcome text, just the Mantis logo while nothing is showing
+    div.innerHTML = '<img class="mantis-idle-logo" src="imgs/mantis_splash.jpg" alt="Mantis">';
+    return;
     let prefix = `Welcome to <b>${getRequiredElementById('version_display').innerText} - ${window.instanceTitle}</b>!\n${extraWelcomeHtml}`;
     let curModelElem = getRequiredElementById('current_model');
     if (!curModelElem.value) {

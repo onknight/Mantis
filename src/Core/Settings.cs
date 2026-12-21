@@ -42,8 +42,8 @@ public class Settings : AutoConfiguration
     [ConfigComment("Ratelimit, in milliseconds, between Nvidia GPU status queries. Default is 1000 ms (1 second).")]
     public long NvidiaQueryRateLimitMS = 1000;
 
-    [ConfigComment("How to launch the UI. If 'none', just quietly launch.\nIf 'web', launch your web-browser to the page.\nIf 'install', launch to the install page through browser or app depending on context.\nIf 'app', launch the UI as a desktop application.")]
-    [ManualSettingsOptions(Impl = null, Vals = ["none", "web", "install", "app"])]
+    [ConfigComment("How to launch the UI. If 'none', just quietly launch.\nIf 'web', launch your web-browser to the page.\nIf 'firefox', open the page in Firefox (Mantis), or the default browser if Firefox isn't found.\nIf 'install', launch to the install page through browser or app depending on context.\nIf 'app', launch the UI as a desktop application.")]
+    [ManualSettingsOptions(Impl = null, Vals = ["none", "web", "firefox", "install", "app"])]
     public string LaunchMode = "install";
 
     [ConfigComment("If set true, some additional debugging data will be attached where relevant, such as in image metadata.")]

@@ -49,6 +49,19 @@
     }
 </script>
 
+<div id="mantis_splash" class="mantis-splash"><img src="imgs/mantis_splash.jpg" alt="Mantis"></div>
+<script>
+    // Mantis: show the splash once per browser tab, not on every refresh.
+    try {
+        if (sessionStorage.getItem('mantis_splash_shown')) {
+            document.getElementById('mantis_splash').remove();
+        }
+        else {
+            sessionStorage.setItem('mantis_splash_shown', '1');
+        }
+    }
+    catch (e) { }
+</script>
 <ul class="nav nav-tabs" role="tablist" id="toptablist">
     <li class="nav-item mantis-hidden" role="presentation" data-requiredpermission="comfy_dynamic_custom_workflows,simple_tab"> @* Mantis: Simple tab hidden (its code is still used elsewhere) *@
         <a class="nav-link translate" data-bs-toggle="tab" href="#Simple" id="simpletabbutton" aria-selected="false" tabindex="-1" role="tab">Simple</a>

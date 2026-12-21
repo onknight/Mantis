@@ -407,6 +407,24 @@ function mantisRestartServer() {
     });
 }
 
+// ---------------- Splash screen ----------------
+
+/** Fades the splash out once the page has loaded (shown for at least 1.5 seconds). */
+function mantisHideSplash() {
+    let splash = document.getElementById('mantis_splash');
+    if (!splash) {
+        return;
+    }
+    let shownFor = performance.now();
+    let wait = Math.max(0, 1500 - shownFor);
+    setTimeout(() => {
+        splash.classList.add('mantis-splash-hide');
+        setTimeout(() => splash.remove(), 700);
+    }, wait);
+}
+window.addEventListener('load', mantisHideSplash);
+setTimeout(mantisHideSplash, 10000); // never stay stuck on the splash
+
 document.addEventListener('DOMContentLoaded', () => {
     mantisHideComfyWorkflowTab();
     let tabButton = document.getElementById('mantisedittabbutton');

@@ -378,6 +378,18 @@ public class Program
                         Logs.Init("Launch web browser...");
                         Process.Start(new ProcessStartInfo(WebServer.PageURL) { UseShellExecute = true });
                         break;
+                    case "firefox": // Mantis: always open in Firefox, falling back to the default browser
+                        Logs.Init("Launch Firefox...");
+                        try
+                        {
+                            Process.Start(new ProcessStartInfo("firefox", WebServer.PageURL) { UseShellExecute = true });
+                        }
+                        catch (Exception ffEx)
+                        {
+                            Logs.Warning($"Could not start Firefox ({ffEx.Message}), using the default browser instead.");
+                            Process.Start(new ProcessStartInfo(WebServer.PageURL) { UseShellExecute = true });
+                        }
+                        break;
                     case "install":
                         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                         {

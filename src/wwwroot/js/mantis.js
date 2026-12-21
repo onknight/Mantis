@@ -232,6 +232,10 @@ function mantisCivitaiLoad(url) {
             if (!model.modelVersions || mantisCivitaiModels[model.id]) {
                 continue;
             }
+            model.modelVersions = model.modelVersions.filter(v => mantisCivitaiIsDownloadable(v));
+            if (model.modelVersions.length == 0) {
+                continue;
+            }
             if (!getRequiredElementById('mantis_civitai_show_paid').checked) {
                 model.modelVersions = model.modelVersions.filter(v => mantisCivitaiIsFree(v));
                 if (model.modelVersions.length == 0 || (model.availability && model.availability != 'Public')) {
@@ -250,6 +254,12 @@ function mantisCivitaiLoad(url) {
         }
         status.innerText = `Could not reach Civitai: ${e}`;
     });
+}
+
+/** True if a model version has a real model file to download (website-only services like Seedance or Kling have none). */
+function mantisCivitaiIsDownloadable(version) {
+    return (version.files || []).some(f => f.type != 'VAE' && f.type != 'Text Encoder' && f.downloadUrl
+        && /\.(safetensors|sft|gguf)$/i.test(f.name || ''));
 }
 
 /** True if a model version is free to download now (not paid early access). */

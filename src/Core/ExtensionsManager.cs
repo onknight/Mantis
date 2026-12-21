@@ -247,7 +247,7 @@ public class ExtensionsManager
     {
         try
         {
-            Logs.Init($"Prepping extension: {extType.FullName}...");
+            Logs.Init($"Prepping extension: {extType.Name}...");
             Extension extension = Activator.CreateInstance(extType) as Extension;
             extension.ExtensionName = extType.Name;
             Extensions.Add(extension);

@@ -723,6 +723,56 @@ async function mantisDoRevert(backup, row, button) {
     }
 }
 
+// ---------------- Free Memory ----------------
+
+/** Frees graphics card memory and system RAM used by ComfyUI (same as Server > Free VRAM + Free System RAM). */
+function mantisFreeMemory() {
+    let button = getRequiredElementById('mantis_free_memory_button');
+    button.disabled = true;
+    button.innerText = 'Freeing...';
+    let done = (text) => {
+        button.innerText = text;
+        setTimeout(() => {
+            button.innerText = 'Free Memory';
+            button.disabled = false;
+        }, 2500);
+    };
+    genericRequest('FreeBackendMemory', { 'system_ram': true }, data => {
+        done(data.result === false ? 'Nothing to free' : 'Memory freed!');
+        setTimeout(mantisUpdateRamMeter, 1500);
+    }, 0, e => {
+        done('Could not free');
+        showError(`Could not free memory: ${e}`);
+    });
+}
+
+/** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */
+function mantisUpdateRamMeter() {
+    if (document.hidden) {
+        return;
+    }
+    genericRequest('GetServerResourceInfo', {}, data => {
+        let ram = data.system_ram;
+        if (!ram || !ram.total) {
+            return;
+        }
+        let gb = (bytes) => (bytes / (1024 * 1024 * 1024)).toFixed(1);
+        let percent = ram.used / ram.total * 100;
+        let fill = getRequiredElementById('mantis_ram_fill');
+        fill.style.width = `${Math.min(100, percent)}%`;
+        fill.classList.toggle('mantis-ram-warn', percent >= 75 && percent < 90);
+        fill.classList.toggle('mantis-ram-danger', percent >= 90);
+        let text = `RAM ${gb(ram.used)} / ${gb(ram.total)} GB`;
+        let gpus = data.gpus ? Object.values(data.gpus) : [];
+        if (gpus.length > 0 && gpus[0].total_memory) {
+            text += ` · VRAM ${gb(gpus[0].used_memory)} / ${gb(gpus[0].total_memory)} GB`;
+        }
+        getRequiredElementById('mantis_ram_label').innerText = text;
+    }, 0, () => { });
+}
+setInterval(mantisUpdateRamMeter, 3000);
+document.addEventListener('visibilitychange', mantisUpdateRamMeter);
+
 // ---------------- Restart ----------------
 
 /** Restarts Mantis, then reloads this page once it's back up. */
@@ -775,6 +825,7 @@ setTimeout(mantisHideSplash, 10000); // never stay stuck on the splash
 
 document.addEventListener('DOMContentLoaded', () => {
     mantisHideComfyWorkflowTab();
+    mantisUpdateRamMeter();
     let tabButton = document.getElementById('mantisedittabbutton');
     if (tabButton) {
         tabButton.addEventListener('shown.bs.tab', () => mantisEnsureEditor());

@@ -317,3 +317,48 @@
     color: var(--text-soft);
     font-size: 0.9rem;
 }
+
+/* Free Memory button in the top tab bar */
+.mantis-free-memory-item {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+.mantis-free-memory-button {
+    padding: 3px 12px;
+    font-weight: bold;
+}
+
+/* RAM meter beside Free Memory */
+.mantis-free-memory-item {
+    gap: 10px;
+}
+.mantis-ram-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 170px;
+}
+.mantis-ram-label {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    white-space: nowrap;
+}
+.mantis-ram-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--background-gray);
+    overflow: hidden;
+}
+.mantis-ram-fill {
+    height: 100%;
+    width: 0%;
+    background: #00E676;
+    transition: width 0.6s ease, background 0.3s;
+}
+.mantis-ram-fill.mantis-ram-warn {
+    background: #FFB300;
+}
+.mantis-ram-fill.mantis-ram-danger {
+    background: #ff4d4d;
+}

@@ -85,7 +85,14 @@
     <li class="nav-item" role="presentation" data-requiredpermission="view_server_tab">
         <a class="nav-link translate" data-bs-toggle="tab" href="#server_tab" id="servertabbutton" aria-selected="false" tabindex="-1" role="tab">Server</a>
     </li>
-    <li class="nav-item ms-auto" role="presentation">
+    <li class="nav-item ms-auto mantis-free-memory-item" role="presentation" data-requiredpermission="control_mem_clean">
+        <div class="mantis-ram-meter" id="mantis_ram_meter" title="System RAM in use">
+            <span class="mantis-ram-label" id="mantis_ram_label">RAM</span>
+            <div class="mantis-ram-bar"><div class="mantis-ram-fill" id="mantis_ram_fill"></div></div>
+        </div>
+        <button class="basic-button mantis-free-memory-button" id="mantis_free_memory_button" onclick="mantisFreeMemory()" title="Unloads models from your graphics card and clears ComfyUI's memory cache">Free Memory</button>
+    </li>
+    <li class="nav-item" role="presentation">
         <a class="nav-link translate" style="opacity:0" data-bs-toggle="tab" aria-selected="false" tabindex="-1" role="tab" disabled>Quick Tools Space</a>
     </li>
 </ul>

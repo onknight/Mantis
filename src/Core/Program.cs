@@ -118,7 +118,7 @@ public class Program
         SpecialTools.Internationalize(); // Fix for MS's broken localization
         BsonMapper.Global.EmptyStringToNull = false; // Fix for LiteDB's broken handling of empty strings
         ServicePointManager.DefaultConnectionLimit = 1000; // MS default limit is really low here
-        Logs.Init($"=== SwarmUI v{Utilities.Version} Starting at {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss} ===");
+        Logs.Init($"=== Mantis (built on SwarmUI v{Utilities.Version}) Starting at {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss} ===");
         Utilities.LoadTimer timer = new();
         AssemblyLoadContext.Default.Unloading += (_) => Shutdown();
         AppDomain.CurrentDomain.ProcessExit += (_, _) => Shutdown();
@@ -190,13 +190,13 @@ public class Program
             DateTimeOffset date = DateTimeOffset.Parse(ServerSettings.InstallDate);
             TimeSpan offset = DateTimeOffset.Now - date;
             string timeAgo = offset.TotalDays < 60 ? $"{(int)offset.TotalDays} days" : $"{(int)(offset.TotalDays / 30)} months";
-            Logs.Init($"SwarmUI was installed {ServerSettings.InstallDate} ({timeAgo} ago) with version {ServerSettings.InstallVersion}");
+            Logs.Init($"Mantis was installed {ServerSettings.InstallDate} ({timeAgo} ago) with version {ServerSettings.InstallVersion}");
         }
         if (ServerSettings.ShowExperimentalFeatures)
         {
             Logs.Warning($"Experimental Features are enabled. Issue reports will not be accepted until you turn them off in Server Configuration.");
         }
-        Logs.Init($"Swarm base path is: {Environment.CurrentDirectory}");
+        Logs.Init($"Mantis base path is: {Environment.CurrentDirectory}");
         Logs.Init($"Running on OS: {RuntimeInformation.OSDescription}");
         Logs.StartLogSaving();
         timer.Check("Initial settings load");
@@ -219,11 +219,11 @@ public class Program
                 }
                 else if (tags.IsEmpty())
                 {
-                    Logs.Error($"Swarm failed to check for updates! Tag list empty?!");
+                    Logs.Error($"Mantis could not check for SwarmUI updates (that is fine, Mantis does not update itself from SwarmUI).");
                 }
                 else
                 {
-                    Logs.Init($"Swarm is up to date! You have version {Utilities.Version}, and {tags[0]} is the latest.");
+                    Logs.Init($"Mantis is built on SwarmUI {Utilities.Version}; the newest SwarmUI release is {tags[0]}.");
                 }
             }, "check for updates"));
         }
@@ -430,7 +430,7 @@ public class Program
         {
             Logs.Warning($"Your folder path for SwarmUI contains a space. While Swarm itself can handle this fine, sometimes upstream dependencies misbehave around spaces. It is recommended you keep file paths very simple.");
         }
-        Logs.Init($"SwarmUI v{Utilities.Version} - {ServerSettings.UserAuthorization.InstanceTitle} is now running.");
+        Logs.Init($"Mantis - {ServerSettings.UserAuthorization.InstanceTitle} is now running. (Built on SwarmUI v{Utilities.Version})");
         WebhookManager.SendWebhook("Startup", ServerSettings.WebHooks.ServerStartWebhook, ServerSettings.WebHooks.ServerShutdownWebhook);
         if (Environment.CurrentDirectory.Contains("StableSwarmUI"))
         {
@@ -960,7 +960,7 @@ public class Program
     public static void PrintCommandLineHelp()
     {
         Console.WriteLine($"""
-            SwarmUI v{Utilities.Version}
+            Mantis (built on SwarmUI v{Utilities.Version})
 
             Options:
               [--data_dir <path>] [--settings_file <path>] [--backends_file <path>] [--environment <Production/Development>]

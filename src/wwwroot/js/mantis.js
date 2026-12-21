@@ -60,6 +60,7 @@ function mantisSendToEdit(src) {
     }
     let url = src.startsWith('data:') ? src : new URL(src, window.location.href).href;
     mantisShowEditTab();
+    mantisCloseCompare();
     mantisEnsureEditor((editor) => {
         let layers = editor.AppConfig.layers || [];
         let hasWork = layers.length > 1 || (layers.length == 1 && layers[0].type != null);
@@ -68,6 +69,7 @@ function mantisSendToEdit(src) {
         }
         editor.Layers.reset_layers(false).then(() => {
             editor.FileOpen.file_open_url_handler({ url: url });
+            mantisEditOriginalUrl = url;
         });
     });
 }
@@ -107,6 +109,99 @@ function mantisRefreshFinished() {
     else {
         mantisFinishedBrowser.lightRefresh();
     }
+}
+
+// ---------------- Before / After ----------------
+
+/** Address of the picture that was sent to the Edit tab, for Before / After. */
+let mantisEditOriginalUrl = null;
+
+/** Flattens everything in the editor into one picture (a data URL), or null if the editor is empty. */
+function mantisFlattenEditor() {
+    let frame = document.getElementById('mantis_editor_frame');
+    let editor = frame ? frame.contentWindow : null;
+    if (!editor || !editor.Layers || !editor.AppConfig) {
+        return null;
+    }
+    let config = editor.AppConfig;
+    if (!(config.layers || []).some(l => l.type != null)) {
+        return null;
+    }
+    let canvas = editor.document.createElement('canvas');
+    canvas.width = config.WIDTH;
+    canvas.height = config.HEIGHT;
+    editor.Layers.convert_layers_to_canvas(canvas.getContext('2d'), null, false);
+    return canvas.toDataURL('image/png');
+}
+
+/** Hides the Before / After view. */
+function mantisCloseCompare() {
+    let box = document.getElementById('mantis_compare');
+    if (box) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+    }
+    let button = document.getElementById('mantis_compare_button');
+    if (button) {
+        button.innerText = 'Before / After';
+    }
+}
+
+/** Shows or hides a slider that wipes between the original picture and your edit. */
+function mantisToggleCompare() {
+    let box = getRequiredElementById('mantis_compare');
+    if (box.style.display != 'none') {
+        mantisCloseCompare();
+        return;
+    }
+    if (!mantisEditOriginalUrl) {
+        showError('Use "Send to Edit" on a picture first, so there is an original to compare with.');
+        return;
+    }
+    let after = mantisFlattenEditor();
+    if (!after) {
+        showError('There is nothing in the editor to compare yet.');
+        return;
+    }
+    box.innerHTML = `
+        <div class="mantis-compare-stage">
+            <div class="mantis-compare-frame">
+                <img class="mantis-compare-after" src="${after}" alt="After" draggable="false">
+                <img class="mantis-compare-before" src="${escapeHtmlNoBr(mantisEditOriginalUrl)}" alt="Before" draggable="false">
+                <div class="mantis-compare-line"><div class="mantis-compare-knob">&#x21C6;</div></div>
+                <span class="mantis-compare-label mantis-compare-label-before">BEFORE</span>
+                <span class="mantis-compare-label mantis-compare-label-after">AFTER</span>
+            </div>
+        </div>
+        <div class="mantis-compare-hint">Drag across the picture to compare. Click "Back to Editing" when you're done.</div>`;
+    box.style.display = '';
+    getRequiredElementById('mantis_compare_button').innerText = 'Back to Editing';
+    let frame = box.querySelector('.mantis-compare-frame');
+    let before = box.querySelector('.mantis-compare-before');
+    let line = box.querySelector('.mantis-compare-line');
+    let setSplit = (percent) => {
+        percent = Math.max(0, Math.min(100, percent));
+        before.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+        line.style.left = `${percent}%`;
+    };
+    setSplit(50);
+    let dragging = false;
+    let moveTo = (e) => {
+        let rect = frame.getBoundingClientRect();
+        setSplit((e.clientX - rect.left) / rect.width * 100);
+    };
+    frame.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        frame.setPointerCapture(e.pointerId);
+        moveTo(e);
+    });
+    frame.addEventListener('pointermove', (e) => {
+        if (dragging) {
+            moveTo(e);
+        }
+    });
+    frame.addEventListener('pointerup', () => dragging = false);
+    frame.addEventListener('pointercancel', () => dragging = false);
 }
 
 /** Saves what's in the Edit tab (all layers flattened) into the Finished folder. */
@@ -172,6 +267,8 @@ function mantisClosePicture() {
         return;
     }
     editor.Layers.reset_layers(true);
+    mantisEditOriginalUrl = null;
+    mantisCloseCompare();
 }
 
 // ---------------- Civitai browser ----------------

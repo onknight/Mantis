@@ -221,3 +221,99 @@
     opacity: 0.92;
     box-shadow: 0 0 30px rgba(0, 230, 118, 0.18);
 }
+
+/* Before / After compare in the Edit tab */
+#mantis_edit_tab {
+    position: relative;
+}
+.mantis-compare {
+    position: absolute;
+    top: 46px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+}
+.mantis-compare-stage {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mantis-compare-frame {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: none;
+    line-height: 0;
+}
+.mantis-compare-after {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 160px);
+}
+.mantis-compare-before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+.mantis-compare-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    margin-left: -1px;
+    background: #00E676;
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.8);
+    pointer-events: none;
+}
+.mantis-compare-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #00E676;
+    color: #0B1116;
+    font-size: 18px;
+    line-height: 34px;
+    text-align: center;
+    font-weight: bold;
+}
+.mantis-compare-label {
+    position: absolute;
+    top: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    line-height: 1.4;
+    background: rgba(11, 17, 22, 0.75);
+    color: #FFFFFF;
+    pointer-events: none;
+}
+.mantis-compare-label-before {
+    left: 10px;
+}
+.mantis-compare-label-after {
+    right: 10px;
+}
+.mantis-compare-hint {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+}

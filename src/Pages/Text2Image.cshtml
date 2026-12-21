@@ -100,8 +100,10 @@
         <div class="mantis-edit-toolbar" id="mantis_edit_toolbar">
             <button class="basic-button mantis-save-finished-button" id="mantis_save_finished_button" onclick="mantisSaveToFinished()" title="Saves the picture in the editor to the Finished tab">Save to Finished</button>
             <button class="basic-button mantis-close-picture-button" onclick="mantisClosePicture()" title="Closes the picture in the editor so you start fresh">Close Picture</button>
+            <button class="basic-button mantis-compare-button" id="mantis_compare_button" onclick="mantisToggleCompare()" title="Slide between the original picture and your edit">Before / After</button>
             <span class="mantis-edit-hint">The original stays safe in your raw output folder.</span>
         </div>
+        <div class="mantis-compare" id="mantis_compare" style="display:none"></div>
         <iframe id="mantis_editor_frame" data-src="minipaint/index.html" title="Mantis Edit" style="width:100%; height:calc(100vh - 92px); border:0; display:block;"></iframe>
     </div>
     <div class="tab-pane tab-pane-vw tab-no-scroll" id="mantis_finished_tab" role="tabpanel">

@@ -26,6 +26,7 @@ public static class AdminAPI
         API.RegisterAPICall(ListRecentLogMessages, false, Permissions.ViewLogs);
         API.RegisterAPICall(LogSubmitToPastebin, true, Permissions.ViewLogs);
         API.RegisterAPICall(ShutdownServer, true, Permissions.Shutdown);
+        API.RegisterAPICall(RestartServer, true, Permissions.Restart);
         API.RegisterAPICall(AdminTakeControl, true, Permissions.AutomatedControl);
         API.RegisterAPICall(GetServerResourceInfo, false, Permissions.ReadServerInfoPanels);
         API.RegisterAPICall(GetGlobalStatus, false, Permissions.ReadServerInfoPanels);
@@ -376,6 +377,18 @@ public static class AdminAPI
         {
             await Task.Delay(TimeSpan.FromSeconds(0.5));
             Program.Shutdown();
+        });
+        return new JObject() { ["success"] = true };
+    }
+
+    [API.APIDescription("(Mantis) Restarts the server. Returns success before the server goes down.", "\"success\": true")]
+    public static async Task<JObject> RestartServer(Session session)
+    {
+        Logs.Warning($"User {session.User.UserID} requested server restart.");
+        _ = Utilities.RunCheckedTask(async () =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(0.5));
+            Program.RequestRestart();
         });
         return new JObject() { ["success"] = true };
     }

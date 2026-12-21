@@ -1,15 +1,18 @@
-
 <p align="center">
   <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
 </p>
 
 # Mantis (Forked From SwarmUI)
 
+## Why I Built Mantis
+
+I love SwarmUI, but there were a few friction points in my day-to-day workflow that I wanted to solve directly inside the UI. I got tired of constantly jumping out to a separate file editor, and I wanted a built-in model browser where I could actually find and download models without leaving the app—so I built those right in. I also stripped out the features and clutter I didn't use to create something more **slimmed down, compact, and fierce**.
+
+Mantis runs completely isolated from any existing legacy SwarmUI installation, so you can experiment, tweak, and generate without risking your stable setup.
+
 - Follow the install instructions on the page.
 - After you submit, be patient—some of the install processing takes a few minutes (downloading models, etc.).
 - See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there.
-
-*(Note: Mantis is designed to run completely isolated from any existing legacy SwarmUI installation so you can experiment without affecting your stable setup.)*
 
 (TODO): Even easier self-contained pre-installer, a `.msi` or `.exe` that provides a general install screen and lets you pick folder and all.
 
@@ -76,4 +79,33 @@
 - If you don't have Python, install it: `brew install python@3.11` and `brew install virtualenv`
   - Python 3.11, 3.12, 3.10 are all fine. 3.13 might work. Do not use 3.14 or later.
 - Change the directory (`cd`) to the folder where you want to install Mantis.
-- Clone the Mantis GitHub repository: `git clone
+- Clone the Mantis GitHub repository: `git clone https://github.com/onknight/Mantis`.
+- `cd Mantis` and run the installation script: `./launch-macos.sh`.
+- Wait for the web browser to open, and follow the install instructions on-page.
+- See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there.
+
+# Installing With Docker
+
+See [Docs/Docker.md](/docs/Docker.md) for detailed instructions on using Mantis in Docker.
+
+# Documentation
+
+See [the documentation folder](/docs/README.md).
+
+# Motivations
+
+Mantis is a custom fork of **SwarmUI** designed to offer a streamlined, tailored local AI workflow—including isolated operation from legacy SwarmUI installs, simplified Civitai browsing/utilities, and direct memory management controls—while retaining SwarmUI's core power.
+
+The original "Swarm" name is in reference to the key function of the upstream UI: enabling a 'swarm' of GPUs to all generate images for the same user at once (especially for large grid generations).
+
+See [the motivations document](/docs/Motivations.md) for the upstream motivations on technical choices.
+
+# Legal
+
+This project (forked from SwarmUI):
+- embeds a copy of [7-zip](https://7-zip.org/download.html) (LGPL).
+- has the ability to auto-install [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (GPL).
+- has the option to use as a backend [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) (AGPL).
+- can automatically install [christophschuhmann/improved-aesthetic-predictor](https://github.com/christophschuhmann/improved-aesthetic-predictor) (Apache2) and [yuvalkirstain/PickScore](https://github.com/yuvalkirstain/PickScore) (MIT).
+- can automatically install [git-for-windows](https://git-scm.com/download/win) (GPLv2).
+- can automatically install MIT/BSD/Apache2/PythonSoftwareFoundation pip packages: [spandrel](https://pypi.org/project/spandrel/), [dill](https://pypi.org/project/dill/), [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/), [opencv-python-headless](https://pypi.org/project/opencv-python-headless/), [matplotlib](https://pypi.org/project/matplotlib/), [rembg](https://pypi.org/project/rembg/), [kornia](https://pypi.org/project/kornia/), [Cython](https://pypi.org/project/Cython/)

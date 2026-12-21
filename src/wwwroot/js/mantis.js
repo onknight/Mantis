@@ -380,6 +380,20 @@ function mantisCivitaiDownload(model, versionId, button) {
 /** Folder (inside each model type's folder) where the one previous version of an updated model is kept. */
 const mantisBackupFolder = 'Mantis_Backups';
 
+/** Word added to the end of every backup's name, so it reads as a backup in your model lists. */
+const mantisBackupSuffix = '_BACKUP';
+
+/** Backup name for a model, eg 'Folder/model' becomes 'Mantis_Backups/Folder/model_BACKUP'. */
+function mantisBackupNameFor(name) {
+    return `${mantisBackupFolder}/${name}${mantisBackupSuffix}`;
+}
+
+/** Original model name for a backup file name (folder and _BACKUP removed). */
+function mantisOriginalNameForBackup(backupFileName) {
+    let name = mantisNoExt(backupFileName.substring(mantisBackupFolder.length + 1));
+    return name.endsWith(mantisBackupSuffix) ? name.substring(0, name.length - mantisBackupSuffix.length) : name;
+}
+
 /** Wraps a Mantis API call as a promise. */
 function mantisApi(name, data) {
     return new Promise((resolve, reject) => {
@@ -507,7 +521,7 @@ function mantisShowUpdates(updates, backups) {
         panel.appendChild(backupTitle);
         for (let backup of backups) {
             let row = createDiv(null, 'mantis-update-row');
-            let name = mantisNoExt(backup.file.name.substring(mantisBackupFolder.length + 1));
+            let name = mantisOriginalNameForBackup(backup.file.name);
             row.innerHTML = `<span class="mantis-update-name">${escapeHtml(name)}</span>
                 <span class="mantis-update-versions">${backup.subtype == 'LoRA' ? 'LoRA' : 'Checkpoint'} backup</span>
                 <button class="basic-button">Revert</button>
@@ -536,7 +550,7 @@ function mantisDownloadModel(url, type, name, metadata, onProgress) {
 async function mantisDoUpdate(update, row, button) {
     let status = row.querySelector('.mantis-update-status');
     let name = mantisNoExt(update.file.name);
-    let backupName = `${mantisBackupFolder}/${name}`;
+    let backupName = mantisBackupNameFor(name);
     let subtype = update.subtype;
     button.disabled = true;
     try {
@@ -587,7 +601,7 @@ async function mantisDoUpdate(update, row, button) {
 /** Puts a backup back: removes the current version and restores the previous one. */
 async function mantisDoRevert(backup, row, button) {
     let status = row.querySelector('.mantis-update-status');
-    let name = mantisNoExt(backup.file.name.substring(mantisBackupFolder.length + 1));
+    let name = mantisOriginalNameForBackup(backup.file.name);
     let subtype = backup.subtype;
     if (!confirm(`Go back to the previous version of ${name}?\nThe newer version will be deleted.`)) {
         return;

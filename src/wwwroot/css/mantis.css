@@ -118,3 +118,12 @@
 .mantis-hidden {
     display: none !important;
 }
+
+.mantis-civitai-paid-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-soft);
+    cursor: pointer;
+    user-select: none;
+}

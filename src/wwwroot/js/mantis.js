@@ -232,9 +232,11 @@ function mantisCivitaiLoad(url) {
             if (!model.modelVersions || mantisCivitaiModels[model.id]) {
                 continue;
             }
-            model.modelVersions = model.modelVersions.filter(v => mantisCivitaiIsFree(v));
-            if (model.modelVersions.length == 0 || (model.availability && model.availability != 'Public')) {
-                continue;
+            if (!getRequiredElementById('mantis_civitai_show_paid').checked) {
+                model.modelVersions = model.modelVersions.filter(v => mantisCivitaiIsFree(v));
+                if (model.modelVersions.length == 0 || (model.availability && model.availability != 'Public')) {
+                    continue;
+                }
             }
             mantisCivitaiModels[model.id] = model;
             grid.appendChild(mantisCivitaiCard(model));
@@ -395,6 +397,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 mantisCivitaiSearch();
             });
         }
+    }
+    let showPaid = document.getElementById('mantis_civitai_show_paid');
+    if (showPaid) {
+        showPaid.checked = localStorage.getItem('mantis_civitai_show_paid') == 'true';
+        showPaid.addEventListener('change', () => {
+            localStorage.setItem('mantis_civitai_show_paid', `${showPaid.checked}`);
+            mantisCivitaiSearch();
+        });
     }
     let finishedButton = document.getElementById('mantisfinishedtabbutton');
     if (finishedButton) {

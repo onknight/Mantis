@@ -1,0 +1,139 @@
+/* ==========================================================================
+   MANTIS THEME (Corporate Identity System)
+   High-contrast dark UI with Emerald & Cyan glow.
+   Written in SwarmUI's own theme format, loaded on top of modern.css.
+
+   Mantis Emerald #00E676   Cyber Cyan  #00D2FF   Spark Amber #FFB300
+   Neon Mint      #A7F3D0   Obsidian    #0B1116   Deep Surface #121B22
+   Circuit Teal   #1E2D38   Pure White  #FFFFFF   Cyber Grey  #94A3B8
+   ========================================================================== */
+
+:root {
+    /* Backgrounds */
+    --background: #0B1116;                 /* Obsidian: main canvas */
+    --background-soft: #121B22;            /* Deep Surface */
+    --background-gray: #1E2D38;            /* Circuit Teal */
+    --background-panel: #121B22;           /* Deep Surface: panels */
+    --background-panel-subtle: rgba(0, 230, 118, 0.04);
+    --background-gray-danger: #3a2a12;
+    --background-danger: #241808;
+    --popup-back: #121B22;
+
+    /* Lines and shadows */
+    --border-color: #1E2D38;
+    --light-border: #1E2D38;
+    --shadow: rgba(0, 230, 118, 0.18);
+
+    /* Text */
+    --text: #FFFFFF;                       /* Pure White */
+    --text-strong: #FFFFFF;
+    --text-soft: #94A3B8;                  /* Cyber Grey */
+    --text-color: #FFFFFF;
+    --popup-front: #FFFFFF;
+
+    /* Brand accents */
+    --emphasis: #00E676;                   /* Mantis Emerald */
+    --emphasis-soft: #00B85E;
+    --emphasis-text: #0B1116;              /* dark text on green */
+    --qbutton: #00E676;
+
+    /* Ordinary buttons */
+    --button-text: #FFFFFF;
+    --button-background: #1E2D38;          /* Circuit Teal */
+    --button-background-hover: #24384a !important;
+    --button-foreground-hover: #00D2FF;    /* Cyber Cyan */
+    --button-border: #2a3e4d;
+    --button-background-disabled: #121B22;
+    --button-foreground-disabled: #4a5a68;
+
+    /* Stop / delete buttons use Spark Amber */
+    --danger-button-background: #FFB300;
+    --danger-button-foreground: #0B1116;
+    --danger-button-border: #FFB300;
+    --danger-button-background-hover: #ffc533;
+    --danger-button-foreground-hover: #0B1116;
+
+    /* Sliders */
+    --range-track-color: #1E2D38;
+    --range-thumb-color: #00E676;
+    --range-thumb-color-hover: #00D2FF;
+
+    /* Selected images and cards */
+    --box-selected-border: rgba(0, 230, 118, 0.7);
+    --box-selected-background: rgba(0, 230, 118, 0.15);
+    --box-selected-border-stronger: rgba(0, 230, 118, 1.0);
+    --box-selected-background-stronger: rgba(0, 230, 118, 0.25);
+
+    /* Batch row tints */
+    --batch-0: rgba(0, 230, 118, 0.15);
+    --batch-1: rgba(0, 210, 255, 0.15);
+
+    /* Standard colours */
+    --red: #ff4d4d;
+    --green: #00E676;
+    --yellow: #FFB300;
+    --star: #FFB300;
+}
+
+/* Links */
+a {
+    color: #00D2FF;
+}
+a:hover,
+a:focus {
+    color: #A7F3D0;
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.45);
+}
+
+/* Text boxes: glow cyan when you click into them */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #00D2FF !important;
+    box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.25) !important;
+    outline: none;
+}
+
+/* Tabs: grey when idle, cyan on hover, emerald with an underline when open */
+.nav-tabs .nav-link {
+    color: #94A3B8;
+    border-bottom: 2px solid transparent !important;
+}
+.nav-tabs .nav-link:hover {
+    color: #00D2FF;
+}
+.nav-tabs .nav-link.active {
+    color: #00E676 !important;
+    background-color: #121B22 !important;
+    border-bottom: 2px solid #00E676 !important;
+}
+
+/* ===== Generate button: Mantis Emerald with glow ===== */
+#alt_generate_button,
+#alt_center_button {
+    background: #00E676 !important;
+    color: #0B1116 !important;
+    font-weight: bold;
+    border: 1px solid #A7F3D0 !important;
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.55),
+                0 0 22px rgba(0, 230, 118, 0.25);
+    transition: background 0.15s, box-shadow 0.15s;
+}
+#alt_center_button {
+    margin-left: 3px;
+}
+
+/* Hover: Cyber Cyan, brighter glow */
+#alt_generate_button:hover,
+#alt_center_button:hover {
+    background: #00D2FF !important;
+    color: #0B1116 !important;
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.75),
+                0 0 30px rgba(0, 210, 255, 0.35);
+}
+
+/* Click: small dip */
+#alt_generate_button:active,
+#alt_center_button:active {
+    transform: scale(0.97);
+}

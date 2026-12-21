@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-    <title id="page_title">@ViewData["Title"] - SwarmUI - @Program.ServerSettings.UserAuthorization.InstanceTitle</title>
+    <title id="page_title">@ViewData["Title"] - Mantis - @Program.ServerSettings.UserAuthorization.InstanceTitle</title>
     @{
-        string themeId = "modern_dark";
+        string themeId = "mantis";
         var themeOverride = ViewData["theme_override"]?.ToString();
         if (!string.IsNullOrEmpty(themeOverride) && Program.Web.RegisteredThemes.ContainsKey(themeOverride))
         {

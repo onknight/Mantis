@@ -26,6 +26,7 @@ function automaticWelcomeMessage(override = null) {
     if (div.innerHTML.trim() != '') {
         return;
     }
+    return; // Mantis: no welcome message
     let prefix = `Welcome to <b>${getRequiredElementById('version_display').innerText} - ${window.instanceTitle}</b>!\n${extraWelcomeHtml}`;
     let curModelElem = getRequiredElementById('current_model');
     if (!curModelElem.value) {

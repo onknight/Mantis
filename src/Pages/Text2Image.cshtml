@@ -49,11 +49,14 @@
 </script>
 
 <ul class="nav nav-tabs" role="tablist" id="toptablist">
-    <li class="nav-item" role="presentation" data-requiredpermission="comfy_dynamic_custom_workflows,simple_tab">
+    <li class="nav-item" role="presentation" data-requiredpermission="comfy_dynamic_custom_workflows,simple_tab" style="display:none"> @* Mantis: Simple tab hidden (its code is still used elsewhere) *@
         <a class="nav-link translate" data-bs-toggle="tab" href="#Simple" id="simpletabbutton" aria-selected="false" tabindex="-1" role="tab">Simple</a>
     </li>
     <li class="nav-item" role="presentation">
         <a class="nav-link active translate" data-bs-toggle="tab" href="#Text2Image" id="text2imagetabbutton" aria-selected="true" role="tab">Generate</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link translate" data-bs-toggle="tab" href="#mantis_edit_tab" id="mantisedittabbutton" aria-selected="false" tabindex="-1" role="tab">Edit</a>
     </li>
     @WebServer.T2ITabHeader
     <li class="nav-item" role="presentation" data-requiredpermission="utilities_tab">
@@ -75,6 +78,9 @@
     </div>
     <div class="tab-pane show active" style="line-height:0" id="Text2Image" role="tabpanel">
         @await Html.PartialAsync("_Generate/GenerateTab.cshtml", pageModel)
+    </div>
+    <div class="tab-pane tab-pane-vw tab-no-scroll" id="mantis_edit_tab" role="tabpanel">
+        <iframe id="mantis_editor_frame" data-src="minipaint/index.html" title="Mantis Edit" style="width:100%; height:calc(100vh - 46px); border:0; display:block;"></iframe>
     </div>
     @WebServer.T2ITabBody
     <div class="tab-pane tab-pane-vw tab-no-scroll" id="utilities_tab" role="tabpanel">
@@ -115,6 +121,7 @@
     <script src="js/genpage/gentab/currentimagehandler.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/gentab/outputhistory.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/main.js?vary=@Utilities.VaryID"></script>
+    <script src="js/mantis.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/helpers/settings_editor.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/server/logs.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/helpers/ui_improvements.js?vary=@Utilities.VaryID"></script>

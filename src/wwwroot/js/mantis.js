@@ -270,21 +270,54 @@ function mantisCivitaiIsFree(version) {
     return true;
 }
 
-/** Picks the first still image of a model version, for the card picture. */
+/** Picks the card picture for a version: a still image if there is one, else a video. Returns {url, isVideo} or null. */
 function mantisCivitaiPicture(version) {
-    let images = (version.images || []).filter(i => i.type == 'image' || !i.type);
-    return images.length > 0 ? images[0].url : null;
+    let media = version.images || [];
+    let still = media.find(i => i.type == 'image' || !i.type);
+    if (still) {
+        return { url: still.url, isVideo: false };
+    }
+    let video = media.find(i => i.type == 'video');
+    if (video) {
+        return { url: video.url, isVideo: true };
+    }
+    return null;
+}
+
+/** Card picture for a model: the chosen version first, then any other version. */
+function mantisCivitaiModelPicture(model, version) {
+    let pic = mantisCivitaiPicture(version);
+    if (pic) {
+        return pic;
+    }
+    for (let v of model.modelVersions) {
+        pic = mantisCivitaiPicture(v);
+        if (pic) {
+            return pic;
+        }
+    }
+    return null;
+}
+
+/** HTML for a card picture. */
+function mantisCivitaiPictureHtml(pic) {
+    if (!pic) {
+        return '<span>No picture</span>';
+    }
+    if (pic.isVideo) {
+        return `<video src="${escapeHtmlNoBr(pic.url)}" muted loop autoplay playsinline></video>`;
+    }
+    return `<img loading="lazy" src="${escapeHtmlNoBr(pic.url)}" alt="">`;
 }
 
 /** Makes one model card: picture, name, maker, version pick, and a Download button. */
 function mantisCivitaiCard(model) {
     let card = createDiv(null, 'mantis-civitai-card');
     let firstVersion = model.modelVersions[0];
-    let picture = mantisCivitaiPicture(firstVersion);
     let downloads = model.stats && model.stats.downloadCount ? model.stats.downloadCount.toLocaleString() : '0';
-    let versionOptions = model.modelVersions.map(v => `<option value="${v.id}">${escapeHtml(v.name)} (${escapeHtml(v.baseModel || '?')})</option>`).join('');
+    let versionOptions = model.modelVersions.map(v => `<option value="${v.id}">${escapeHtml(v.name)} (${escapeHtml(v.baseModel || '?')})${mantisCivitaiIsFree(v) ? '' : ' - PAID'}</option>`).join('');
     card.innerHTML = `
-        <div class="mantis-civitai-picture">${picture ? `<img loading="lazy" src="${escapeHtmlNoBr(picture)}" alt="">` : '<span>No picture</span>'}</div>
+        <div class="mantis-civitai-picture"></div>
         <div class="mantis-civitai-info">
             <div class="mantis-civitai-name" title="${escapeHtmlNoBr(model.name)}">${escapeHtml(model.name)}</div>
             <div class="mantis-civitai-meta">${escapeHtml(model.creator ? model.creator.username : '')} &middot; ${downloads} downloads</div>
@@ -294,15 +327,16 @@ function mantisCivitaiCard(model) {
                 <a class="mantis-civitai-link" href="https://civitai.red/models/${model.id}" target="_blank" rel="noreferrer noopener">View on Civitai</a>
             </div>
         </div>`;
+    let pictureBox = card.querySelector('.mantis-civitai-picture');
     let select = card.querySelector('.mantis-civitai-version');
-    let img = card.querySelector('.mantis-civitai-picture img');
-    select.addEventListener('change', () => {
-        let version = model.modelVersions.find(v => `${v.id}` == select.value);
-        let pic = version ? mantisCivitaiPicture(version) : null;
-        if (img && pic) {
-            img.src = pic;
-        }
-    });
+    let showVersion = () => {
+        let version = model.modelVersions.find(v => `${v.id}` == select.value) || firstVersion;
+        let paid = !mantisCivitaiIsFree(version);
+        pictureBox.innerHTML = mantisCivitaiPictureHtml(mantisCivitaiModelPicture(model, version)) + (paid ? '<span class="mantis-civitai-paid-badge">PAID</span>' : '');
+        card.classList.toggle('mantis-civitai-card-paid', paid);
+    };
+    showVersion();
+    select.addEventListener('change', showVersion);
     card.querySelector('.mantis-civitai-download').addEventListener('click', (e) => {
         mantisCivitaiDownload(model, select.value, e.target);
     });

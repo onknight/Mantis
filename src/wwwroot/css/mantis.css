@@ -157,7 +157,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.6s ease;
+    transition: opacity 1s ease;
 }
 .mantis-splash img {
     max-height: 92vh;

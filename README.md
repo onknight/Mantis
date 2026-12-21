@@ -1,6 +1,6 @@
-# SwarmUI
+# Mantis Forked From SwarmUI
 
-**SwarmUI v0.9.8 Beta**.
+**versio v0.1.2 Beta**.
 
 *Formerly known as StableSwarmUI.*
 

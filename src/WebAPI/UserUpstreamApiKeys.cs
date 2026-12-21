@@ -29,7 +29,7 @@ public static class UserUpstreamApiKeys
 
     static UserUpstreamApiKeys()
     {
-        Register(new("civitai_api", "civitai", "Civitai", "https://civitai.com/user/account", new("If you plan to use the <a href=\"#\" onclick=\"getRequiredElementById('utilitiestabbutton').click();getRequiredElementById('modeldownloadertabbutton').click();\">Model Downloader</a> utility to download content from <a href=\"https://civitai.com/\" target=\"_blank\" rel=\"noreferrer noopener\">Civitai</a>, you will want to set your Civitai API key below.\n<br>This will allow you to download gated or early-access content that your Civitai account has access to.")));
-        Register(new("huggingface_api", "huggingface", "Hugging Face", "https://huggingface.co/settings/tokens", new("If you plan to use the <a href=\"#\" onclick=\"getRequiredElementById('utilitiestabbutton').click();getRequiredElementById('modeldownloadertabbutton').click();\">Model Downloader</a> utility to download content from <a href=\"https://huggingface.co\" target=\"_blank\" rel=\"noreferrer noopener\">Hugging Face</a>, you may want to set your Hugging Face API key below.\n<br>This will allow you to download gated or private content that your HuggingFace account has access to.")));
+        Register(new("civitai_api", "civitai", "Civitai", "https://civitai.com/user/account", new("Mantis uses this key for the <a href=\"#\" onclick=\"getRequiredElementById('utilitiestabbutton').click();getRequiredElementById('mantiscivitaitabbutton').click();\">Civitai</a> tab in Utilities, so you can download models that need a <a href=\"https://civitai.com/\" target=\"_blank\" rel=\"noreferrer noopener\">Civitai</a> account.\n<br>Tip: give the key a Buzz spend limit of zero, since Mantis never spends Buzz.")));
+        // Mantis: Hugging Face key removed (Mantis only downloads from Civitai).
     }
 }

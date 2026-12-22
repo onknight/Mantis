@@ -261,3 +261,12 @@ textarea:focus {
 .mantis-ram-meter .mantis-ram-label {
     color: #A7F3D0;
 }
+
+/* Mantis: one black panel with a gold border around the whole top-bar control group (Generate, RAM, Free Memory, Restart) */
+.mantis-free-memory-item {
+    background: #05080B;
+    border: 2px solid #FFB300;
+    border-radius: 12px;
+    padding: 4px 8px;
+    box-shadow: 0 0 10px rgba(255, 179, 0, 0.35);
+}

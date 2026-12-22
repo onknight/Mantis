@@ -2131,6 +2131,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    // If Mantis reopens straight onto the Civitai tab (eg after a restart), the "tab opened" event never fires, so load the list here too.
+    let mantisCivitaiAutoLoad = () => {
+        let pane = document.getElementById('Utilities-Civitai-Tab');
+        let grid = document.getElementById('mantis_civitai_grid');
+        if (pane && grid && pane.classList.contains('active') && grid.children.length == 0 && mantisCivitaiSearchId == 0) {
+            mantisCivitaiSearch();
+        }
+    };
+    setTimeout(mantisCivitaiAutoLoad, 1500);
+    for (let link of document.querySelectorAll('a[href="#utilities_tab"]')) {
+        link.addEventListener('shown.bs.tab', mantisCivitaiAutoLoad);
+    }
     let civitaiSearchBox = document.getElementById('mantis_civitai_search');
     if (civitaiSearchBox) {
         civitaiSearchBox.addEventListener('keydown', (e) => {

@@ -1,7 +1,5 @@
 <p align="center">
   <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
-</p><p align="center">
-  <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
 </p>
 
 # Mantis (Forked From SwarmUI)
@@ -35,11 +33,13 @@ Mantis runs completely isolated from any existing legacy SwarmUI installation, s
 ### User Settings
 ![User Settings](https://github.com/onknight/Mantis/raw/master/user.png)
 
-# Getting Started
+# Installing on Windows
 
+- Download [the install-windows.bat file](https://raw.githubusercontent.com/onknight/Mantis/master/launchtools/install-windows.bat) (right-click the link and choose "Save link as"), put it in the folder you want Mantis in (not Program Files), and double-click it.
+- It will download Mantis, then open the Mantis Installer in your browser.
 - Follow the install instructions on the page.
 - After you submit, be patient—some of the install processing takes a few minutes (downloading models, etc.).
-- See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there
+- See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there.
 
 # Mantis (Forked From SwarmUI)
 
@@ -48,12 +48,6 @@ Mantis runs completely isolated from any existing legacy SwarmUI installation, s
 I love SwarmUI, but there were a few friction points in my day-to-day workflow that I wanted to solve directly inside the UI. I got tired of constantly jumping out to a separate file editor, and I wanted a built-in model browser where I could actually find and download models without leaving the app—so I built those right in. I also stripped out the features and clutter I didn't use to create something more **slimmed down, compact, and fierce**.
 
 Mantis runs completely isolated from any existing legacy SwarmUI installation, so you can experiment, tweak, and generate without risking your stable setup.
-
-- Follow the install instructions on the page.
-- After you submit, be patient—some of the install processing takes a few minutes (downloading models, etc.).
-- See the [Basic Usage Guide](/docs/Basic%20Usage.md) to go from there.
-
-(TODO): Even easier self-contained pre-installer, a `.msi` or `.exe` that provides a general install screen and lets you pick folder and all.
 
 # Alternate Manual Windows Install
 
@@ -76,9 +70,9 @@ Mantis runs completely isolated from any existing legacy SwarmUI installation, s
 
 ### Linux Easy Install
 
-- Download [the install-linux.sh file](https://github.com/mcmonkeyprojects/SwarmUI/releases/download/0.6.5-Beta/install-linux.sh) (from upstream SwarmUI), store it somewhere you want to install at, and run it
+- Download [the install-linux.sh file](https://raw.githubusercontent.com/onknight/Mantis/master/launchtools/install-linux.sh), store it somewhere you want to install at, and run it
   - If you like terminals, you can open a terminal to the folder and run the following commands:
-    - `wget https://github.com/mcmonkeyprojects/SwarmUI/releases/download/0.6.5-Beta/install-linux.sh -O install-linux.sh`
+    - `wget https://raw.githubusercontent.com/onknight/Mantis/master/launchtools/install-linux.sh -O install-linux.sh`
     - `chmod +x install-linux.sh`
 - Run the `./install-linux.sh` script, it will install everything for you and eventually open the webpage in your browser.
 - Follow the install instructions on-page.

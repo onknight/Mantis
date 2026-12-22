@@ -1590,13 +1590,26 @@ function mantisFavoritesOnly(type) {
     }
 }
 
-/** Flips a list between all models and favourites only. */
-function mantisToggleFavoritesOnly(type) {
+/** Flips a list between all models and favourites only. Each view remembers its own card size (eg Big Cards for favourites, Small Cards for everything). */
+function mantisToggleFavoritesOnly(target) {
+    let type = target.type;
+    let wasOnly = mantisFavoritesOnly(type);
+    let wrapper = target.wrapper();
+    let browser = wrapper ? wrapper.browser : null;
     try {
-        localStorage.setItem(`mantis_favorites_only_${type}`, `${!mantisFavoritesOnly(type)}`);
+        if (browser && browser.format) {
+            localStorage.setItem(`mantis_favorites_format_${type}_${wasOnly ? 'favs' : 'all'}`, browser.format);
+        }
+        localStorage.setItem(`mantis_favorites_only_${type}`, `${!wasOnly}`);
+        let wanted = localStorage.getItem(`mantis_favorites_format_${type}_${wasOnly ? 'all' : 'favs'}`);
+        let selector = browser ? document.getElementById(`${browser.id}-format-selector`) : null;
+        if (wanted && selector && selector.value != wanted) {
+            selector.value = wanted;
+            selector.dispatchEvent(new Event('change'));
+        }
     }
     catch (e) {
-        // Just won't be remembered.
+        console.log('Mantis favourites: ' + e);
     }
     mantisWatchFavorites();
 }
@@ -1646,7 +1659,7 @@ function mantisUpdateFavorites(target) {
         button.title = mantisT('Show only your favourites (click again to show everything)');
         button.addEventListener('click', (e) => {
             e.preventDefault();
-            mantisToggleFavoritesOnly(target.type);
+            mantisToggleFavoritesOnly(target);
         });
         header.prepend(button);
     }

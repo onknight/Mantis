@@ -432,6 +432,12 @@ public static class MantisAPI
     /// <summary>Where the chosen printing program's path is saved.</summary>
     public static string PrintProgramFilePath => $"{Program.DataDir}/MantisPrintProgram.txt";
 
+    /// <summary>True if the text looks like a Microsoft Store app ID (eg "Publisher.App_abc123!App"), as listed by PowerShell's Get-StartApps.</summary>
+    public static bool IsStoreAppId(string text)
+    {
+        return System.Text.RegularExpressions.Regex.IsMatch(text, "^[A-Za-z0-9._-]+![A-Za-z0-9._-]+$");
+    }
+
     /// <summary>Reads the saved printing program path, or empty if none.</summary>
     public static string ReadPrintProgram()
     {
@@ -458,11 +464,15 @@ public static class MantisAPI
         program = (program ?? "").Trim().Trim('"').Trim();
         if (program != "")
         {
-            if (!program.ToLowerFast().EndsWith(".exe"))
+            if (IsStoreAppId(program))
             {
-                return new JObject() { ["error"] = "That needs to be the program's .exe file." };
+                // A Microsoft Store app ID (from Get-StartApps), eg Canon PRINT.
             }
-            if (!File.Exists(program))
+            else if (!program.ToLowerFast().EndsWith(".exe"))
+            {
+                return new JObject() { ["error"] = "That needs to be the program's .exe file, or a Store app ID from Get-StartApps." };
+            }
+            else if (!File.Exists(program))
             {
                 return new JObject() { ["error"] = $"Mantis can't find a program at: {program}" };
             }
@@ -483,7 +493,7 @@ public static class MantisAPI
         [API.APIParameter("Path of the picture inside your output folder, eg `finished/2026-12-21/Wildfire.png`.")] string path)
     {
         string program = ReadPrintProgram();
-        if (program == "" || !File.Exists(program))
+        if (program == "" || (!IsStoreAppId(program) && !File.Exists(program)))
         {
             return new JObject() { ["error"] = "No printing program is set up." };
         }
@@ -499,15 +509,25 @@ public static class MantisAPI
         }
         try
         {
-            ProcessStartInfo start = new(program) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(program) };
-            start.ArgumentList.Add(file);
-            Process.Start(start);
+            if (IsStoreAppId(program))
+            {
+                // Store apps can't be handed a file directly, so just open the app; the picture's location goes back to the page to copy.
+                ProcessStartInfo start = new("explorer.exe") { UseShellExecute = false };
+                start.ArgumentList.Add($"shell:AppsFolder\\{program}");
+                Process.Start(start);
+            }
+            else
+            {
+                ProcessStartInfo start = new(program) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(program) };
+                start.ArgumentList.Add(file);
+                Process.Start(start);
+            }
         }
         catch (Exception ex)
         {
             return new JObject() { ["error"] = $"Could not open the printing program: {ex.Message}" };
         }
         Logs.Info($"Mantis sent '{path}' to the printing program.");
-        return new JObject() { ["success"] = true };
+        return new JObject() { ["success"] = true, ["file"] = file, ["store_app"] = IsStoreAppId(program) };
     }
 }

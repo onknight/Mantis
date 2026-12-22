@@ -1747,8 +1747,25 @@ function mantisPrint(src) {
         mantisPrintImage(src);
         return;
     }
-    genericRequest('MantisPrintWithProgram', { 'path': outPath }, () => {
-        doNoticePopover('Opening in your printing program...', 'notice-pop-green');
+    genericRequest('MantisPrintWithProgram', { 'path': outPath }, async (data) => {
+        if (!data.store_app) {
+            doNoticePopover('Opening in your printing program...', 'notice-pop-green');
+            return;
+        }
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(data.file);
+            copied = true;
+        }
+        catch (e) {
+            // Clipboard not allowed; show the location instead.
+        }
+        if (copied) {
+            doNoticePopover('Opening your printing program. The picture\'s location is copied: paste it with Ctrl+V when you pick the file.', 'notice-pop-green');
+        }
+        else {
+            prompt('Opening your printing program. Copy this location to find the picture:', data.file);
+        }
     }, 0, (e) => {
         showError(`${e} Printing from Firefox instead.`);
         mantisPrintImage(src);

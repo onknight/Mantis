@@ -1537,6 +1537,17 @@ function mantisSetPromptFolded(folded) {
     }
 }
 
+/** Moves the Generate button up into the top bar, between the tabs and the RAM meter, so it's always in reach. */
+function mantisMoveGenerateToTop() {
+    let button = document.getElementById('alt_generate_button');
+    let spot = document.querySelector('.mantis-free-memory-item');
+    if (!button || !spot || button.classList.contains('mantis-top-generate')) {
+        return;
+    }
+    button.classList.add('mantis-top-generate');
+    spot.insertBefore(button, spot.firstChild);
+}
+
 /** Adds the fold button beside the + button, and unfolds automatically when you click into the prompt. */
 function mantisSetupPromptFold() {
     let wrapper = document.querySelector('.alt-text-add-button-wrapper');
@@ -1867,6 +1878,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisWatchEditorFrame();
     mantisLoadSignature();
     mantisLoadPrintProgram();
+    mantisMoveGenerateToTop();
     mantisSetupPromptFold();
     mantisHookGpuCrashErrors();
     mantisMarkTranslatable();

@@ -598,3 +598,13 @@
     color: var(--text-soft);
     font-style: italic;
 }
+
+/* Generate button moved up into the top bar */
+.alt-prompt-generate-button.mantis-top-generate {
+    height: 2.4rem;
+    min-width: 9rem;
+    padding: 0 1.2rem;
+    margin-right: 14px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+}

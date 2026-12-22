@@ -2,14 +2,14 @@
 
 cd /d "%~dp0"
 
-if exist SwarmUI (
-    echo SwarmUI is already installed in this folder. If this is incorrect, delete the 'SwarmUI' folder and try again.
+if exist Mantis (
+    echo Mantis is already installed in this folder. If this is incorrect, delete the 'Mantis' folder and try again.
     pause
     exit /b
 )
 
 if exist SwarmUI.sln (
-    echo SwarmUI is already installed in this folder. If this is incorrect, delete 'SwarmUI.sln' and try again.
+    echo Mantis is already installed in this folder. If this is incorrect, delete 'SwarmUI.sln' and try again.
     pause
     exit /b
 )
@@ -29,8 +29,8 @@ IF %ERRORLEVEL% NEQ 0 (
     winget install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements
 )
 
-cmd /c git clone https://github.com/mcmonkeyprojects/SwarmUI
-cd SwarmUI
+cmd /c git clone https://github.com/onknight/Mantis
+cd Mantis
 
 cmd /c .\launch-windows.bat --launch_mode webinstall
 

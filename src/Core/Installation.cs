@@ -277,7 +277,7 @@ public class Installation
         {
             return;
         }
-        string path = $"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}/SwarmUI.url";
+        string path = $"{Environment.GetFolderPath(Environment.SpecialFolder.Desktop)}/Mantis.url";
         string curDir = Directory.GetCurrentDirectory().TrimEnd('\\');
         string content =
             $"""

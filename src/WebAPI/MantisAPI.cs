@@ -1,7 +1,9 @@
 using FreneticUtilities.FreneticExtensions;
 using FreneticUtilities.FreneticToolkit;
+using Hardware.Info;
 using Newtonsoft.Json.Linq;
 using SwarmUI.Accounts;
+using SwarmUI.Backends;
 using SwarmUI.Core;
 using SwarmUI.Text2Image;
 using SwarmUI.Utils;
@@ -43,6 +45,10 @@ public static class MantisAPI
         API.RegisterAPICall(MantisGetPrintProgram, false, Permissions.AdminDebug);
         API.RegisterAPICall(MantisSetPrintProgram, true, Permissions.AdminDebug);
         API.RegisterAPICall(MantisPrintWithProgram, true, Permissions.AdminDebug);
+        API.RegisterAPICall(MantisGetRamGuard, false, Permissions.ControlMemClean);
+        API.RegisterAPICall(MantisSetRamGuard, true, Permissions.ControlMemClean);
+        LoadRamGuard();
+        Program.TickEvent += RamGuardTick;
         T2IEngine.PreGenerateEvent += RecordGeneration;
     }
 
@@ -529,5 +535,178 @@ public static class MantisAPI
         }
         Logs.Info($"Mantis sent '{path}' to the printing program.");
         return new JObject() { ["success"] = true, ["file"] = file, ["store_app"] = IsStoreAppId(program) };
+    }
+
+    /// <summary>Emergency stop: is it on.</summary>
+    public static volatile bool RamGuardOn = true;
+
+    /// <summary>Emergency stop: RAM in use (GB) at or above which a generation counts as in danger.</summary>
+    public static double RamGuardDangerGb = 31;
+
+    /// <summary>Emergency stop: how long (minutes) RAM must sit stuck at the danger level before the generation is stopped.</summary>
+    public static double RamGuardMinutes = 3;
+
+    /// <summary>How much RAM (GB) has to move up or down for it to count as "still moving" (which restarts the timer).</summary>
+    public const double RamGuardMovementGb = 0.5;
+
+    /// <summary>When RAM first got stuck at the danger level (TickCount64 ms), or 0 if it isn't.</summary>
+    public static long RamGuardStuckSince = 0;
+
+    /// <summary>Lowest and highest RAM (GB) seen since it got stuck.</summary>
+    public static double RamGuardLow = 0, RamGuardHigh = 0;
+
+    /// <summary>Unix time of the last emergency stop, and a description of it, for the page to show.</summary>
+    public static long RamGuardLastTrip = 0;
+
+    /// <summary>Description of the last emergency stop.</summary>
+    public static string RamGuardLastTripMessage = "";
+
+    /// <summary>True while an emergency stop is being carried out, so ticks don't overlap.</summary>
+    public static volatile bool RamGuardBusy = false;
+
+    /// <summary>Where emergency stop settings are saved.</summary>
+    public static string RamGuardFilePath => $"{Program.DataDir}/MantisRamGuard.json";
+
+    /// <summary>Loads emergency stop settings.</summary>
+    public static void LoadRamGuard()
+    {
+        try
+        {
+            if (File.Exists(RamGuardFilePath))
+            {
+                JObject data = JObject.Parse(File.ReadAllText(RamGuardFilePath));
+                RamGuardOn = data["on"]?.Value<bool>() ?? true;
+                RamGuardDangerGb = data["danger_gb"]?.Value<double>() ?? 31;
+                RamGuardMinutes = data["minutes"]?.Value<double>() ?? 3;
+            }
+        }
+        catch (Exception ex)
+        {
+            Logs.Warning($"Mantis could not read the RAM emergency stop settings: {ex.Message}");
+        }
+    }
+
+    /// <summary>Resets the "stuck" timer.</summary>
+    public static void RamGuardReset()
+    {
+        RamGuardStuckSince = 0;
+    }
+
+    /// <summary>True if any backend is busy generating or loading, or anything is queued.</summary>
+    public static bool AnythingGenerating()
+    {
+        return Program.Backends.QueuedRequests > 0 || Program.Backends.AllBackends.Values.Any(b => b.CheckIsInUseAtAll);
+    }
+
+    /// <summary>Runs every second. If a generation is going and RAM has sat stuck at the danger level for too long, stops it and frees memory.</summary>
+    public static void RamGuardTick()
+    {
+        try
+        {
+            if (!RamGuardOn || RamGuardBusy || !AnythingGenerating())
+            {
+                RamGuardReset();
+                return;
+            }
+            MemoryStatus mem = SystemStatusMonitor.HardwareInfo?.MemoryStatus;
+            if (mem is null || mem.TotalPhysical == 0)
+            {
+                return;
+            }
+            double usedGb = (mem.TotalPhysical - mem.AvailablePhysical) / (1024.0 * 1024 * 1024);
+            if (usedGb < RamGuardDangerGb)
+            {
+                RamGuardReset();
+                return;
+            }
+            long now = Environment.TickCount64;
+            if (RamGuardStuckSince == 0)
+            {
+                RamGuardStuckSince = now;
+                RamGuardLow = usedGb;
+                RamGuardHigh = usedGb;
+                return;
+            }
+            RamGuardLow = Math.Min(RamGuardLow, usedGb);
+            RamGuardHigh = Math.Max(RamGuardHigh, usedGb);
+            if (RamGuardHigh - RamGuardLow > RamGuardMovementGb)
+            {
+                // RAM is still moving, so the generation is probably still working. Start the timer again from here.
+                RamGuardStuckSince = now;
+                RamGuardLow = usedGb;
+                RamGuardHigh = usedGb;
+                return;
+            }
+            if (now - RamGuardStuckSince < RamGuardMinutes * 60_000)
+            {
+                return;
+            }
+            RamGuardBusy = true;
+            RamGuardReset();
+            string message = $"RAM sat stuck at {usedGb:0.0} GB (danger level {RamGuardDangerGb:0.#} GB) for {RamGuardMinutes:0.#} minutes, so Mantis stopped the picture and freed memory.";
+            Logs.Warning($"Mantis emergency stop: {message}");
+            _ = Utilities.RunCheckedTask(async () =>
+            {
+                try
+                {
+                    foreach (Session session in Program.Sessions.Sessions.Values.ToArray())
+                    {
+                        session.Interrupt();
+                    }
+                    await Task.Delay(2000);
+                    List<Task<bool>> tasks = [];
+                    foreach (AbstractBackend backend in Program.Backends.RunningBackendsOfType<AbstractBackend>())
+                    {
+                        tasks.Add(backend.FreeMemory(true));
+                    }
+                    await Task.WhenAll(tasks);
+                    Utilities.CleanRAM();
+                    RamGuardLastTripMessage = message;
+                    RamGuardLastTrip = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                }
+                finally
+                {
+                    RamGuardBusy = false;
+                }
+            }, "Mantis emergency stop");
+        }
+        catch (Exception ex)
+        {
+            Logs.Warning($"Mantis RAM guard tick failed: {ex.Message}");
+        }
+    }
+
+    [API.APIDescription("(Mantis) Gets the RAM emergency stop settings and the last time it stopped a picture.", "\"on\": true, \"danger_gb\": 31, \"minutes\": 3, \"last_trip\": 0, \"last_trip_message\": \"\"")]
+    public static async Task<JObject> MantisGetRamGuard(Session session)
+    {
+        return new JObject()
+        {
+            ["on"] = RamGuardOn,
+            ["danger_gb"] = RamGuardDangerGb,
+            ["minutes"] = RamGuardMinutes,
+            ["last_trip"] = RamGuardLastTrip,
+            ["last_trip_message"] = RamGuardLastTripMessage
+        };
+    }
+
+    [API.APIDescription("(Mantis) Sets the RAM emergency stop settings.", "\"success\": true")]
+    public static async Task<JObject> MantisSetRamGuard(Session session,
+        [API.APIParameter("Whether the emergency stop is on.")] bool on,
+        [API.APIParameter("RAM in use (GB) that counts as the danger level.")] double danger_gb,
+        [API.APIParameter("How many minutes RAM must sit stuck at the danger level before the picture is stopped.")] double minutes)
+    {
+        RamGuardOn = on;
+        RamGuardDangerGb = Math.Clamp(danger_gb, 1, 4096);
+        RamGuardMinutes = Math.Clamp(minutes, 0.5, 60);
+        RamGuardReset();
+        try
+        {
+            File.WriteAllText(RamGuardFilePath, new JObject() { ["on"] = RamGuardOn, ["danger_gb"] = RamGuardDangerGb, ["minutes"] = RamGuardMinutes }.ToString());
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not save the setting: {ex.Message}" };
+        }
+        return new JObject() { ["success"] = true };
     }
 }

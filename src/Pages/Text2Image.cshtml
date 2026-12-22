@@ -101,6 +101,13 @@
                 </span>
             </div>
             <input type="range" class="mantis-ram-slider" autocomplete="off" id="mantis_ram_limit" min="4" max="32" step="1" value="24" oninput="mantisSaveRamSettings()">
+            <div class="mantis-ram-settings-title mantis-ram-guard-title">Emergency Stop</div>
+            <label class="mantis-ram-settings-row"><input type="checkbox" autocomplete="off" id="mantis_guard_on" onchange="mantisSaveRamGuard()"> Stop a picture if RAM gets stuck at the danger level</label>
+            <div class="mantis-ram-settings-row"><span>Danger level: <b id="mantis_guard_danger_text">31 GB</b></span></div>
+            <input type="range" class="mantis-ram-slider" autocomplete="off" id="mantis_guard_danger" min="4" max="32" step="0.5" value="31" oninput="mantisShowRamGuard()" onchange="mantisSaveRamGuard()">
+            <div class="mantis-ram-settings-row"><span>Stuck for: <b id="mantis_guard_minutes_text">3 minutes</b></span></div>
+            <input type="range" class="mantis-ram-slider" autocomplete="off" id="mantis_guard_minutes" min="1" max="15" step="1" value="3" oninput="mantisShowRamGuard()" onchange="mantisSaveRamGuard()">
+            <div class="mantis-ram-guard-note">While RAM keeps moving, the picture is left alone.</div>
             <div class="mantis-ram-settings-row">
                 <span>Ollama address</span>
                 <input type="text" autocomplete="off" id="mantis_ollama_address" value="http://localhost:11434" onchange="mantisSaveRamSettings()">

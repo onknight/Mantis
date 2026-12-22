@@ -554,3 +554,16 @@
 .mantis-print-status {
     color: var(--text-soft);
 }
+
+/* Emergency stop section in the RAM Watchdog panel */
+.mantis-ram-guard-title {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--light-border);
+    color: #FFB300;
+}
+.mantis-ram-guard-note {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+}

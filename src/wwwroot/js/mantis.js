@@ -1380,6 +1380,7 @@ function mantisUpdateRamMeter() {
         if (Math.round(totalGb) != Math.round(mantisRamTotalGb)) {
             mantisRamTotalGb = totalGb;
             getRequiredElementById('mantis_ram_limit').max = `${Math.round(totalGb)}`;
+            getRequiredElementById('mantis_guard_danger').max = `${Math.round(totalGb)}`;
             mantisShowRamLimit();
         }
         let fill = getRequiredElementById('mantis_ram_fill');
@@ -1450,6 +1451,47 @@ function mantisStepRamLimit(change) {
     value = Math.max(parseInt(slider.min), Math.min(parseInt(slider.max), value));
     slider.value = `${value}`;
     mantisSaveRamSettings();
+}
+
+/** Unix time of the last emergency stop already shown, so old ones aren't shown again. */
+let mantisGuardSeenTrip = -1;
+
+/** Updates the emergency stop labels from the sliders. */
+function mantisShowRamGuard() {
+    getRequiredElementById('mantis_guard_danger_text').innerText = `${parseFloat(getRequiredElementById('mantis_guard_danger').value)} GB`;
+    let minutes = parseInt(getRequiredElementById('mantis_guard_minutes').value);
+    getRequiredElementById('mantis_guard_minutes_text').innerText = minutes == 1 ? '1 minute' : `${minutes} minutes`;
+}
+
+/** Saves the emergency stop settings to the server. */
+function mantisSaveRamGuard() {
+    mantisShowRamGuard();
+    genericRequest('MantisSetRamGuard', {
+        'on': getRequiredElementById('mantis_guard_on').checked,
+        'danger_gb': parseFloat(getRequiredElementById('mantis_guard_danger').value),
+        'minutes': parseInt(getRequiredElementById('mantis_guard_minutes').value)
+    }, () => { });
+}
+
+/** Loads emergency stop settings, and tells you if it stopped a picture since last time. */
+function mantisCheckRamGuard(firstLoad) {
+    genericRequest('MantisGetRamGuard', {}, data => {
+        if (firstLoad) {
+            getRequiredElementById('mantis_guard_on').checked = data.on;
+            getRequiredElementById('mantis_guard_danger').value = `${data.danger_gb}`;
+            getRequiredElementById('mantis_guard_minutes').value = `${Math.round(data.minutes)}`;
+            mantisShowRamGuard();
+        }
+        if (mantisGuardSeenTrip < 0) {
+            mantisGuardSeenTrip = data.last_trip;
+            return;
+        }
+        if (data.last_trip > mantisGuardSeenTrip) {
+            mantisGuardSeenTrip = data.last_trip;
+            showError(`Emergency stop: ${data.last_trip_message}`);
+            mantisUpdateRamMeter();
+        }
+    }, 0, () => { });
 }
 
 /** Opens or closes the watchdog panel under the RAM meter. */
@@ -1623,6 +1665,8 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisWatchEditorFrame();
     mantisLoadSignature();
     mantisLoadPrintProgram();
+    mantisCheckRamGuard(true);
+    setInterval(() => mantisCheckRamGuard(false), 5000);
     mantisUpdateRamMeter();
     getRequiredElementById('mantiscleanuptabbutton').addEventListener('shown.bs.tab', () => mantisCleanupLoad());
     let tabButton = document.getElementById('mantisedittabbutton');

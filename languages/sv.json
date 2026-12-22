@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Ditt grafikkort kraschade",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Grafikkortets drivrutin slutade svara medan en bild skapades, så ComfyUI kan inte skapa fler förrän Mantis startas om. Allt som fortfarande står i kö kommer att misslyckas.",
         "Tip: let each picture finish before switching models.": "Tips: låt varje bild bli klar innan du byter modell.",
-        "Restart Mantis now": "Starta om Mantis nu"
+        "Restart Mantis now": "Starta om Mantis nu",
+        "Show the prompt boxes": "Visa promptrutorna",
+        "Fold the prompt boxes away": "Fäll ihop promptrutorna",
+        "Prompt folded away. Click the arrow to show it.": "Prompten är hopfälld. Klicka på pilen för att visa den."
     }
 }

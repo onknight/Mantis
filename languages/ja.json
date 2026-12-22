@@ -797,6 +797,9 @@
         "Your graphics card crashed": "グラフィックカードがクラッシュしました",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "画像の作成中にグラフィックカードのドライバーが応答しなくなったため、Mantis を再起動するまで ComfyUI は画像を作成できません。キューに残っているものは失敗します。",
         "Tip: let each picture finish before switching models.": "ヒント: モデルを切り替える前に、各画像の完成を待ってください。",
-        "Restart Mantis now": "今すぐ Mantis を再起動"
+        "Restart Mantis now": "今すぐ Mantis を再起動",
+        "Show the prompt boxes": "プロンプト欄を表示",
+        "Fold the prompt boxes away": "プロンプト欄をたたむ",
+        "Prompt folded away. Click the arrow to show it.": "プロンプトはたたまれています。矢印をクリックすると表示されます。"
     }
 }

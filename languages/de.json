@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Deine Grafikkarte ist abgestürzt",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Der Grafikkartentreiber hat beim Erstellen eines Bildes nicht mehr reagiert, daher kann ComfyUI erst nach einem Neustart von Mantis weitere Bilder erstellen. Alles, was noch in der Warteschlange ist, schlägt fehl.",
         "Tip: let each picture finish before switching models.": "Tipp: Lass jedes Bild fertig werden, bevor du das Modell wechselst.",
-        "Restart Mantis now": "Mantis jetzt neu starten"
+        "Restart Mantis now": "Mantis jetzt neu starten",
+        "Show the prompt boxes": "Eingabefelder anzeigen",
+        "Fold the prompt boxes away": "Eingabefelder einklappen",
+        "Prompt folded away. Click the arrow to show it.": "Eingabe eingeklappt. Klicke auf den Pfeil, um sie anzuzeigen."
     }
 }

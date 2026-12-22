@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Sua placa de vídeo travou",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "O driver da placa de vídeo parou de responder enquanto criava uma imagem, então o ComfyUI não consegue criar mais nada até o Mantis reiniciar. Tudo o que ainda estiver na fila vai falhar.",
         "Tip: let each picture finish before switching models.": "Dica: deixe cada imagem terminar antes de trocar de modelo.",
-        "Restart Mantis now": "Reiniciar o Mantis agora"
+        "Restart Mantis now": "Reiniciar o Mantis agora",
+        "Show the prompt boxes": "Mostrar as caixas de prompt",
+        "Fold the prompt boxes away": "Recolher as caixas de prompt",
+        "Prompt folded away. Click the arrow to show it.": "Prompt recolhido. Clique na seta para mostrá-lo."
     }
 }

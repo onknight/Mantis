@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Je videokaart is gecrasht",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Het stuurprogramma van de videokaart reageerde niet meer tijdens het maken van een afbeelding, dus ComfyUI kan niets meer maken tot Mantis opnieuw start. Alles wat nog in de wachtrij staat, mislukt.",
         "Tip: let each picture finish before switching models.": "Tip: laat elke afbeelding klaar zijn voordat je van model wisselt.",
-        "Restart Mantis now": "Mantis nu herstarten"
+        "Restart Mantis now": "Mantis nu herstarten",
+        "Show the prompt boxes": "Promptvakken tonen",
+        "Fold the prompt boxes away": "Promptvakken inklappen",
+        "Prompt folded away. Click the arrow to show it.": "Prompt ingeklapt. Klik op de pijl om hem te tonen."
     }
 }

@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Ekran kartın çöktü",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Ekran kartı sürücüsü bir resim oluşturulurken yanıt vermeyi bıraktı; bu yüzden Mantis yeniden başlatılana kadar ComfyUI başka resim oluşturamaz. Kuyrukta kalan her şey başarısız olacak.",
         "Tip: let each picture finish before switching models.": "İpucu: modeli değiştirmeden önce her resmin bitmesini bekle.",
-        "Restart Mantis now": "Mantis'i şimdi yeniden başlat"
+        "Restart Mantis now": "Mantis'i şimdi yeniden başlat",
+        "Show the prompt boxes": "İstem kutularını göster",
+        "Fold the prompt boxes away": "İstem kutularını katla",
+        "Prompt folded away. Click the arrow to show it.": "İstem katlandı. Göstermek için oka tıkla."
     }
 }

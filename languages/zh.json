@@ -797,6 +797,9 @@
         "Your graphics card crashed": "你的显卡崩溃了",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "生成图片时显卡驱动停止响应，因此在 Mantis 重启之前 ComfyUI 无法再生成图片。队列中剩余的任务都会失败。",
         "Tip: let each picture finish before switching models.": "提示：切换模型前，请等每张图片生成完成。",
-        "Restart Mantis now": "立即重启 Mantis"
+        "Restart Mantis now": "立即重启 Mantis",
+        "Show the prompt boxes": "显示提示词框",
+        "Fold the prompt boxes away": "折叠提示词框",
+        "Prompt folded away. Click the arrow to show it.": "提示词已折叠。点击箭头即可显示。"
     }
 }

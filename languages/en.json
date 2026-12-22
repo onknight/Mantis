@@ -796,6 +796,9 @@
         "Your graphics card crashed": "",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "",
         "Tip: let each picture finish before switching models.": "",
-        "Restart Mantis now": ""
+        "Restart Mantis now": "",
+        "Show the prompt boxes": "",
+        "Fold the prompt boxes away": "",
+        "Prompt folded away. Click the arrow to show it.": ""
     }
 }

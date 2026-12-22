@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Видеокарта дала сбой",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Драйвер видеокарты перестал отвечать во время создания изображения, поэтому ComfyUI ничего не сможет создать, пока Mantis не перезапустится. Всё, что осталось в очереди, завершится ошибкой.",
         "Tip: let each picture finish before switching models.": "Совет: дождитесь готовности каждого изображения, прежде чем менять модель.",
-        "Restart Mantis now": "Перезапустить Mantis сейчас"
+        "Restart Mantis now": "Перезапустить Mantis сейчас",
+        "Show the prompt boxes": "Показать поля запроса",
+        "Fold the prompt boxes away": "Свернуть поля запроса",
+        "Prompt folded away. Click the arrow to show it.": "Запрос свёрнут. Нажмите на стрелку, чтобы показать его."
     }
 }

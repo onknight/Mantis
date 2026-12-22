@@ -797,6 +797,9 @@
         "Your graphics card crashed": "Votre carte graphique a planté",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Le pilote de la carte graphique a cessé de répondre pendant la création d'une image : ComfyUI ne peut plus rien créer tant que Mantis n'a pas redémarré. Tout ce qui reste en file d'attente échouera.",
         "Tip: let each picture finish before switching models.": "Astuce : laissez chaque image se terminer avant de changer de modèle.",
-        "Restart Mantis now": "Redémarrer Mantis maintenant"
+        "Restart Mantis now": "Redémarrer Mantis maintenant",
+        "Show the prompt boxes": "Afficher les zones de prompt",
+        "Fold the prompt boxes away": "Replier les zones de prompt",
+        "Prompt folded away. Click the arrow to show it.": "Prompt replié. Cliquez sur la flèche pour l'afficher."
     }
 }

@@ -1506,6 +1506,66 @@ function mantisUpdateProgressPercents() {
 }
 setInterval(mantisUpdateProgressPercents, 250);
 
+// ---------------- Fold away the prompt boxes ----------------
+
+/** True while the prompt boxes are folded down to one short line. */
+let mantisPromptFolded = false;
+
+/** Folds or unfolds the prompt boxes, and remembers the choice. */
+function mantisSetPromptFolded(folded) {
+    mantisPromptFolded = folded;
+    let region = document.getElementById('alt_prompt_region');
+    let button = document.getElementById('mantis_prompt_fold_button');
+    if (!region || !button) {
+        return;
+    }
+    region.classList.toggle('mantis-prompt-folded', folded);
+    let boxes = region.querySelector('.alt_prompt_textboxes');
+    if (boxes) {
+        boxes.dataset.mantisFoldedLabel = mantisT('Prompt folded away. Click the arrow to show it.');
+    }
+    button.innerHTML = folded ? '&#x25B4;' : '&#x25BE;';
+    button.title = folded ? mantisT('Show the prompt boxes') : mantisT('Fold the prompt boxes away');
+    try {
+        localStorage.setItem('mantis_prompt_folded', `${folded}`);
+    }
+    catch (e) {
+        // Just won't be remembered.
+    }
+    if (typeof genTabLayout != 'undefined') {
+        genTabLayout.altPromptSizeHandle();
+    }
+}
+
+/** Adds the fold button beside the + button, and unfolds automatically when you click into the prompt. */
+function mantisSetupPromptFold() {
+    let wrapper = document.querySelector('.alt-text-add-button-wrapper');
+    if (!wrapper || document.getElementById('mantis_prompt_fold_button')) {
+        return;
+    }
+    let button = document.createElement('span');
+    button.className = 'basic-button mantis-prompt-fold-button';
+    button.id = 'mantis_prompt_fold_button';
+    button.addEventListener('click', () => mantisSetPromptFolded(!mantisPromptFolded));
+    wrapper.appendChild(button);
+    let prompt = document.getElementById('alt_prompt_textbox');
+    if (prompt) {
+        prompt.addEventListener('focus', () => {
+            if (mantisPromptFolded) {
+                mantisSetPromptFolded(false);
+            }
+        });
+    }
+    let saved = false;
+    try {
+        saved = localStorage.getItem('mantis_prompt_folded') == 'true';
+    }
+    catch (e) {
+        // Nothing saved.
+    }
+    mantisSetPromptFolded(saved);
+}
+
 /** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */
 function mantisUpdateRamMeter() {
     if (document.hidden) {
@@ -1807,6 +1867,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisWatchEditorFrame();
     mantisLoadSignature();
     mantisLoadPrintProgram();
+    mantisSetupPromptFold();
     mantisHookGpuCrashErrors();
     mantisMarkTranslatable();
     mantisCheckRamGuard(true);

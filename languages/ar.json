@@ -797,6 +797,9 @@
         "Your graphics card crashed": "تعطلت بطاقة الرسومات",
         "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "توقف تعريف بطاقة الرسومات عن الاستجابة أثناء إنشاء صورة، لذلك لا يستطيع ComfyUI إنشاء المزيد حتى تتم إعادة تشغيل Mantis. سيفشل كل ما تبقى في قائمة الانتظار.",
         "Tip: let each picture finish before switching models.": "نصيحة: اترك كل صورة تكتمل قبل تبديل النموذج.",
-        "Restart Mantis now": "إعادة تشغيل Mantis الآن"
+        "Restart Mantis now": "إعادة تشغيل Mantis الآن",
+        "Show the prompt boxes": "إظهار مربعات الوصف",
+        "Fold the prompt boxes away": "طي مربعات الوصف",
+        "Prompt folded away. Click the arrow to show it.": "تم طي الوصف. انقر على السهم لإظهاره."
     }
 }

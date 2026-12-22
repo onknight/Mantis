@@ -6,6 +6,7 @@ using SwarmUI.Core;
 using SwarmUI.Text2Image;
 using SwarmUI.Utils;
 using System.IO;
+using System.Net.Http;
 
 namespace SwarmUI.WebAPI;
 
@@ -37,6 +38,7 @@ public static class MantisAPI
         API.RegisterAPICall(MantisListTrash, false, Permissions.FundamentalModelAccess);
         API.RegisterAPICall(MantisRestoreModel, true, Permissions.DeleteModels);
         API.RegisterAPICall(MantisDeleteFromTrash, true, Permissions.DeleteModels);
+        API.RegisterAPICall(MantisUnloadOllama, true, Permissions.ControlMemClean);
         T2IEngine.PreGenerateEvent += RecordGeneration;
     }
 
@@ -384,5 +386,42 @@ public static class MantisAPI
         RemoveEmptyFolders(Path.GetDirectoryName(source), trashDir);
         Logs.Info($"Mantis deleted {subtype} model '{modelName}' from the Trash (sent to the Recycle Bin).");
         return new JObject() { ["success"] = true };
+    }
+
+    [API.APIDescription("(Mantis) Asks a local Ollama server to drop every loaded model from memory. Ollama itself keeps running.", "\"unloaded\": 1")]
+    public static async Task<JObject> MantisUnloadOllama(Session session,
+        [API.APIParameter("Address of the Ollama server.")] string address = "http://localhost:11434")
+    {
+        address = address.Trim().TrimEnd('/');
+        if (!address.StartsWith("http://") && !address.StartsWith("https://"))
+        {
+            return new JObject() { ["error"] = "The Ollama address must start with http:// or https://" };
+        }
+        try
+        {
+            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(10));
+            HttpResponseMessage response = await Utilities.UtilWebClient.GetAsync($"{address}/api/ps", timeout.Token);
+            JObject running = (await response.Content.ReadAsStringAsync()).ParseToJson();
+            int unloaded = 0;
+            if (running["models"] is JArray models)
+            {
+                foreach (JToken model in models)
+                {
+                    string name = model["name"]?.ToString();
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        continue;
+                    }
+                    await Utilities.UtilWebClient.PostJson($"{address}/api/generate", new JObject() { ["model"] = name, ["keep_alive"] = 0 });
+                    unloaded++;
+                }
+            }
+            Logs.Info($"Mantis asked Ollama to unload {unloaded} model(s).");
+            return new JObject() { ["unloaded"] = unloaded };
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not reach Ollama at {address}. Is it running? ({ex.Message})" };
+        }
     }
 }

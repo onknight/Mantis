@@ -963,6 +963,12 @@ function mantisUpdateRamMeter() {
         }
         let gb = (bytes) => (bytes / (1024 * 1024 * 1024)).toFixed(1);
         let percent = ram.used / ram.total * 100;
+        let totalGb = ram.total / (1024 * 1024 * 1024);
+        if (Math.round(totalGb) != Math.round(mantisRamTotalGb)) {
+            mantisRamTotalGb = totalGb;
+            getRequiredElementById('mantis_ram_limit').max = `${Math.round(totalGb)}`;
+            mantisShowRamLimit();
+        }
         let fill = getRequiredElementById('mantis_ram_fill');
         fill.style.width = `${Math.min(100, percent)}%`;
         fill.classList.toggle('mantis-ram-warn', percent >= 75 && percent < 90);
@@ -975,6 +981,165 @@ function mantisUpdateRamMeter() {
         getRequiredElementById('mantis_ram_label').innerText = text;
     }, 0, () => { });
 }
+
+// ---------------- RAM Watchdog ----------------
+
+/** Total system RAM in GB, from the last meter update. */
+let mantisRamTotalGb = 32;
+
+/** Reads a saved watchdog setting from browser storage. */
+function mantisGetRamSetting(key, fallback) {
+    try {
+        let value = localStorage.getItem(key);
+        return value == null ? fallback : value;
+    }
+    catch (e) {
+        return fallback;
+    }
+}
+
+/** Fills the watchdog panel from saved settings. */
+function mantisLoadRamSettings() {
+    getRequiredElementById('mantis_watchdog_on').checked = mantisGetRamSetting('mantis_watchdog_on', 'true') == 'true';
+    getRequiredElementById('mantis_ram_limit').value = mantisGetRamSetting('mantis_ram_limit', '24');
+    getRequiredElementById('mantis_ollama_address').value = mantisGetRamSetting('mantis_ollama_address', 'http://localhost:11434');
+    mantisShowRamLimit();
+}
+
+/** Saves the watchdog panel's settings. */
+function mantisSaveRamSettings() {
+    try {
+        localStorage.setItem('mantis_watchdog_on', `${getRequiredElementById('mantis_watchdog_on').checked}`);
+        localStorage.setItem('mantis_ram_limit', getRequiredElementById('mantis_ram_limit').value);
+        localStorage.setItem('mantis_ollama_address', getRequiredElementById('mantis_ollama_address').value);
+    }
+    catch (e) {
+        // Settings just won't be remembered.
+    }
+    mantisShowRamLimit();
+}
+
+/** Updates the limit text and the limit mark on the RAM bar. */
+function mantisShowRamLimit() {
+    let slider = getRequiredElementById('mantis_ram_limit');
+    let limit = parseFloat(slider.value);
+    getRequiredElementById('mantis_ram_limit_text').innerText = `${limit} GB of ${Math.round(mantisRamTotalGb)} GB`;
+    let mark = getRequiredElementById('mantis_ram_limit_mark');
+    let on = getRequiredElementById('mantis_watchdog_on').checked;
+    mark.style.display = on ? '' : 'none';
+    mark.style.left = `${Math.min(100, limit / mantisRamTotalGb * 100)}%`;
+}
+
+/** Opens or closes the watchdog panel under the RAM meter. */
+function mantisToggleRamSettings() {
+    let panel = getRequiredElementById('mantis_ram_settings');
+    panel.style.display = panel.style.display == 'none' ? '' : 'none';
+}
+
+/** Asks Ollama to drop its loaded models from memory. Resolves true if it worked. */
+async function mantisUnloadOllama() {
+    let status = getRequiredElementById('mantis_ollama_status');
+    status.innerText = 'Unloading...';
+    try {
+        let data = await mantisApi('MantisUnloadOllama', { 'address': getRequiredElementById('mantis_ollama_address').value });
+        status.innerText = data.unloaded > 0 ? `Unloaded ${data.unloaded} model${data.unloaded == 1 ? '' : 's'}` : 'Nothing was loaded';
+        setTimeout(mantisUpdateRamMeter, 1500);
+        return true;
+    }
+    catch (e) {
+        status.innerText = `${e}`;
+        return false;
+    }
+}
+
+/** Frees Mantis's own memory (graphics card and RAM). Resolves when done. */
+function mantisFreeMemoryAsync() {
+    return new Promise(resolve => {
+        genericRequest('FreeBackendMemory', { 'system_ram': true }, () => resolve(true), 0, () => resolve(false));
+    });
+}
+
+/** Shows the over-the-limit warning with choices. */
+function mantisShowRamWarning(usedGb, limitGb, go) {
+    let old = document.getElementById('mantis_ram_warning');
+    if (old) {
+        old.remove();
+    }
+    let overlay = createDiv('mantis_ram_warning', 'mantis-ram-warning');
+    overlay.innerHTML = `<div class="mantis-ram-warning-box">
+            <div class="mantis-ram-warning-title">RAM is running high</div>
+            <div class="mantis-ram-warning-text">Your computer is using <b>${usedGb.toFixed(1)} GB</b> of RAM, which is over your limit of <b>${limitGb} GB</b>. Generating now could lock things up.</div>
+            <div class="mantis-ram-warning-buttons">
+                <button class="basic-button" data-choice="free">Free Memory, then Generate</button>
+                <button class="basic-button" data-choice="ollama">Unload Ollama, then Generate</button>
+                <button class="basic-button" data-choice="both">Do Both, then Generate</button>
+                <button class="basic-button" data-choice="anyway">Generate Anyway</button>
+                <button class="basic-button" data-choice="cancel">Cancel</button>
+            </div>
+            <div class="mantis-ram-warning-status"></div>
+        </div>`;
+    let status = overlay.querySelector('.mantis-ram-warning-status');
+    for (let button of overlay.querySelectorAll('button')) {
+        button.addEventListener('click', async () => {
+            let choice = button.dataset.choice;
+            if (choice == 'cancel') {
+                overlay.remove();
+                return;
+            }
+            for (let other of overlay.querySelectorAll('button')) {
+                other.disabled = true;
+            }
+            if (choice == 'ollama' || choice == 'both') {
+                status.innerText = 'Unloading Ollama...';
+                await mantisUnloadOllama();
+            }
+            if (choice == 'free' || choice == 'both') {
+                status.innerText = 'Freeing memory...';
+                await mantisFreeMemoryAsync();
+            }
+            if (choice != 'anyway') {
+                status.innerText = 'Letting memory settle...';
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                mantisUpdateRamMeter();
+            }
+            overlay.remove();
+            go();
+        });
+    }
+    document.body.appendChild(overlay);
+}
+
+/** Checks RAM before a generation. Runs go() right away if under the limit, otherwise asks first. */
+function mantisWatchdogCheck(go) {
+    if (!getRequiredElementById('mantis_watchdog_on').checked) {
+        go();
+        return;
+    }
+    let limitGb = parseFloat(getRequiredElementById('mantis_ram_limit').value);
+    genericRequest('GetServerResourceInfo', {}, data => {
+        let ram = data.system_ram;
+        if (!ram || !ram.total) {
+            go();
+            return;
+        }
+        let usedGb = ram.used / (1024 * 1024 * 1024);
+        if (usedGb < limitGb) {
+            go();
+            return;
+        }
+        mantisShowRamWarning(usedGb, limitGb, go);
+    }, 0, () => go());
+}
+
+/** Makes the Generate button (and Enter key) go through the RAM check first. */
+function mantisHookGenerateButton() {
+    let original = mainGenHandler.doGenerateButton.bind(mainGenHandler);
+    mainGenHandler.doGenerateButton = (e) => {
+        let altKey = e && e.altKey;
+        mantisWatchdogCheck(() => original({ 'altKey': altKey }));
+    };
+}
+
 setInterval(mantisUpdateRamMeter, 3000);
 document.addEventListener('visibilitychange', mantisUpdateRamMeter);
 
@@ -1030,6 +1195,8 @@ setTimeout(mantisHideSplash, 10000); // never stay stuck on the splash
 
 document.addEventListener('DOMContentLoaded', () => {
     mantisHideComfyWorkflowTab();
+    mantisLoadRamSettings();
+    mantisHookGenerateButton();
     mantisUpdateRamMeter();
     getRequiredElementById('mantiscleanuptabbutton').addEventListener('shown.bs.tab', () => mantisCleanupLoad());
     let tabButton = document.getElementById('mantisedittabbutton');

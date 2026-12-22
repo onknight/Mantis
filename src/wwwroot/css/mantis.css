@@ -388,3 +388,86 @@
     align-items: center;
     gap: 12px;
 }
+
+/* RAM Watchdog */
+.mantis-ram-meter {
+    cursor: pointer;
+}
+.mantis-ram-bar {
+    position: relative;
+}
+.mantis-ram-limit-mark {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #FFFFFF;
+    opacity: 0.85;
+}
+.mantis-free-memory-item {
+    position: relative;
+}
+.mantis-ram-settings {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1000;
+    width: 320px;
+    padding: 12px;
+    border: 1px solid var(--light-border);
+    border-radius: 10px;
+    background: var(--background-panel);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.mantis-ram-settings-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #00E676;
+}
+.mantis-ram-settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0;
+}
+.mantis-ram-settings-row input[type="range"] {
+    width: 100%;
+}
+.mantis-ram-settings-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+.mantis-ram-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+}
+.mantis-ram-warning-box {
+    max-width: 440px;
+    padding: 18px 20px;
+    border: 2px solid #FFB300;
+    border-radius: 12px;
+    background: var(--background-panel);
+}
+.mantis-ram-warning-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #FFB300;
+    margin-bottom: 8px;
+}
+.mantis-ram-warning-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+.mantis-ram-warning-status {
+    margin-top: 8px;
+    color: var(--text-soft);
+}

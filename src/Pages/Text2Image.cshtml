@@ -86,9 +86,25 @@
         <a class="nav-link translate" data-bs-toggle="tab" href="#server_tab" id="servertabbutton" aria-selected="false" tabindex="-1" role="tab">Server</a>
     </li>
     <li class="nav-item ms-auto mantis-free-memory-item" role="presentation" data-requiredpermission="control_mem_clean">
-        <div class="mantis-ram-meter" id="mantis_ram_meter" title="System RAM in use">
+        <div class="mantis-ram-meter" id="mantis_ram_meter" title="System RAM in use. Click to set your RAM limit." onclick="mantisToggleRamSettings()">
             <span class="mantis-ram-label" id="mantis_ram_label">RAM</span>
-            <div class="mantis-ram-bar"><div class="mantis-ram-fill" id="mantis_ram_fill"></div></div>
+            <div class="mantis-ram-bar"><div class="mantis-ram-fill" id="mantis_ram_fill"></div><div class="mantis-ram-limit-mark" id="mantis_ram_limit_mark"></div></div>
+        </div>
+        <div class="mantis-ram-settings" id="mantis_ram_settings" style="display:none">
+            <div class="mantis-ram-settings-title">RAM Watchdog</div>
+            <label class="mantis-ram-settings-row"><input type="checkbox" autocomplete="off" id="mantis_watchdog_on" onchange="mantisSaveRamSettings()"> Warn me before generating if RAM is over my limit</label>
+            <div class="mantis-ram-settings-row">
+                <span>Limit: <b id="mantis_ram_limit_text">24 GB</b></span>
+                <input type="range" autocomplete="off" id="mantis_ram_limit" min="4" max="32" step="1" value="24" oninput="mantisSaveRamSettings()">
+            </div>
+            <div class="mantis-ram-settings-row">
+                <span>Ollama address</span>
+                <input type="text" autocomplete="off" id="mantis_ollama_address" value="http://localhost:11434" onchange="mantisSaveRamSettings()">
+            </div>
+            <div class="mantis-ram-settings-row">
+                <button class="basic-button" onclick="mantisUnloadOllama()">Unload Ollama now</button>
+                <span id="mantis_ollama_status"></span>
+            </div>
         </div>
         <button class="basic-button mantis-free-memory-button" id="mantis_free_memory_button" onclick="mantisFreeMemory()" title="Unloads models from your graphics card and clears ComfyUI's memory cache">Free Memory</button>
     </li>

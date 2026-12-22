@@ -685,3 +685,9 @@
 .mantis-fav-star.mantis-fav-on {
     color: #FFB300;
 }
+
+/* Hide the Root / https folder tree in Models and LoRAs, keeping only the Favourites panel there */
+#modelbrowser-foldertree > *:not(.mantis-favorites),
+#sdlorabrowser-foldertree > *:not(.mantis-favorites) {
+    display: none !important;
+}

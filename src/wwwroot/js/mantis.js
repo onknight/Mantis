@@ -1540,7 +1540,15 @@ function mantisMoveGenerateToTop() {
         return;
     }
     button.classList.add('mantis-top-generate');
-    spot.insertBefore(button, spot.firstChild);
+    // Move the whole original button group (Generate, the arrow menu and the stop X) so it looks just like it did under the prompt.
+    let group = button.closest('.alt-prompt-buttons-wrapper');
+    if (group) {
+        group.classList.add('mantis-top-generate-group');
+        spot.insertBefore(group, spot.firstChild);
+    }
+    else {
+        spot.insertBefore(button, spot.firstChild);
+    }
 }
 
 // ---------------- Favourites: a star on each card, and a "Favourites" button in the Models and LoRAs lists ----------------

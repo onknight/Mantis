@@ -612,6 +612,24 @@
     border-radius: 8px;
 }
 
+/* The original Generate / arrow / stop group, moved up into the top bar as one piece */
+.alt-prompt-buttons-wrapper.mantis-top-generate-group {
+    display: inline-flex;
+    align-items: stretch;
+    height: 2.4rem;
+    margin-right: 14px;
+    vertical-align: middle;
+}
+.mantis-top-generate-group .alt-prompt-buttons {
+    height: 2.4rem;
+}
+.mantis-top-generate-group .alt-prompt-generate-button.mantis-top-generate {
+    margin-right: 0;
+}
+#main_inputs_area > #interrupt_button {
+    display: none !important;
+}
+
 /* Favourites: star on each model / LoRA card, and the Favourites button that shows only starred ones */
 .mantis-fav-card {
     position: relative;

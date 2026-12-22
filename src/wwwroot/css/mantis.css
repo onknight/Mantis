@@ -643,3 +643,8 @@
 .mantis-favorites-only > [data-name]:not(.mantis-fav-is-on) {
     display: none !important;
 }
+
+/* Prompts now sit in the Inputs panel; Generate is already in the top bar, so hide the extra one Swarm adds there */
+#main_inputs_area > #generate_button {
+    display: none !important;
+}

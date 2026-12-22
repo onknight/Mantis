@@ -1580,7 +1580,7 @@ function mantisRestartServer() {
         let tries = 0;
         let check = () => {
             tries++;
-            fetch('API/GetNewSession', { method: 'POST', body: '{}' }).then(r => {
+            fetch('API/GetNewSession', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(r => {
                 if (r.ok) {
                     location.reload();
                 }

@@ -358,7 +358,7 @@ function mantisListFinished(path, isRefresh, callback, depth, filter = null) {
         let folders = (data.folders || []).sort((a, b) => b.toLowerCase().localeCompare(a.toLowerCase()));
         let mapped = (data.files || []).map(f => {
             let fullSrc = `${prefix}${f.src}`;
-            return { 'name': `${path ? path + '/' : ''}${f.src}`, 'data': { 'src': `${getImageOutPrefix()}/${fullSrc}`, 'fullsrc': fullSrc, 'name': f.src, 'metadata': interpretMetadata(f.metadata) } };
+            return { 'name': `${path ? path + '/' : ''}${f.src}`, 'data': { 'src': `${getImageOutPrefix()}/${fullSrc}`, 'fullsrc': fullSrc, 'name': mantisNoExt(f.src.split('/').pop()), 'metadata': interpretMetadata(f.metadata) } };
         });
         callback(folders, mapped);
     }, 0, () => callback([], []));

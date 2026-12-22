@@ -523,3 +523,18 @@
     padding: 2px 8px;
     font-weight: bold;
 }
+
+/* Auto-sign controls in the Edit toolbar */
+.mantis-signature-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.mantis-signature-preview {
+    height: 26px;
+    max-width: 90px;
+    object-fit: contain;
+    background: #1E2D38;
+    border-radius: 4px;
+    padding: 2px;
+}

@@ -97,8 +97,7 @@ async function mantisEditorPaste(editor) {
             for (let type of item.types) {
                 if (type.startsWith('image/')) {
                     let blob = await item.getType(type);
-                    let url = URL.createObjectURL(blob);
-                    editor.FileOpen.file_open_url_handler({ url: url });
+                    mantisFloatImage(editor, URL.createObjectURL(blob));
                     return;
                 }
             }
@@ -108,6 +107,88 @@ async function mantisEditorPaste(editor) {
     catch (e) {
         showError(`Could not paste. If Firefox shows a small "Paste" button, click it. (${e})`);
     }
+}
+
+/** Turns a mouse position inside the editor into a position on the picture. */
+function mantisEditorWorldPos(editor, clientX, clientY) {
+    let canvas = editor.document.getElementById('canvas_minipaint');
+    let rect = canvas.getBoundingClientRect();
+    return editor.Layers.get_world_coords(clientX - rect.left, clientY - rect.top);
+}
+
+/** Adds a picture as a new layer that follows the mouse until you click to drop it (like Paint Shop Pro's "Paste as New Selection"). */
+function mantisFloatImage(editor, url) {
+    let config = editor.AppConfig;
+    let oldIds = new Set((config.layers || []).map(l => l.id));
+    editor.FileOpen.file_open_url_handler({ url: url });
+    let tries = 0;
+    let waitForLayer = () => {
+        let layer = (config.layers || []).find(l => !oldIds.has(l.id) && l.type == 'image');
+        if (layer) {
+            mantisStartFloating(editor, layer);
+        }
+        else if (tries++ < 50) {
+            setTimeout(waitForLayer, 100);
+        }
+    };
+    waitForLayer();
+}
+
+/** Makes a layer follow the mouse; a click drops it, Escape drops it where it is. */
+function mantisStartFloating(editor, layer) {
+    let doc = editor.document;
+    let config = editor.AppConfig;
+    let place = (pos) => {
+        layer.x = Math.round(pos.x - layer.width / 2);
+        layer.y = Math.round(pos.y - layer.height / 2);
+        config.need_render = true;
+    };
+    place({ x: config.WIDTH / 2, y: config.HEIGHT / 2 });
+    let hint = doc.createElement('div');
+    hint.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100000;background:#121B22;border:1px solid #00E676;color:#E6F1F5;border-radius:8px;padding:6px 14px;font:14px sans-serif;pointer-events:none;';
+    hint.innerText = 'Move the mouse to place it, then click to drop it. (Esc drops it where it is.)';
+    doc.body.appendChild(hint);
+    let onMove = (e) => {
+        place(mantisEditorWorldPos(editor, e.clientX, e.clientY));
+    };
+    let finish = () => {
+        doc.removeEventListener('mousemove', onMove, true);
+        doc.removeEventListener('mousedown', onDown, true);
+        doc.removeEventListener('keydown', onKey, true);
+        hint.remove();
+        config.need_render = true;
+    };
+    let onDown = (e) => {
+        if (e.button != 0) {
+            return;
+        }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        place(mantisEditorWorldPos(editor, e.clientX, e.clientY));
+        finish();
+    };
+    let onKey = (e) => {
+        if (e.key == 'Escape') {
+            e.preventDefault();
+            finish();
+        }
+    };
+    doc.addEventListener('mousemove', onMove, true);
+    doc.addEventListener('mousedown', onDown, true);
+    doc.addEventListener('keydown', onKey, true);
+}
+
+/** Lets you pick a picture file and drops it in as a floating new layer. */
+function mantisEditorOpenAsSelection(editor) {
+    let input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.addEventListener('change', () => {
+        if (input.files && input.files[0]) {
+            mantisFloatImage(editor, URL.createObjectURL(input.files[0]));
+        }
+    });
+    input.click();
 }
 
 /** Closes the editor's right-click menu, if it is open. */
@@ -128,7 +209,8 @@ function mantisShowEditorMenu(editor, x, y) {
     let entries = [
         ['Copy layer', () => mantisEditorCopy(editor, false)],
         ['Copy whole picture', () => mantisEditorCopy(editor, true)],
-        ['Paste as new layer', () => mantisEditorPaste(editor)]
+        ['Paste as new selection', () => mantisEditorPaste(editor)],
+        ['Open file as new selection...', () => mantisEditorOpenAsSelection(editor)]
     ];
     for (let [label, action] of entries) {
         let item = doc.createElement('div');
@@ -180,6 +262,20 @@ function mantisInstallEditorExtras(editor) {
     doc.addEventListener('mousedown', (e) => {
         if (!e.target.closest || !e.target.closest('#mantis_editor_menu')) {
             mantisCloseEditorMenu(editor);
+        }
+    }, true);
+    doc.addEventListener('paste', (e) => {
+        let tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag == 'input' || tag == 'textarea' || !e.clipboardData) {
+            return;
+        }
+        for (let item of e.clipboardData.items) {
+            if (item.type.startsWith('image/')) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                mantisFloatImage(editor, URL.createObjectURL(item.getAsFile()));
+                return;
+            }
         }
     }, true);
     doc.addEventListener('keydown', (e) => {
@@ -378,6 +474,91 @@ function mantisToggleCompare() {
     frame.addEventListener('pointercancel', () => dragging = false);
 }
 
+// ---------------- Auto-sign ----------------
+
+/** The loaded signature picture, or null if none is set. */
+let mantisSignatureImage = null;
+
+/** Loads the saved signature and auto-sign setting. */
+function mantisLoadSignature() {
+    let data = null;
+    let on = false;
+    try {
+        data = localStorage.getItem('mantis_signature');
+        on = localStorage.getItem('mantis_autosign_on') == 'true';
+    }
+    catch (e) {
+        // No saved signature.
+    }
+    getRequiredElementById('mantis_autosign_on').checked = on;
+    let preview = getRequiredElementById('mantis_signature_preview');
+    if (!data) {
+        mantisSignatureImage = null;
+        preview.style.display = 'none';
+        return;
+    }
+    let img = new Image();
+    img.src = data;
+    mantisSignatureImage = img;
+    preview.src = data;
+    preview.style.display = '';
+}
+
+/** Saves the auto-sign on/off choice. */
+function mantisSaveSignatureSettings() {
+    try {
+        localStorage.setItem('mantis_autosign_on', `${getRequiredElementById('mantis_autosign_on').checked}`);
+    }
+    catch (e) {
+        // Just won't be remembered.
+    }
+}
+
+/** Lets you pick your signature picture, and remembers it. */
+function mantisChooseSignature() {
+    let input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.addEventListener('change', () => {
+        let file = input.files && input.files[0];
+        if (!file) {
+            return;
+        }
+        let reader = new FileReader();
+        reader.onload = () => {
+            try {
+                localStorage.setItem('mantis_signature', reader.result);
+            }
+            catch (e) {
+                showError('That signature picture is too big to remember. Try a smaller PNG.');
+                return;
+            }
+            getRequiredElementById('mantis_autosign_on').checked = true;
+            mantisSaveSignatureSettings();
+            mantisLoadSignature();
+            doNoticePopover('Signature set. Auto-sign is on.', 'notice-pop-green');
+        };
+        reader.readAsDataURL(file);
+    });
+    input.click();
+}
+
+/** Draws the signature in the bottom-right corner of a finished picture, if auto-sign is on. */
+function mantisApplySignature(ctx, width, height) {
+    if (!getRequiredElementById('mantis_autosign_on').checked || !mantisSignatureImage) {
+        return;
+    }
+    let sig = mantisSignatureImage;
+    if (!sig.complete || !sig.naturalWidth) {
+        showError('Your signature has not loaded yet, so this one was saved without it.');
+        return;
+    }
+    let sigWidth = Math.min(sig.naturalWidth, Math.round(width * 0.2));
+    let sigHeight = Math.round(sig.naturalHeight * sigWidth / sig.naturalWidth);
+    let margin = Math.round(width * 0.015);
+    ctx.drawImage(sig, width - sigWidth - margin, height - sigHeight - margin, sigWidth, sigHeight);
+}
+
 /** Saves what's in the Edit tab (all layers flattened) into the Finished folder. */
 function mantisSaveToFinished() {
     let frame = document.getElementById('mantis_editor_frame');
@@ -397,6 +578,7 @@ function mantisSaveToFinished() {
     canvas.height = config.HEIGHT;
     let ctx = canvas.getContext('2d');
     editor.Layers.convert_layers_to_canvas(ctx, null, false);
+    mantisApplySignature(ctx, canvas.width, canvas.height);
     let dataUrl = canvas.toDataURL('image/png');
     let now = new Date();
     let pad = (n) => `${n}`.padStart(2, '0');
@@ -1381,6 +1563,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisLoadRamSettings();
     mantisHookGenerateButton();
     mantisWatchEditorFrame();
+    mantisLoadSignature();
     mantisUpdateRamMeter();
     getRequiredElementById('mantiscleanuptabbutton').addEventListener('shown.bs.tab', () => mantisCleanupLoad());
     let tabButton = document.getElementById('mantisedittabbutton');

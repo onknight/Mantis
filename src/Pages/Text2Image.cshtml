@@ -128,6 +128,11 @@
             <button class="basic-button mantis-save-finished-button" id="mantis_save_finished_button" onclick="mantisSaveToFinished()" title="Saves the picture in the editor to the Finished tab">Save to Finished</button>
             <button class="basic-button mantis-close-picture-button" onclick="mantisClosePicture()" title="Closes the picture in the editor so you start fresh">Close Picture</button>
             <button class="basic-button mantis-compare-button" id="mantis_compare_button" onclick="mantisToggleCompare()" title="Slide between the original picture and your edit">Before / After</button>
+            <span class="mantis-signature-controls">
+                <label title="Puts your signature in the bottom-right corner when you click Save to Finished"><input type="checkbox" autocomplete="off" id="mantis_autosign_on" onchange="mantisSaveSignatureSettings()"> Auto-sign</label>
+                <img class="mantis-signature-preview" id="mantis_signature_preview" alt="" style="display:none">
+                <button class="basic-button" onclick="mantisChooseSignature()" title="Pick the picture of your signature (a PNG with a see-through background works best)">Set Signature...</button>
+            </span>
             <span class="mantis-edit-hint">The original stays safe in your raw output folder.</span>
         </div>
         <div class="mantis-compare" id="mantis_compare" style="display:none"></div>

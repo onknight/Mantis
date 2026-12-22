@@ -1495,7 +1495,10 @@ function mantisUpdateProgressPercents() {
             label = createDiv(null, 'mantis-progress-pct');
             inner.appendChild(label);
         }
-        let text = `${Math.min(100, Math.round(percent))}%`;
+        // ComfyUI's overall progress can jump back a little between stages, so only ever count up.
+        let best = Math.max(percent, parseFloat(label.dataset.best || '0'));
+        label.dataset.best = `${best}`;
+        let text = `${Math.min(100, Math.round(best))}%`;
         if (label.innerText != text) {
             label.innerText = text;
         }

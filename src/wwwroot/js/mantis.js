@@ -1526,15 +1526,10 @@ function mantisSetPromptFolded(folded) {
     }
     button.innerHTML = folded ? '&#x25B4;' : '&#x25BE;';
     button.title = folded ? mantisT('Show the prompt boxes') : mantisT('Fold the prompt boxes away');
-    try {
-        localStorage.setItem('mantis_prompt_folded', `${folded}`);
-    }
-    catch (e) {
-        // Just won't be remembered.
-    }
     if (typeof genTabLayout != 'undefined') {
         genTabLayout.altPromptSizeHandle();
     }
+    mantisFixFoldedPromptTop();
 }
 
 /** Moves the Generate button up into the top bar, between the tabs and the RAM meter, so it's always in reach. */
@@ -1813,14 +1808,30 @@ function mantisSetupPromptFold() {
             }
         });
     }
-    let saved = false;
-    try {
-        saved = localStorage.getItem('mantis_prompt_folded') == 'true';
+    if (typeof genTabLayout != 'undefined' && !genTabLayout.mantisFoldWrapped) {
+        genTabLayout.mantisFoldWrapped = true;
+        let original = genTabLayout.reapplyPositions.bind(genTabLayout);
+        genTabLayout.reapplyPositions = function () {
+            mantisFixFoldedPromptTop();
+            original();
+            mantisFixFoldedPromptTop();
+        };
     }
-    catch (e) {
-        // Nothing saved.
+    // The prompt always opens unfolded, so a reload brings it back.
+    mantisSetPromptFolded(false);
+}
+
+/** While folded, the layout only counts the (hidden) text boxes, so the folded line slid off the bottom. This lifts it back into view. */
+function mantisFixFoldedPromptTop() {
+    if (!mantisPromptFolded || typeof genTabLayout == 'undefined' || genTabLayout.isSmallWindow) {
+        return;
     }
-    mantisSetPromptFolded(saved);
+    let region = document.getElementById('alt_prompt_region');
+    let boxes = region ? region.querySelector('.alt_prompt_textboxes') : null;
+    if (!boxes) {
+        return;
+    }
+    region.style.top = `calc(-${boxes.offsetHeight + genTabLayout.altImageRegion.offsetHeight}px - 1rem - 7px)`;
 }
 
 /** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */

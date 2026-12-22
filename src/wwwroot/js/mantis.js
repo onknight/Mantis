@@ -45,6 +45,180 @@ function mantisEnsureEditor(onReady = null) {
     wait();
 }
 
+// ---------------- Editor right-click Copy / Paste ----------------
+
+/** Turns an editor canvas into a PNG blob. */
+function mantisCanvasToBlob(canvas) {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+            if (blob) {
+                resolve(blob);
+            }
+            else {
+                reject('Could not make a picture to copy.');
+            }
+        }, 'image/png');
+    });
+}
+
+/** Copies the current layer (or the whole flattened picture) to the clipboard. */
+async function mantisEditorCopy(editor, wholePicture) {
+    try {
+        let canvas;
+        if (wholePicture) {
+            canvas = editor.document.createElement('canvas');
+            canvas.width = editor.AppConfig.WIDTH;
+            canvas.height = editor.AppConfig.HEIGHT;
+            editor.Layers.convert_layers_to_canvas(canvas.getContext('2d'), null, false);
+        }
+        else {
+            let layer = editor.AppConfig.layer;
+            if (!layer || layer.type == null) {
+                showError('This layer is empty, so there is nothing to copy.');
+                return;
+            }
+            canvas = editor.Layers.convert_layer_to_canvas(null);
+        }
+        let blob = await mantisCanvasToBlob(canvas);
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        let frameRect = getRequiredElementById('mantis_editor_frame').getBoundingClientRect();
+        doNoticePopover(wholePicture ? 'Picture copied' : 'Layer copied', 'notice-pop-green', frameRect.left + frameRect.width / 2, frameRect.top + 60);
+    }
+    catch (e) {
+        showError(`Could not copy: ${e}`);
+    }
+}
+
+/** Pastes a picture from the clipboard into the editor as a new layer. */
+async function mantisEditorPaste(editor) {
+    try {
+        let items = await navigator.clipboard.read();
+        for (let item of items) {
+            for (let type of item.types) {
+                if (type.startsWith('image/')) {
+                    let blob = await item.getType(type);
+                    let url = URL.createObjectURL(blob);
+                    editor.FileOpen.file_open_url_handler({ url: url });
+                    return;
+                }
+            }
+        }
+        showError('There is no picture on the clipboard to paste.');
+    }
+    catch (e) {
+        showError(`Could not paste. If Firefox shows a small "Paste" button, click it. (${e})`);
+    }
+}
+
+/** Closes the editor's right-click menu, if it is open. */
+function mantisCloseEditorMenu(editor) {
+    let old = editor.document.getElementById('mantis_editor_menu');
+    if (old) {
+        old.remove();
+    }
+}
+
+/** Shows the right-click menu inside the editor. */
+function mantisShowEditorMenu(editor, x, y) {
+    mantisCloseEditorMenu(editor);
+    let doc = editor.document;
+    let menu = doc.createElement('div');
+    menu.id = 'mantis_editor_menu';
+    menu.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:100000;background:#121B22;border:1px solid #00E676;border-radius:8px;padding:4px 0;min-width:190px;box-shadow:0 6px 20px rgba(0,0,0,0.6);font:15px sans-serif;`;
+    let entries = [
+        ['Copy layer', () => mantisEditorCopy(editor, false)],
+        ['Copy whole picture', () => mantisEditorCopy(editor, true)],
+        ['Paste as new layer', () => mantisEditorPaste(editor)]
+    ];
+    for (let [label, action] of entries) {
+        let item = doc.createElement('div');
+        item.innerText = label;
+        item.style.cssText = 'padding:7px 14px;color:#E6F1F5;cursor:pointer;';
+        item.addEventListener('mouseenter', () => {
+            item.style.background = '#1E2D38';
+            item.style.color = '#00E676';
+        });
+        item.addEventListener('mouseleave', () => {
+            item.style.background = '';
+            item.style.color = '#E6F1F5';
+        });
+        item.addEventListener('mousedown', (e) => {
+            e.stopPropagation();
+        });
+        item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mantisCloseEditorMenu(editor);
+            action();
+        });
+        menu.appendChild(item);
+    }
+    doc.body.appendChild(menu);
+    let rect = menu.getBoundingClientRect();
+    if (rect.right > editor.innerWidth) {
+        menu.style.left = `${Math.max(0, x - rect.width)}px`;
+    }
+    if (rect.bottom > editor.innerHeight) {
+        menu.style.top = `${Math.max(0, y - rect.height)}px`;
+    }
+}
+
+/** Adds the right-click menu and a working Ctrl+C to the editor (once). */
+function mantisInstallEditorExtras(editor) {
+    if (editor.mantisExtrasInstalled) {
+        return;
+    }
+    editor.mantisExtrasInstalled = true;
+    let doc = editor.document;
+    doc.addEventListener('contextmenu', (e) => {
+        if (!e.target.closest || !e.target.closest('#canvas_wrapper')) {
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        mantisShowEditorMenu(editor, e.clientX, e.clientY);
+    }, true);
+    doc.addEventListener('mousedown', (e) => {
+        if (!e.target.closest || !e.target.closest('#mantis_editor_menu')) {
+            mantisCloseEditorMenu(editor);
+        }
+    }, true);
+    doc.addEventListener('keydown', (e) => {
+        if (e.key == 'Escape') {
+            mantisCloseEditorMenu(editor);
+            return;
+        }
+        let tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag == 'input' || tag == 'textarea' || tag == 'select' || (e.target && e.target.isContentEditable)) {
+            return;
+        }
+        // miniPaint's own Ctrl+C fails in Firefox, so Mantis handles it instead.
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() == 'c' && !e.shiftKey && !e.altKey) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            mantisEditorCopy(editor, false);
+        }
+    }, true);
+}
+
+/** Watches the editor frame and adds the Mantis extras whenever it (re)loads. */
+function mantisWatchEditorFrame() {
+    let frame = document.getElementById('mantis_editor_frame');
+    if (!frame) {
+        return;
+    }
+    let tryInstall = (tries) => {
+        let editor = frame.contentWindow;
+        if (editor && editor.FileOpen && editor.Layers && editor.AppConfig && editor.document.body) {
+            mantisInstallEditorExtras(editor);
+        }
+        else if (tries < 100) {
+            setTimeout(() => tryInstall(tries + 1), 150);
+        }
+    };
+    frame.addEventListener('load', () => tryInstall(0));
+    tryInstall(0);
+}
+
 /** Switches to the Edit tab. */
 function mantisShowEditTab() {
     let tabButton = document.getElementById('mantisedittabbutton');
@@ -1206,6 +1380,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisHideComfyWorkflowTab();
     mantisLoadRamSettings();
     mantisHookGenerateButton();
+    mantisWatchEditorFrame();
     mantisUpdateRamMeter();
     getRequiredElementById('mantiscleanuptabbutton').addEventListener('shown.bs.tab', () => mantisCleanupLoad());
     let tabButton = document.getElementById('mantisedittabbutton');

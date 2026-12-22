@@ -385,8 +385,8 @@ public class T2IParamTypes
     public static void RegisterDefaults()
     {
         // ================================================ Root/Top/Special ================================================
-        // Mantis: the prompt boxes live in the Inputs panel, in their own "Prompts" section just under Resolution.
-        GroupPrompt = new("Prompts", Toggles: false, Open: true, OrderPriority: -10.5, CanShrink: true);
+        // Mantis: the prompt boxes live in the Inputs panel, in their own "Prompts" section at the very top.
+        GroupPrompt = new("Prompts", Toggles: false, Open: true, OrderPriority: -1000, CanShrink: true);
         Prompt = Register<string>(new("Prompt", "The input prompt text that describes the image you want to generate.\nTell the AI what you want to see.",
             "", Clean: ApplyStringEdit, Examples: ["a photo of a cat", "a cartoonish drawing of an astronaut"], OrderPriority: -100, VisibleNormally: true, ViewType: ParamViewType.PROMPT, ChangeWeight: -5, Group: GroupPrompt
             ));

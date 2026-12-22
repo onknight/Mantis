@@ -118,7 +118,7 @@ public class Program
         SpecialTools.Internationalize(); // Fix for MS's broken localization
         BsonMapper.Global.EmptyStringToNull = false; // Fix for LiteDB's broken handling of empty strings
         ServicePointManager.DefaultConnectionLimit = 1000; // MS default limit is really low here
-        Logs.Init($"=== Mantis 1.0 (built on SwarmUI v{Utilities.Version}) Starting at {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss} ===");
+        Logs.Init($"=== Mantis 1.1.1 (built on SwarmUI v{Utilities.Version}) Starting at {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss} ===");
         Utilities.LoadTimer timer = new();
         AssemblyLoadContext.Default.Unloading += (_) => Shutdown();
         AppDomain.CurrentDomain.ProcessExit += (_, _) => Shutdown();

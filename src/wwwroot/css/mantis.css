@@ -567,3 +567,8 @@
     color: var(--text-soft);
     margin-bottom: 8px;
 }
+
+/* Stop the browser from shifting the scroll position while model and picture lists fill in */
+.browser-content-container {
+    overflow-anchor: none;
+}

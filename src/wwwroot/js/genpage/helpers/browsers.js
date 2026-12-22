@@ -100,7 +100,7 @@ class GenPageBrowserClass {
         this.builtEvent = null;
         this.sizeChangedEvent = null;
         this.filterEvent = null;
-        this.maxPreBuild = 512;
+        this.maxPreBuild = 4000; // Mantis: build every card up front (pictures still load lazily), so scrolling long lists never jumps
         this.chunksRendered = 0;
         this.rerenderPlanned = false;
         this.updatePendingSince = null;

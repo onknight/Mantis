@@ -605,6 +605,11 @@ function mantisApplySignature(ctx, width, height) {
     ctx.drawImage(sig, width - sigWidth - margin, height - sigHeight - margin, sigWidth, sigHeight);
 }
 
+/** Makes a piece name safe to use as a file name: keeps letters, numbers, spaces, dots, dashes and underscores. */
+function mantisCleanFileName(name) {
+    return name.replace(/\.png$/i, '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().replace(/^\.+/, '').substring(0, 120);
+}
+
 /** Saves what's in the Edit tab (all layers flattened) into the Finished folder. */
 function mantisSaveToFinished() {
     let frame = document.getElementById('mantis_editor_frame');
@@ -630,6 +635,12 @@ function mantisSaveToFinished() {
     let pad = (n) => `${n}`.padStart(2, '0');
     let day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     let time = `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+    let defaultName = `${time}-mantis`;
+    let chosen = prompt('Name this finished piece:', defaultName);
+    if (chosen == null) {
+        return;
+    }
+    let fileName = mantisCleanFileName(chosen) || defaultName;
     let button = document.getElementById('mantis_save_finished_button');
     if (button) {
         button.disabled = true;
@@ -644,12 +655,12 @@ function mantisSaveToFinished() {
     genericRequest('AddImageToHistory', {
         'image': dataUrl,
         'Image Format': 'PNG',
-        'Override Outpath Format': `${mantisFinishedFolder}/${day}/${time}-mantis`
+        'Override Outpath Format': `${mantisFinishedFolder}/${day}/${fileName}`
     }, res => {
         done();
         if (button) {
             let rect = button.getBoundingClientRect();
-            doNoticePopover('Saved to Finished!', 'notice-pop-green', rect.left, rect.bottom + 10);
+            doNoticePopover(`Saved to Finished as "${fileName}"`, 'notice-pop-green', rect.left, rect.bottom + 10);
         }
         mantisRefreshFinished();
     }, 0, (e) => {

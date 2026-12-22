@@ -299,3 +299,21 @@ textarea:focus {
 .mantis-ram-meter:hover .mantis-ram-bar {
     background: #0B1116;
 }
+
+/* Mantis: the stop X always has a faint red edge, and while a picture is generating it glows red with a heartbeat pulse */
+.mantis-top-generate-group .alt-interrupt {
+    box-shadow: inset 0 0 0 1px rgba(255, 82, 82, 0.55);
+}
+.mantis-top-generate-group .alt-interrupt:not(.interrupt-button-none) {
+    background: #B71C1C !important;
+    color: #FFFFFF !important;
+    opacity: 1;
+    animation: mantis-stop-heartbeat 1.2s ease-in-out infinite;
+}
+@keyframes mantis-stop-heartbeat {
+    0%, 100% { box-shadow: 0 0 4px rgba(255, 82, 82, 0.5); }
+    14% { box-shadow: 0 0 16px rgba(255, 82, 82, 0.95); }
+    28% { box-shadow: 0 0 6px rgba(255, 82, 82, 0.55); }
+    42% { box-shadow: 0 0 14px rgba(255, 82, 82, 0.9); }
+    70% { box-shadow: 0 0 4px rgba(255, 82, 82, 0.5); }
+}

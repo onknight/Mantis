@@ -800,16 +800,6 @@
         "Restart Mantis now": "今すぐ Mantis を再起動",
         "Show the prompt boxes": "プロンプト欄を表示",
         "Fold the prompt boxes away": "プロンプト欄をたたむ",
-        "Prompt folded away. Click the arrow to show it.": "プロンプトはたたまれています。矢印をクリックすると表示されます。",
-        "Most used": "よく使うモデル",
-        "The models you use most will show up here.": "よく使うモデルがここに表示されます。",
-        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "そのモデルは今リストにありません。フィルターを消すかリストを更新してから、もう一度お試しください。",
-        "Favourites": "お気に入り",
-        "Click the star on any card to pin it here (up to 6).": "カードの星をクリックするとここに固定できます（最大 6 件）。",
-        "You already have 6 favourites. Click the star on one of them to make room.": "お気に入りはすでに 6 件です。どれかの星をクリックして空きを作ってください。",
-        "Add to or remove from your favourites (up to 6)": "お気に入りに追加・削除（最大 6 件）",
-        "Prompt folded away. Click here to show it.": "プロンプトはたたまれています。ここをクリックすると表示されます。",
-        "Folders ▾": "フォルダー ▾",
-        "Root": "ルート"
+        "Prompt folded away. Click the arrow to show it.": "プロンプトはたたまれています。矢印をクリックすると表示されます。"
     }
 }

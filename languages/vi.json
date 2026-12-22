@@ -800,16 +800,6 @@
         "Restart Mantis now": "Khởi động lại Mantis ngay",
         "Show the prompt boxes": "Hiện các ô câu lệnh",
         "Fold the prompt boxes away": "Thu gọn các ô câu lệnh",
-        "Prompt folded away. Click the arrow to show it.": "Câu lệnh đã được thu gọn. Nhấp vào mũi tên để hiện lại.",
-        "Most used": "Dùng nhiều nhất",
-        "The models you use most will show up here.": "Các mô hình bạn dùng nhiều nhất sẽ hiện ở đây.",
-        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "Mô hình đó hiện không có trong danh sách. Hãy xóa bộ lọc hoặc làm mới danh sách rồi thử lại.",
-        "Favourites": "Yêu thích",
-        "Click the star on any card to pin it here (up to 6).": "Nhấp vào ngôi sao trên thẻ bất kỳ để ghim vào đây (tối đa 6).",
-        "You already have 6 favourites. Click the star on one of them to make room.": "Bạn đã có 6 mục yêu thích. Nhấp vào ngôi sao của một mục để bớt chỗ.",
-        "Add to or remove from your favourites (up to 6)": "Thêm vào hoặc bỏ khỏi mục yêu thích (tối đa 6)",
-        "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại.",
-        "Folders ▾": "Thư mục ▾",
-        "Root": "Gốc"
+        "Prompt folded away. Click the arrow to show it.": "Câu lệnh đã được thu gọn. Nhấp vào mũi tên để hiện lại."
     }
 }

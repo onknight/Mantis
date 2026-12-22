@@ -799,16 +799,6 @@
         "Restart Mantis now": "",
         "Show the prompt boxes": "",
         "Fold the prompt boxes away": "",
-        "Prompt folded away. Click the arrow to show it.": "",
-        "Most used": "",
-        "The models you use most will show up here.": "",
-        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "",
-        "Favourites": "",
-        "Click the star on any card to pin it here (up to 6).": "",
-        "You already have 6 favourites. Click the star on one of them to make room.": "",
-        "Add to or remove from your favourites (up to 6)": "",
-        "Prompt folded away. Click here to show it.": "",
-        "Folders ▾": "",
-        "Root": ""
+        "Prompt folded away. Click the arrow to show it.": ""
     }
 }

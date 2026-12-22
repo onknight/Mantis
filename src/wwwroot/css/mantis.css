@@ -591,19 +591,10 @@
 .mantis-prompt-folded .alt_prompt_textboxes br {
     display: none !important;
 }
-.mantis-prompt-folded .alt_prompt_textboxes {
-    cursor: pointer;
-}
-.mantis-prompt-folded .mantis-prompt-fold-button {
-    top: 2px;
-    left: 26px;
-}
 .mantis-prompt-folded .alt_prompt_textboxes::before {
     content: attr(data-mantis-folded-label);
     display: block;
-    padding: 6px 10px 6px 40px;
-    border: 1px dashed var(--light-border);
-    border-radius: 8px;
+    padding: 6px 10px;
     color: var(--text-soft);
     font-style: italic;
 }
@@ -616,118 +607,4 @@
     margin-right: 14px;
     font-size: 1.2rem;
     border-radius: 8px;
-}
-
-/* Favourites panel under the folder tree in Models and LoRAs, and the star on each card */
-.mantis-favorites {
-    margin-top: 10px;
-    padding: 8px 6px 0;
-    border-top: 1px solid var(--light-border);
-}
-.mantis-favorites-title {
-    font-weight: bold;
-    color: #00E676;
-    margin-bottom: 4px;
-}
-.mantis-favorites-hint {
-    font-size: 0.8rem;
-    color: var(--text-soft);
-    margin-bottom: 6px;
-}
-.mantis-favorites-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 8px;
-}
-.mantis-favorites-card {
-    cursor: pointer;
-    border: 1px solid var(--light-border);
-    border-radius: 8px;
-    overflow: hidden;
-    background: #121B22;
-}
-.mantis-favorites-card:hover {
-    border-color: #00E676;
-    box-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
-}
-.mantis-favorites-card img,
-.mantis-favorites-noimg {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    background: #1E2D38;
-}
-.mantis-favorites-name {
-    padding: 3px 5px;
-    font-size: 0.8rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.mantis-fav-card {
-    position: relative;
-}
-.mantis-fav-star {
-    position: absolute;
-    top: 2px;
-    left: 4px;
-    z-index: 3;
-    font-size: 1.3rem;
-    line-height: 1;
-    cursor: pointer;
-    color: #94A3B8;
-    text-shadow: 0 0 3px #000;
-}
-.mantis-fav-star:hover {
-    color: #FFB300;
-}
-.mantis-fav-star.mantis-fav-on {
-    color: #FFB300;
-}
-
-/* Hide the Root / https folder tree in Models and LoRAs, keeping only the Favourites panel there */
-#modelbrowser-foldertree > *:not(.mantis-favorites),
-#sdlorabrowser-foldertree > *:not(.mantis-favorites) {
-    display: none !important;
-}
-
-/* History folder tree is hidden; the Folders button beside Presets jumps between folders instead */
-#imagehistorybrowser-foldertree,
-#imagehistorybrowser-foldertree + .browser-folder-tree-splitter,
-#imagehistorybrowser-splitter {
-    display: none !important;
-}
-.mantis-folders-item {
-    position: relative;
-}
-.mantis-folders-menu {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    z-index: 2000;
-    min-width: 160px;
-    max-height: 60vh;
-    overflow-y: auto;
-    background: #121B22;
-    border: 1px solid #00E676;
-    border-radius: 8px;
-    padding: 4px 0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-}
-.mantis-folders-menu-item {
-    padding: 6px 14px;
-    cursor: pointer;
-    white-space: nowrap;
-}
-.mantis-folders-menu-item:hover {
-    background: #1E2D38;
-    color: #00E676;
-}
-.mantis-folders-menu-current {
-    color: #00E676;
-    font-weight: bold;
-}
-#imagehistorybrowser-fullcontent {
-    width: 100% !important;
 }

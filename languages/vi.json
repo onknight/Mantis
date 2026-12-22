@@ -804,6 +804,8 @@
         "Favourites": "Yêu thích",
         "Add to or remove from your favourites": "Thêm vào hoặc bỏ khỏi mục yêu thích",
         "Show only your favourites (click again to show everything)": "Chỉ hiện mục yêu thích (nhấp lại để hiện tất cả)",
-        "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại."
+        "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại.",
+        "Show the folders": "Hiện thư mục",
+        "Slide the folders away": "Ẩn thư mục"
     }
 }

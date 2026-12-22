@@ -804,6 +804,8 @@
         "Favourites": "收藏",
         "Add to or remove from your favourites": "加入或移出收藏",
         "Show only your favourites (click again to show everything)": "只显示收藏（再点一次显示全部）",
-        "Prompt folded away. Click here to show it.": "提示词已折叠。点击这里即可显示。"
+        "Prompt folded away. Click here to show it.": "提示词已折叠。点击这里即可显示。",
+        "Show the folders": "显示文件夹",
+        "Slide the folders away": "收起文件夹"
     }
 }

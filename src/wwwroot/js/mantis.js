@@ -1691,6 +1691,62 @@ function mantisWatchFavorites() {
 }
 setInterval(mantisWatchFavorites, 1500);
 
+// ---------------- Arrow to slide the folder tree (Root, raw, finished...) away in every list ----------------
+
+/** Whether a list's folder tree is slid away. */
+function mantisTreeShut(id) {
+    try {
+        return localStorage.getItem(`mantis_tree_shut_${id}`) == 'true';
+    }
+    catch (e) {
+        return false;
+    }
+}
+
+/** Adds the arrow to each list's top bar and keeps the tree shut or open as chosen. */
+function mantisWatchFolderTrees() {
+    for (let header of document.querySelectorAll('.browser-header-bar')) {
+        try {
+            let full = header.parentElement;
+            let container = full ? full.parentElement : null;
+            if (!container || !header.id || !header.id.endsWith('-header')) {
+                continue;
+            }
+            let id = header.id.substring(0, header.id.length - '-header'.length);
+            if (!document.getElementById(`${id}-foldertree`)) {
+                continue;
+            }
+            let shut = mantisTreeShut(id);
+            let button = header.querySelector('.mantis-tree-toggle');
+            if (!button) {
+                button = document.createElement('button');
+                button.className = 'basic-button mantis-tree-toggle';
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    try {
+                        localStorage.setItem(`mantis_tree_shut_${id}`, `${!mantisTreeShut(id)}`);
+                    }
+                    catch (ex) {
+                        // Just won't be remembered.
+                    }
+                    mantisWatchFolderTrees();
+                });
+                header.prepend(button);
+            }
+            let symbol = shut ? '\u21DB' : '\u21DA';
+            if (button.innerText != symbol) {
+                button.innerText = symbol;
+                button.title = shut ? mantisT('Show the folders') : mantisT('Slide the folders away');
+            }
+            container.classList.toggle('mantis-tree-shut', shut);
+        }
+        catch (e) {
+            console.log('Mantis folder tree arrow: ' + e);
+        }
+    }
+}
+setInterval(mantisWatchFolderTrees, 1000);
+
 /** Adds the fold button beside the + button, and unfolds automatically when you click into the prompt. */
 function mantisSetupPromptFold() {
     let wrapper = document.querySelector('.alt-text-add-button-wrapper');

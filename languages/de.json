@@ -804,6 +804,8 @@
         "Favourites": "Favoriten",
         "Add to or remove from your favourites": "Zu deinen Favoriten hinzufügen oder daraus entfernen",
         "Show only your favourites (click again to show everything)": "Nur deine Favoriten zeigen (nochmal klicken, um alles zu zeigen)",
-        "Prompt folded away. Click here to show it.": "Eingabe eingeklappt. Klicke hier, um sie anzuzeigen."
+        "Prompt folded away. Click here to show it.": "Eingabe eingeklappt. Klicke hier, um sie anzuzeigen.",
+        "Show the folders": "Ordner anzeigen",
+        "Slide the folders away": "Ordner wegschieben"
     }
 }

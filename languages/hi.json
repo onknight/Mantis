@@ -804,6 +804,8 @@
         "Favourites": "पसंदीदा",
         "Add to or remove from your favourites": "पसंदीदा में जोड़ें या हटाएँ",
         "Show only your favourites (click again to show everything)": "केवल पसंदीदा दिखाएँ (सब दिखाने के लिए फिर क्लिक करें)",
-        "Prompt folded away. Click here to show it.": "प्रॉम्प्ट समेटा गया है। दिखाने के लिए यहाँ क्लिक करें।"
+        "Prompt folded away. Click here to show it.": "प्रॉम्प्ट समेटा गया है। दिखाने के लिए यहाँ क्लिक करें।",
+        "Show the folders": "फ़ोल्डर दिखाएँ",
+        "Slide the folders away": "फ़ोल्डर हटाएँ"
     }
 }

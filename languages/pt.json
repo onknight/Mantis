@@ -804,6 +804,8 @@
         "Favourites": "Favoritos",
         "Add to or remove from your favourites": "Adicionar aos favoritos ou remover",
         "Show only your favourites (click again to show everything)": "Mostrar só seus favoritos (clique de novo para mostrar tudo)",
-        "Prompt folded away. Click here to show it.": "Prompt recolhido. Clique aqui para mostrá-lo."
+        "Prompt folded away. Click here to show it.": "Prompt recolhido. Clique aqui para mostrá-lo.",
+        "Show the folders": "Mostrar as pastas",
+        "Slide the folders away": "Ocultar as pastas"
     }
 }

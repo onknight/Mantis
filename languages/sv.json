@@ -804,6 +804,8 @@
         "Favourites": "Favoriter",
         "Add to or remove from your favourites": "Lägg till eller ta bort från dina favoriter",
         "Show only your favourites (click again to show everything)": "Visa bara dina favoriter (klicka igen för att visa allt)",
-        "Prompt folded away. Click here to show it.": "Prompten är hopfälld. Klicka här för att visa den."
+        "Prompt folded away. Click here to show it.": "Prompten är hopfälld. Klicka här för att visa den.",
+        "Show the folders": "Visa mapparna",
+        "Slide the folders away": "Skjut undan mapparna"
     }
 }

@@ -666,3 +666,18 @@
 #main_inputs_area > #generate_button {
     display: none !important;
 }
+
+/* Folder tree slid away: hide it and its splitter, and let the cards use the full width */
+.mantis-tree-shut > .browser-folder-tree-container,
+.mantis-tree-shut > .browser-folder-tree-splitter {
+    display: none !important;
+}
+.mantis-tree-shut > .browser-fullcontent-container {
+    width: 100% !important;
+}
+.mantis-tree-toggle {
+    margin-right: 6px;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 2px 8px;
+}

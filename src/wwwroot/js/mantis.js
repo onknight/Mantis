@@ -1480,6 +1480,29 @@ function mantisHookGpuCrashErrors() {
     };
 }
 
+// ---------------- Percentage on pictures being made ----------------
+
+/** Shows a percentage over each picture that's still being made, from its progress bar. */
+function mantisUpdateProgressPercents() {
+    for (let inner of document.querySelectorAll('.image-preview-progress-inner')) {
+        let overall = inner.querySelector('.image-preview-progress-overall');
+        if (!overall) {
+            continue;
+        }
+        let percent = parseFloat(overall.style.width) || 0;
+        let label = inner.querySelector('.mantis-progress-pct');
+        if (!label) {
+            label = createDiv(null, 'mantis-progress-pct');
+            inner.appendChild(label);
+        }
+        let text = `${Math.min(100, Math.round(percent))}%`;
+        if (label.innerText != text) {
+            label.innerText = text;
+        }
+    }
+}
+setInterval(mantisUpdateProgressPercents, 250);
+
 /** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */
 function mantisUpdateRamMeter() {
     if (document.hidden) {

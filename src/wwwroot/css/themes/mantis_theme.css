@@ -246,3 +246,18 @@ textarea:focus {
     font-size: 1rem;
     text-shadow: 0 0 6px rgba(0, 230, 118, 0.6);
 }
+
+/* Mantis: the RAM meter gets the same rounded green outline as Free Memory, and glows on hover */
+.mantis-ram-meter {
+    background: #1E2D38;
+    border: 1px solid #00E676;
+    border-radius: 8px;
+    padding: 4px 12px 6px;
+    box-shadow: 0 0 6px rgba(0, 230, 118, 0.25);
+}
+.mantis-ram-meter:hover {
+    box-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
+}
+.mantis-ram-meter .mantis-ram-label {
+    color: #A7F3D0;
+}

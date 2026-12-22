@@ -793,6 +793,10 @@
         "View on Civitai": "Xem trên Civitai",
         "Warn me before generating if RAM is over my limit": "Cảnh báo trước khi tạo nếu RAM vượt giới hạn của tôi",
         "While RAM keeps moving, the picture is left alone.": "Khi RAM còn thay đổi, ảnh sẽ được để yên.",
-        "Your signature has not loaded yet, so this one was saved without it.": "Chữ ký của bạn chưa tải xong, nên ảnh này đã được lưu mà không có nó."
+        "Your signature has not loaded yet, so this one was saved without it.": "Chữ ký của bạn chưa tải xong, nên ảnh này đã được lưu mà không có nó.",
+        "Your graphics card crashed": "Card đồ họa của bạn đã bị treo",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Trình điều khiển card đồ họa ngừng phản hồi khi đang tạo ảnh, nên ComfyUI không thể tạo thêm cho đến khi khởi động lại Mantis. Mọi thứ còn trong hàng đợi sẽ thất bại.",
+        "Tip: let each picture finish before switching models.": "Mẹo: hãy để mỗi ảnh tạo xong rồi mới đổi mô hình.",
+        "Restart Mantis now": "Khởi động lại Mantis ngay"
     }
 }

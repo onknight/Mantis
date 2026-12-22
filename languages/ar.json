@@ -793,6 +793,10 @@
         "View on Civitai": "عرض على Civitai",
         "Warn me before generating if RAM is over my limit": "حذّرني قبل الإنشاء إذا تجاوزت الذاكرة حدّي",
         "While RAM keeps moving, the picture is left alone.": "ما دامت الذاكرة تتحرك، تُترك الصورة وشأنها.",
-        "Your signature has not loaded yet, so this one was saved without it.": "لم يكتمل تحميل توقيعك بعد، لذلك حُفظت هذه الصورة بدونه."
+        "Your signature has not loaded yet, so this one was saved without it.": "لم يكتمل تحميل توقيعك بعد، لذلك حُفظت هذه الصورة بدونه.",
+        "Your graphics card crashed": "تعطلت بطاقة الرسومات",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "توقف تعريف بطاقة الرسومات عن الاستجابة أثناء إنشاء صورة، لذلك لا يستطيع ComfyUI إنشاء المزيد حتى تتم إعادة تشغيل Mantis. سيفشل كل ما تبقى في قائمة الانتظار.",
+        "Tip: let each picture finish before switching models.": "نصيحة: اترك كل صورة تكتمل قبل تبديل النموذج.",
+        "Restart Mantis now": "إعادة تشغيل Mantis الآن"
     }
 }

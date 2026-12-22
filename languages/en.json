@@ -792,6 +792,10 @@
         "View on Civitai": "",
         "Warn me before generating if RAM is over my limit": "",
         "While RAM keeps moving, the picture is left alone.": "",
-        "Your signature has not loaded yet, so this one was saved without it.": ""
+        "Your signature has not loaded yet, so this one was saved without it.": "",
+        "Your graphics card crashed": "",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "",
+        "Tip: let each picture finish before switching models.": "",
+        "Restart Mantis now": ""
     }
 }

@@ -793,6 +793,10 @@
         "View on Civitai": "在 Civitai 上查看",
         "Warn me before generating if RAM is over my limit": "如果内存超过我的上限，生成前先提醒我",
         "While RAM keeps moving, the picture is left alone.": "只要内存还在变化，就不会打扰正在生成的图片。",
-        "Your signature has not loaded yet, so this one was saved without it.": "你的签名还没加载好，所以这张图片保存时没有签名。"
+        "Your signature has not loaded yet, so this one was saved without it.": "你的签名还没加载好，所以这张图片保存时没有签名。",
+        "Your graphics card crashed": "你的显卡崩溃了",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "生成图片时显卡驱动停止响应，因此在 Mantis 重启之前 ComfyUI 无法再生成图片。队列中剩余的任务都会失败。",
+        "Tip: let each picture finish before switching models.": "提示：切换模型前，请等每张图片生成完成。",
+        "Restart Mantis now": "立即重启 Mantis"
     }
 }

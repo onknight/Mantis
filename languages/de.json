@@ -793,6 +793,10 @@
         "View on Civitai": "Auf Civitai ansehen",
         "Warn me before generating if RAM is over my limit": "Vor dem Generieren warnen, wenn der RAM über meinem Limit ist",
         "While RAM keeps moving, the picture is left alone.": "Solange sich der RAM bewegt, bleibt das Bild in Ruhe.",
-        "Your signature has not loaded yet, so this one was saved without it.": "Deine Signatur ist noch nicht geladen, daher wurde dieses ohne sie gespeichert."
+        "Your signature has not loaded yet, so this one was saved without it.": "Deine Signatur ist noch nicht geladen, daher wurde dieses ohne sie gespeichert.",
+        "Your graphics card crashed": "Deine Grafikkarte ist abgestürzt",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Der Grafikkartentreiber hat beim Erstellen eines Bildes nicht mehr reagiert, daher kann ComfyUI erst nach einem Neustart von Mantis weitere Bilder erstellen. Alles, was noch in der Warteschlange ist, schlägt fehl.",
+        "Tip: let each picture finish before switching models.": "Tipp: Lass jedes Bild fertig werden, bevor du das Modell wechselst.",
+        "Restart Mantis now": "Mantis jetzt neu starten"
     }
 }

@@ -793,6 +793,10 @@
         "View on Civitai": "Civitai で見る",
         "Warn me before generating if RAM is over my limit": "RAM が上限を超えているときは生成前に警告する",
         "While RAM keeps moving, the picture is left alone.": "RAM が動いている間は、画像はそのままにしておきます。",
-        "Your signature has not loaded yet, so this one was saved without it.": "サインがまだ読み込まれていないため、この画像はサインなしで保存されました。"
+        "Your signature has not loaded yet, so this one was saved without it.": "サインがまだ読み込まれていないため、この画像はサインなしで保存されました。",
+        "Your graphics card crashed": "グラフィックカードがクラッシュしました",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "画像の作成中にグラフィックカードのドライバーが応答しなくなったため、Mantis を再起動するまで ComfyUI は画像を作成できません。キューに残っているものは失敗します。",
+        "Tip: let each picture finish before switching models.": "ヒント: モデルを切り替える前に、各画像の完成を待ってください。",
+        "Restart Mantis now": "今すぐ Mantis を再起動"
     }
 }

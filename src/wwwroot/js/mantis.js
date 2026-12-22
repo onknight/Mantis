@@ -1432,6 +1432,54 @@ function mantisMarkTranslatable() {
     }
 }
 
+// ---------------- Graphics card crash helper ----------------
+
+/** Error text that means the graphics card driver crashed, so nothing more can run until a restart. */
+let mantisGpuCrashPattern = /HIP error|hipError|CUDA error|cudaError|unspecified launch failure|device[- ]lost|DEVICE_LOST|illegal memory access/i;
+
+/** When the crash box was last shown, so a run of failing queued pictures only shows it once. */
+let mantisGpuCrashShownAt = 0;
+
+/** Shows a box explaining the graphics card crashed, with a one-click Restart. */
+function mantisShowGpuCrash() {
+    if (Date.now() - mantisGpuCrashShownAt < 60000 || document.getElementById('mantis_gpu_crash')) {
+        return;
+    }
+    mantisGpuCrashShownAt = Date.now();
+    let overlay = createDiv('mantis_gpu_crash', 'mantis-ram-warning');
+    overlay.innerHTML = `<div class="mantis-ram-warning-box">
+            <div class="mantis-ram-warning-title">${mantisT('Your graphics card crashed')}</div>
+            <div class="mantis-ram-warning-text">${mantisT('The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.')}</div>
+            <div class="mantis-ram-warning-text">${mantisT('Tip: let each picture finish before switching models.')}</div>
+            <div class="mantis-ram-warning-buttons">
+                <button class="basic-button" data-choice="restart">${mantisT('Restart Mantis now')}</button>
+                <button class="basic-button" data-choice="close">${mantisT('Close')}</button>
+            </div>
+        </div>`;
+    for (let button of overlay.querySelectorAll('button')) {
+        button.addEventListener('click', () => {
+            overlay.remove();
+            if (button.dataset.choice == 'restart') {
+                mantisRestartServer(true);
+            }
+        });
+    }
+    document.body.appendChild(overlay);
+}
+
+/** Watches error messages for a graphics card crash, and shows the crash box instead of a wall of error text. */
+function mantisHookGpuCrashErrors() {
+    let originalShowError = showError;
+    showError = (message) => {
+        if (typeof message == 'string' && mantisGpuCrashPattern.test(message)) {
+            console.log(`Mantis: graphics card crash detected: ${message}`);
+            mantisShowGpuCrash();
+            return;
+        }
+        originalShowError(message);
+    };
+}
+
 /** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */
 function mantisUpdateRamMeter() {
     if (document.hidden) {
@@ -1678,8 +1726,8 @@ document.addEventListener('visibilitychange', mantisUpdateRamMeter);
 // ---------------- Restart ----------------
 
 /** Restarts Mantis, then reloads this page once it's back up. */
-function mantisRestartServer() {
-    if (!confirm(mantisT('Restart Mantis now? Anything generating will be stopped.'))) {
+function mantisRestartServer(skipConfirm) {
+    if (!skipConfirm && !confirm(mantisT('Restart Mantis now? Anything generating will be stopped.'))) {
         return;
     }
     genericRequest('RestartServer', {}, data => {
@@ -1733,6 +1781,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisWatchEditorFrame();
     mantisLoadSignature();
     mantisLoadPrintProgram();
+    mantisHookGpuCrashErrors();
     mantisMarkTranslatable();
     mantisCheckRamGuard(true);
     setInterval(() => mantisCheckRamGuard(false), 5000);

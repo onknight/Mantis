@@ -793,6 +793,10 @@
         "View on Civitai": "Bekijken op Civitai",
         "Warn me before generating if RAM is over my limit": "Waarschuw me voor het genereren als het RAM boven mijn limiet zit",
         "While RAM keeps moving, the picture is left alone.": "Zolang het RAM beweegt, wordt de afbeelding met rust gelaten.",
-        "Your signature has not loaded yet, so this one was saved without it.": "Je handtekening is nog niet geladen, dus deze is zonder opgeslagen."
+        "Your signature has not loaded yet, so this one was saved without it.": "Je handtekening is nog niet geladen, dus deze is zonder opgeslagen.",
+        "Your graphics card crashed": "Je videokaart is gecrasht",
+        "The graphics card driver stopped responding while making a picture, so ComfyUI cannot make any more until Mantis restarts. Anything still queued will fail.": "Het stuurprogramma van de videokaart reageerde niet meer tijdens het maken van een afbeelding, dus ComfyUI kan niets meer maken tot Mantis opnieuw start. Alles wat nog in de wachtrij staat, mislukt.",
+        "Tip: let each picture finish before switching models.": "Tip: laat elke afbeelding klaar zijn voordat je van model wisselt.",
+        "Restart Mantis now": "Mantis nu herstarten"
     }
 }

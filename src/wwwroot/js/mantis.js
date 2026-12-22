@@ -1030,6 +1030,15 @@ function mantisShowRamLimit() {
     mark.style.left = `${Math.min(100, limit / mantisRamTotalGb * 100)}%`;
 }
 
+/** Moves the RAM limit up or down by whole GB. */
+function mantisStepRamLimit(change) {
+    let slider = getRequiredElementById('mantis_ram_limit');
+    let value = parseInt(slider.value) + change;
+    value = Math.max(parseInt(slider.min), Math.min(parseInt(slider.max), value));
+    slider.value = `${value}`;
+    mantisSaveRamSettings();
+}
+
 /** Opens or closes the watchdog panel under the RAM meter. */
 function mantisToggleRamSettings() {
     let panel = getRequiredElementById('mantis_ram_settings');

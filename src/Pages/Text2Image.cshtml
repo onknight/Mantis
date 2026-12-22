@@ -95,8 +95,12 @@
             <label class="mantis-ram-settings-row"><input type="checkbox" autocomplete="off" id="mantis_watchdog_on" onchange="mantisSaveRamSettings()"> Warn me before generating if RAM is over my limit</label>
             <div class="mantis-ram-settings-row">
                 <span>Limit: <b id="mantis_ram_limit_text">24 GB</b></span>
-                <input type="range" autocomplete="off" id="mantis_ram_limit" min="4" max="32" step="1" value="24" oninput="mantisSaveRamSettings()">
+                <span>
+                    <button class="basic-button mantis-ram-step" onclick="mantisStepRamLimit(-1)" title="1 GB lower">&minus;</button>
+                    <button class="basic-button mantis-ram-step" onclick="mantisStepRamLimit(1)" title="1 GB higher">+</button>
+                </span>
             </div>
+            <input type="range" class="mantis-ram-slider" autocomplete="off" id="mantis_ram_limit" min="4" max="32" step="1" value="24" oninput="mantisSaveRamSettings()">
             <div class="mantis-ram-settings-row">
                 <span>Ollama address</span>
                 <input type="text" autocomplete="off" id="mantis_ollama_address" value="http://localhost:11434" onchange="mantisSaveRamSettings()">

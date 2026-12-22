@@ -608,3 +608,71 @@
     font-size: 1.2rem;
     border-radius: 8px;
 }
+
+/* Favourites panel under the folder tree in Models and LoRAs, and the star on each card */
+.mantis-favorites {
+    margin-top: 10px;
+    padding: 8px 6px 0;
+    border-top: 1px solid var(--light-border);
+}
+.mantis-favorites-title {
+    font-weight: bold;
+    color: #00E676;
+    margin-bottom: 4px;
+}
+.mantis-favorites-hint {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+}
+.mantis-favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+}
+.mantis-favorites-card {
+    cursor: pointer;
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #121B22;
+}
+.mantis-favorites-card:hover {
+    border-color: #00E676;
+    box-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
+}
+.mantis-favorites-card img,
+.mantis-favorites-noimg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #1E2D38;
+}
+.mantis-favorites-name {
+    padding: 3px 5px;
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mantis-fav-card {
+    position: relative;
+}
+.mantis-fav-star {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    z-index: 3;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #94A3B8;
+    text-shadow: 0 0 3px #000;
+}
+.mantis-fav-star:hover {
+    color: #FFB300;
+}
+.mantis-fav-star.mantis-fav-on {
+    color: #FFB300;
+}

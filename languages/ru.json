@@ -800,6 +800,13 @@
         "Restart Mantis now": "Перезапустить Mantis сейчас",
         "Show the prompt boxes": "Показать поля запроса",
         "Fold the prompt boxes away": "Свернуть поля запроса",
-        "Prompt folded away. Click the arrow to show it.": "Запрос свёрнут. Нажмите на стрелку, чтобы показать его."
+        "Prompt folded away. Click the arrow to show it.": "Запрос свёрнут. Нажмите на стрелку, чтобы показать его.",
+        "Most used": "Чаще всего",
+        "The models you use most will show up here.": "Здесь появятся модели, которыми вы пользуетесь чаще всего.",
+        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "Этой модели сейчас нет в списке. Очистите фильтр или обновите список и попробуйте снова.",
+        "Favourites": "Избранное",
+        "Click the star on any card to pin it here (up to 6).": "Нажмите на звёздочку на карточке, чтобы закрепить её здесь (до 6).",
+        "You already have 6 favourites. Click the star on one of them to make room.": "У вас уже 6 избранных. Нажмите на звёздочку у одной из них, чтобы освободить место.",
+        "Add to or remove from your favourites (up to 6)": "Добавить в избранное или убрать из него (до 6)"
     }
 }

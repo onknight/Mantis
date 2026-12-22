@@ -800,6 +800,13 @@
         "Restart Mantis now": "Riavvia Mantis ora",
         "Show the prompt boxes": "Mostra le caselle del prompt",
         "Fold the prompt boxes away": "Ripiega le caselle del prompt",
-        "Prompt folded away. Click the arrow to show it.": "Prompt ripiegato. Clicca sulla freccia per mostrarlo."
+        "Prompt folded away. Click the arrow to show it.": "Prompt ripiegato. Clicca sulla freccia per mostrarlo.",
+        "Most used": "Più usati",
+        "The models you use most will show up here.": "Qui compariranno i modelli che usi di più.",
+        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "Quel modello ora non è nella lista. Cancella il filtro o aggiorna la lista, poi riprova.",
+        "Favourites": "Preferiti",
+        "Click the star on any card to pin it here (up to 6).": "Clicca sulla stella di una scheda per fissarla qui (fino a 6).",
+        "You already have 6 favourites. Click the star on one of them to make room.": "Hai già 6 preferiti. Clicca sulla stella di uno di essi per fare spazio.",
+        "Add to or remove from your favourites (up to 6)": "Aggiungi ai preferiti o rimuovi (fino a 6)"
     }
 }

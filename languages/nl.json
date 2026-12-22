@@ -800,6 +800,13 @@
         "Restart Mantis now": "Mantis nu herstarten",
         "Show the prompt boxes": "Promptvakken tonen",
         "Fold the prompt boxes away": "Promptvakken inklappen",
-        "Prompt folded away. Click the arrow to show it.": "Prompt ingeklapt. Klik op de pijl om hem te tonen."
+        "Prompt folded away. Click the arrow to show it.": "Prompt ingeklapt. Klik op de pijl om hem te tonen.",
+        "Most used": "Meest gebruikt",
+        "The models you use most will show up here.": "De modellen die je het meest gebruikt, verschijnen hier.",
+        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "Dat model staat nu niet in de lijst. Wis het filter of vernieuw de lijst en probeer het opnieuw.",
+        "Favourites": "Favorieten",
+        "Click the star on any card to pin it here (up to 6).": "Klik op de ster van een kaart om hem hier vast te zetten (maximaal 6).",
+        "You already have 6 favourites. Click the star on one of them to make room.": "Je hebt al 6 favorieten. Klik op de ster van een ervan om ruimte te maken.",
+        "Add to or remove from your favourites (up to 6)": "Toevoegen aan of verwijderen uit je favorieten (maximaal 6)"
     }
 }

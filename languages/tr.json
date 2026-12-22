@@ -800,6 +800,13 @@
         "Restart Mantis now": "Mantis'i şimdi yeniden başlat",
         "Show the prompt boxes": "İstem kutularını göster",
         "Fold the prompt boxes away": "İstem kutularını katla",
-        "Prompt folded away. Click the arrow to show it.": "İstem katlandı. Göstermek için oka tıkla."
+        "Prompt folded away. Click the arrow to show it.": "İstem katlandı. Göstermek için oka tıkla.",
+        "Most used": "En çok kullanılanlar",
+        "The models you use most will show up here.": "En çok kullandığın modeller burada görünecek.",
+        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "Bu model şu anda listede yok. Filtreyi temizle ya da listeyi yenile, sonra tekrar dene.",
+        "Favourites": "Favoriler",
+        "Click the star on any card to pin it here (up to 6).": "Buraya sabitlemek için bir karttaki yıldıza tıkla (en fazla 6).",
+        "You already have 6 favourites. Click the star on one of them to make room.": "Zaten 6 favorin var. Yer açmak için birinin yıldızına tıkla.",
+        "Add to or remove from your favourites (up to 6)": "Favorilerine ekle ya da çıkar (en fazla 6)"
     }
 }

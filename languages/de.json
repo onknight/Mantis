@@ -800,6 +800,13 @@
         "Restart Mantis now": "Mantis jetzt neu starten",
         "Show the prompt boxes": "Eingabefelder anzeigen",
         "Fold the prompt boxes away": "Eingabefelder einklappen",
-        "Prompt folded away. Click the arrow to show it.": "Eingabe eingeklappt. Klicke auf den Pfeil, um sie anzuzeigen."
+        "Prompt folded away. Click the arrow to show it.": "Eingabe eingeklappt. Klicke auf den Pfeil, um sie anzuzeigen.",
+        "Most used": "Am meisten benutzt",
+        "The models you use most will show up here.": "Die Modelle, die du am häufigsten benutzt, erscheinen hier.",
+        "That model is not in the list right now. Clear the filter or refresh the list, then try again.": "Dieses Modell ist gerade nicht in der Liste. Leere den Filter oder aktualisiere die Liste und versuche es erneut.",
+        "Favourites": "Favoriten",
+        "Click the star on any card to pin it here (up to 6).": "Klicke auf den Stern einer Karte, um sie hier anzuheften (bis zu 6).",
+        "You already have 6 favourites. Click the star on one of them to make room.": "Du hast schon 6 Favoriten. Klicke bei einem davon auf den Stern, um Platz zu schaffen.",
+        "Add to or remove from your favourites (up to 6)": "Zu deinen Favoriten hinzufügen oder daraus entfernen (bis zu 6)"
     }
 }

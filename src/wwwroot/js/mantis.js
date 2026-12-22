@@ -1548,6 +1548,183 @@ function mantisMoveGenerateToTop() {
     spot.insertBefore(button, spot.firstChild);
 }
 
+// ---------------- Favourite models under the folder tree ----------------
+
+/** Most favourites per list. */
+let mantisFavoriteLimit = 6;
+
+/** Latest usage list from the server (used to suggest models until favourites are picked). */
+let mantisMostUsedData = null;
+
+/** Last time usage was fetched (ms). */
+let mantisMostUsedFetchedAt = 0;
+
+/** Lists that get a Favourites panel: browser id, model type, and the wrapper holding the browser. */
+let mantisFavoriteTargets = [
+    { id: 'modelbrowser', type: 'Stable-Diffusion', wrapper: () => typeof sdModelBrowser != 'undefined' ? sdModelBrowser : null },
+    { id: 'sdlorabrowser', type: 'LoRA', wrapper: () => typeof sdLoraBrowser != 'undefined' ? sdLoraBrowser : null }
+];
+
+/** Reads the saved favourites for a model type. */
+function mantisGetFavorites(type) {
+    try {
+        let list = JSON.parse(localStorage.getItem(`mantis_favorites_${type}`) || '[]');
+        return Array.isArray(list) ? list : [];
+    }
+    catch (e) {
+        return [];
+    }
+}
+
+/** Saves the favourites for a model type and redraws the panels and stars. */
+function mantisSetFavorites(type, list) {
+    try {
+        localStorage.setItem(`mantis_favorites_${type}`, JSON.stringify(list));
+    }
+    catch (e) {
+        // Just won't be remembered.
+    }
+    mantisRefreshFavoritePanels();
+}
+
+/** Adds or removes one model from the favourites. */
+function mantisToggleFavorite(type, name) {
+    let list = mantisGetFavorites(type);
+    if (list.includes(name)) {
+        list = list.filter(n => n != name);
+    }
+    else {
+        if (list.length >= mantisFavoriteLimit) {
+            showError(mantisT('You already have 6 favourites. Click the star on one of them to make room.'));
+            return;
+        }
+        list.push(name);
+    }
+    mantisSetFavorites(type, list);
+}
+
+/** Fetches usage counts every so often. */
+function mantisFetchMostUsed() {
+    if (Date.now() - mantisMostUsedFetchedAt < 60000 && mantisMostUsedData) {
+        return;
+    }
+    mantisMostUsedFetchedAt = Date.now();
+    genericRequest('MantisModelUsage', {}, data => {
+        mantisMostUsedData = data.models || [];
+        mantisRefreshFavoritePanels();
+    }, 0, () => { });
+}
+
+/** Picks a model from the panel, as if its card had been clicked. */
+function mantisPickFavorite(target, name) {
+    let wrapper = target.wrapper();
+    let entry = wrapper && wrapper.browser ? wrapper.browser.getVisibleEntry(name) : null;
+    let clickable = entry ? (entry.querySelector('img') || entry) : null;
+    if (!clickable) {
+        showError(mantisT('That model is not in the list right now. Clear the filter or refresh the list, then try again.'));
+        return;
+    }
+    clickable.click();
+}
+
+/** Removes the panels so they get redrawn with the latest favourites. */
+function mantisRefreshFavoritePanels() {
+    for (let target of mantisFavoriteTargets) {
+        let panel = document.getElementById(`${target.id}-mantis-favorites`);
+        if (panel) {
+            panel.remove();
+        }
+    }
+    mantisRenderFavorites();
+}
+
+/** Puts a star on every card (click it to make that model a favourite), and keeps the stars in step. */
+function mantisAddFavoriteStars(target) {
+    let wrapper = target.wrapper();
+    if (!wrapper || !wrapper.browser || !wrapper.browser.contentDiv) {
+        return;
+    }
+    let favorites = mantisGetFavorites(target.type);
+    for (let card of wrapper.browser.contentDiv.children) {
+        if (!card.dataset || !card.dataset.name) {
+            continue;
+        }
+        let star = card.querySelector('.mantis-fav-star');
+        if (!star) {
+            star = createDiv(null, 'mantis-fav-star');
+            star.title = mantisT('Add to or remove from your favourites (up to 6)');
+            star.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                mantisToggleFavorite(target.type, card.dataset.name);
+            });
+            card.classList.add('mantis-fav-card');
+            card.appendChild(star);
+        }
+        let on = favorites.includes(card.dataset.name);
+        if (star.classList.contains('mantis-fav-on') != on) {
+            star.classList.toggle('mantis-fav-on', on);
+            star.innerHTML = on ? '&#x2605;' : '&#x2606;';
+        }
+        else if (!star.innerHTML) {
+            star.innerHTML = on ? '&#x2605;' : '&#x2606;';
+        }
+    }
+}
+
+/** Adds the Favourites panel (up to 6 cards) under the folder tree of each list. */
+function mantisRenderFavorites() {
+    for (let target of mantisFavoriteTargets) {
+        let tree = document.getElementById(`${target.id}-foldertree`);
+        if (!tree || document.getElementById(`${target.id}-mantis-favorites`)) {
+            continue;
+        }
+        let names = mantisGetFavorites(target.type);
+        let suggested = false;
+        if (names.length == 0 && mantisMostUsedData) {
+            let used = mantisMostUsedData.filter(m => m.type == target.type && m.count > 0);
+            used.sort((a, b) => b.count - a.count || b.last_used - a.last_used);
+            names = used.slice(0, mantisFavoriteLimit).map(m => m.name);
+            suggested = names.length > 0;
+        }
+        let panel = createDiv(`${target.id}-mantis-favorites`, 'mantis-favorites');
+        let title = createDiv(null, 'mantis-favorites-title');
+        title.innerText = suggested ? mantisT('Most used') : mantisT('Favourites');
+        panel.appendChild(title);
+        if (names.length == 0 || suggested) {
+            let hint = createDiv(null, 'mantis-favorites-hint');
+            hint.innerText = mantisT('Click the star on any card to pin it here (up to 6).');
+            panel.appendChild(hint);
+        }
+        let grid = createDiv(null, 'mantis-favorites-grid');
+        let wrapper = target.wrapper();
+        for (let name of names) {
+            let entry = wrapper && wrapper.browser ? wrapper.browser.getVisibleEntry(name) : null;
+            let img = entry ? entry.querySelector('img') : null;
+            let src = img ? (img.getAttribute('src') || img.dataset.src || '') : '';
+            let info = mantisMostUsedData ? mantisMostUsedData.find(m => m.name == name && m.type == target.type) : null;
+            let label = (info && info.title) || mantisNoExt(name.split('/').pop());
+            let card = createDiv(null, 'mantis-favorites-card');
+            card.title = name;
+            card.innerHTML = `${src ? `<img src="${escapeHtml(src)}">` : '<div class="mantis-favorites-noimg"></div>'}<div class="mantis-favorites-name">${escapeHtml(label)}</div>`;
+            card.addEventListener('click', () => mantisPickFavorite(target, name));
+            grid.appendChild(card);
+        }
+        panel.appendChild(grid);
+        tree.appendChild(panel);
+    }
+}
+
+/** Keeps the panels and stars in place (the lists rebuild themselves now and then). */
+function mantisWatchFavorites() {
+    mantisFetchMostUsed();
+    for (let target of mantisFavoriteTargets) {
+        mantisAddFavoriteStars(target);
+    }
+    mantisRenderFavorites();
+}
+setInterval(mantisWatchFavorites, 1500);
+
 /** Adds the fold button beside the + button, and unfolds automatically when you click into the prompt. */
 function mantisSetupPromptFold() {
     let wrapper = document.querySelector('.alt-text-add-button-wrapper');

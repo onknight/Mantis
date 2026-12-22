@@ -1577,6 +1577,7 @@ function mantisRestartServer() {
         if (area) {
             area.innerText = ' Restarting... this page will reload by itself.';
         }
+        doNoticePopover('Restarting Mantis... this page will reload by itself.', 'notice-pop-green', window.innerWidth / 2, 80);
         let tries = 0;
         let check = () => {
             tries++;

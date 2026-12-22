@@ -197,3 +197,12 @@ textarea:focus {
     color: #0B1116 !important;
     box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
 }
+.mantis-restart-top-button {
+    border-color: #FFB300 !important;
+    color: #FFE08A !important;
+}
+.mantis-restart-top-button:hover {
+    background: #FFB300 !important;
+    color: #0B1116 !important;
+    box-shadow: 0 0 10px rgba(255, 179, 0, 0.5);
+}

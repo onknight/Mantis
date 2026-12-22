@@ -192,13 +192,13 @@
         <div class="install_hint">You can always change this later in the User Settings page.</div>
         <br>
         <fieldset class="form-group theme_preview" id="theme_selection_field">
-            @foreach (var theme in Program.Web.RegisteredThemes.Values)
+            @foreach (var theme in Program.Web.RegisteredThemes.Values.OrderBy(t => t.ID == "mantis" ? 0 : 1))
             {
                 string themeName = $"{theme.Name.Replace(" (Legacy)","")}";
                 string themeId = $"{theme.ID}";
                 string themeIdNoUnderscore = $"{theme.ID.Replace("_", "")}";
                 <div class="form-check theme_preview_@themeId" id="theme_input_@themeId">
-                    <input class="form-check-input" type="radio" name="theme_radio" id="theme_@themeIdNoUnderscore" value="@themeId" @(themeId == "modern_dark" ? "checked" : "")>
+                    <input class="form-check-input" type="radio" name="theme_radio" id="theme_@themeIdNoUnderscore" value="@themeId" @(themeId == "mantis" ? "checked" : "")>
                     <label class="form-check-label" for="theme_@themeIdNoUnderscore">@themeName</label>
                     <iframe class="form-check-iframe" src="ThemePreview?theme=@themeId"></iframe>
                 </div>

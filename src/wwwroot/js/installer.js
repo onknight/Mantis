@@ -51,8 +51,12 @@ class InstallerClass {
     themeChanged() {
         let theme = getRadioSelectionInFieldset('theme_selection_field');
         let css_paths = [`/css/themes/${theme}.css`];
+        if (theme == 'mantis') {
+            // Mantis theme is built on the modern theme, with its own file name.
+            css_paths = ['/css/themes/mantis_theme.css'];
+        }
         let isDark = !['eyesear_white', 'modern_light'].includes(theme);
-        if (theme.startsWith('modern')) {
+        if (theme.startsWith('modern') || theme == 'mantis') {
             css_paths.unshift('/css/themes/modern.css');
         }
         let themeCss = document.head.querySelectorAll('.theme_sheet_header');

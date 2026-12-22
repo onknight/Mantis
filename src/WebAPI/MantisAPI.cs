@@ -5,6 +5,7 @@ using SwarmUI.Accounts;
 using SwarmUI.Core;
 using SwarmUI.Text2Image;
 using SwarmUI.Utils;
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 
@@ -39,6 +40,9 @@ public static class MantisAPI
         API.RegisterAPICall(MantisRestoreModel, true, Permissions.DeleteModels);
         API.RegisterAPICall(MantisDeleteFromTrash, true, Permissions.DeleteModels);
         API.RegisterAPICall(MantisUnloadOllama, true, Permissions.ControlMemClean);
+        API.RegisterAPICall(MantisGetPrintProgram, false, Permissions.AdminDebug);
+        API.RegisterAPICall(MantisSetPrintProgram, true, Permissions.AdminDebug);
+        API.RegisterAPICall(MantisPrintWithProgram, true, Permissions.AdminDebug);
         T2IEngine.PreGenerateEvent += RecordGeneration;
     }
 
@@ -423,5 +427,87 @@ public static class MantisAPI
         {
             return new JObject() { ["error"] = $"Could not reach Ollama at {address}. Is it running? ({ex.Message})" };
         }
+    }
+
+    /// <summary>Where the chosen printing program's path is saved.</summary>
+    public static string PrintProgramFilePath => $"{Program.DataDir}/MantisPrintProgram.txt";
+
+    /// <summary>Reads the saved printing program path, or empty if none.</summary>
+    public static string ReadPrintProgram()
+    {
+        try
+        {
+            return File.Exists(PrintProgramFilePath) ? File.ReadAllText(PrintProgramFilePath).Trim() : "";
+        }
+        catch (Exception)
+        {
+            return "";
+        }
+    }
+
+    [API.APIDescription("(Mantis) Gets the printing program Mantis hands pictures to, if one is set.", "\"program\": \"C:/...exe\"")]
+    public static async Task<JObject> MantisGetPrintProgram(Session session)
+    {
+        return new JObject() { ["program"] = ReadPrintProgram() };
+    }
+
+    [API.APIDescription("(Mantis) Sets the printing program (an .exe on this computer). Empty clears it.", "\"success\": true")]
+    public static async Task<JObject> MantisSetPrintProgram(Session session,
+        [API.APIParameter("Full path to the program's .exe file, or empty to go back to normal browser printing.")] string program)
+    {
+        program = (program ?? "").Trim().Trim('"').Trim();
+        if (program != "")
+        {
+            if (!program.ToLowerFast().EndsWith(".exe"))
+            {
+                return new JObject() { ["error"] = "That needs to be the program's .exe file." };
+            }
+            if (!File.Exists(program))
+            {
+                return new JObject() { ["error"] = $"Mantis can't find a program at: {program}" };
+            }
+        }
+        try
+        {
+            File.WriteAllText(PrintProgramFilePath, program);
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not save the setting: {ex.Message}" };
+        }
+        return new JObject() { ["success"] = true };
+    }
+
+    [API.APIDescription("(Mantis) Opens one of your output pictures in the chosen printing program.", "\"success\": true")]
+    public static async Task<JObject> MantisPrintWithProgram(Session session,
+        [API.APIParameter("Path of the picture inside your output folder, eg `finished/2026-12-21/Wildfire.png`.")] string path)
+    {
+        string program = ReadPrintProgram();
+        if (program == "" || !File.Exists(program))
+        {
+            return new JObject() { ["error"] = "No printing program is set up." };
+        }
+        if (string.IsNullOrWhiteSpace(path) || path.Contains(".."))
+        {
+            return new JObject() { ["error"] = "Invalid picture path." };
+        }
+        string root = Path.GetFullPath(Utilities.CombinePathWithAbsolute(Environment.CurrentDirectory, session.User.OutputDirectory));
+        string file = Path.GetFullPath(UserImageHistoryHelper.GetRealPathFor(session.User, $"{root}/{path}", root));
+        if (!File.Exists(file))
+        {
+            return new JObject() { ["error"] = "Could not find that picture on disk." };
+        }
+        try
+        {
+            ProcessStartInfo start = new(program) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(program) };
+            start.ArgumentList.Add(file);
+            Process.Start(start);
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not open the printing program: {ex.Message}" };
+        }
+        Logs.Info($"Mantis sent '{path}' to the printing program.");
+        return new JObject() { ["success"] = true };
     }
 }

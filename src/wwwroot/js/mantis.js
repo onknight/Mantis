@@ -1621,6 +1621,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisHookGenerateButton();
     mantisWatchEditorFrame();
     mantisLoadSignature();
+    mantisLoadPrintProgram();
     mantisUpdateRamMeter();
     getRequiredElementById('mantiscleanuptabbutton').addEventListener('shown.bs.tab', () => mantisCleanupLoad());
     let tabButton = document.getElementById('mantisedittabbutton');
@@ -1708,5 +1709,51 @@ function mantisPrintImage(src) {
     img.src = url;
 }
 
-registerMediaButton('Print', (src) => mantisPrintImage(src), 'Prints this picture, fitted to the page', ['image'], true, true);
+/** The printing program Mantis hands pictures to, or '' to use Firefox's printing. */
+let mantisPrintProgram = '';
+
+/** Loads the printing program setting from the server. */
+function mantisLoadPrintProgram() {
+    genericRequest('MantisGetPrintProgram', {}, data => {
+        mantisPrintProgram = data.program || '';
+        getRequiredElementById('mantis_print_program').value = mantisPrintProgram;
+    }, 0, () => { });
+}
+
+/** Saves the printing program setting. */
+function mantisSavePrintProgram() {
+    let status = getRequiredElementById('mantis_print_status');
+    let program = getRequiredElementById('mantis_print_program').value.trim();
+    status.innerText = 'Saving...';
+    genericRequest('MantisSetPrintProgram', { 'program': program }, () => {
+        mantisPrintProgram = program.replace(/^"|"$/g, '');
+        status.innerText = program == '' ? 'Saved. Print will use Firefox.' : 'Saved. Print will open your printing program.';
+    }, 0, (e) => {
+        status.innerText = `${e}`;
+    });
+}
+
+/** Turns a picture address into its path inside the output folder, or null if it isn't one. */
+function mantisOutputPathFor(src) {
+    let path = decodeURIComponent(new URL(src, window.location.href).pathname).replace(/^\/+/, '');
+    let prefix = `${getImageOutPrefix()}/`;
+    return path.startsWith(prefix) ? path.substring(prefix.length) : null;
+}
+
+/** Print button: hands the picture to the printing program if one is set, otherwise prints from Firefox. */
+function mantisPrint(src) {
+    let outPath = mantisPrintProgram ? mantisOutputPathFor(src) : null;
+    if (!outPath) {
+        mantisPrintImage(src);
+        return;
+    }
+    genericRequest('MantisPrintWithProgram', { 'path': outPath }, () => {
+        doNoticePopover('Opening in your printing program...', 'notice-pop-green');
+    }, 0, (e) => {
+        showError(`${e} Printing from Firefox instead.`);
+        mantisPrintImage(src);
+    });
+}
+
+registerMediaButton('Print', (src) => mantisPrint(src), 'Prints this picture, fitted to the page', ['image'], true, true);
 registerMediaButton('Send to Edit', (src) => mantisSendToEdit(src), 'Opens this picture in the Mantis Edit tab', ['image'], true, true);

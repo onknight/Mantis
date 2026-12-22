@@ -538,3 +538,19 @@
     border-radius: 4px;
     padding: 2px;
 }
+
+/* Printing program setting at the top of Finished */
+.mantis-print-setup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    height: 40px;
+}
+.mantis-print-setup input[type="text"] {
+    flex: 1;
+    max-width: 640px;
+}
+.mantis-print-status {
+    color: var(--text-soft);
+}

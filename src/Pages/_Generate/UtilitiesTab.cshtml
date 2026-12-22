@@ -16,11 +16,35 @@
     <li class="nav-item" role="presentation" data-requiredpermission="download_models">
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-Civitai-Tab" id="mantiscivitaitabbutton" aria-selected="false" tabindex="-1" role="tab">Civitai</a>
     </li>
+    <li class="nav-item" role="presentation" data-requiredpermission="delete_models">
+        <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-Cleanup-Tab" id="mantiscleanuptabbutton" aria-selected="false" tabindex="-1" role="tab">Model Cleanup</a>
+    </li>
     <li class="nav-item mantis-hidden" role="presentation" data-requiredpermission="download_models"> @* Mantis: replaced by the Civitai browser *@
         <a class="nav-link translate" data-bs-toggle="tab" href="#Utilities-ModelDownloader-Tab" id="modeldownloadertabbutton" aria-selected="false" tabindex="-1" role="tab">Model Downloader</a>
     </li>
 </ul>
 <div class="tab-content scroll-within-tab">
+    <div class="tab-pane" id="Utilities-Cleanup-Tab" role="tabpanel">
+        <div class="mantis-cleanup">
+            <div class="mantis-cleanup-bar">
+                <select autocomplete="off" id="mantis_cleanup_type" title="Kind of model" onchange="mantisCleanupRender()">
+                    <option value="">All models</option>
+                    <option value="Stable-Diffusion">Checkpoints</option>
+                    <option value="LoRA">LoRAs</option>
+                </select>
+                <select autocomplete="off" id="mantis_cleanup_sort" title="Order" onchange="mantisCleanupRender()">
+                    <option value="least">Least used first</option>
+                    <option value="most">Most used first</option>
+                    <option value="oldest">Longest since last use</option>
+                    <option value="size">Biggest first</option>
+                </select>
+                <button class="basic-button" onclick="mantisCleanupLoad()">Refresh</button>
+                <span class="mantis-cleanup-summary" id="mantis_cleanup_summary"></span>
+            </div>
+            <div class="mantis-updates" id="mantis_trash_panel" style="display:none"></div>
+            <div class="mantis-updates" id="mantis_cleanup_list">Open this tab to load your models.</div>
+        </div>
+    </div>
     <div class="tab-pane" id="Utilities-Civitai-Tab" role="tabpanel">
         <div class="mantis-civitai">
             <div class="mantis-civitai-bar">

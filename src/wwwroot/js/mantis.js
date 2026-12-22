@@ -746,6 +746,211 @@ function mantisFreeMemory() {
     });
 }
 
+// ---------------- Model Cleanup (usage log + Trash) ----------------
+
+/** Every checkpoint and LoRA with its usage, from the server. */
+let mantisCleanupModels = [];
+
+/** Models currently in the Mantis Trash. */
+let mantisTrashModels = [];
+
+/** Turns a byte count into readable text, eg '6.5 GB'. */
+function mantisFormatSize(bytes) {
+    if (!bytes) {
+        return '?';
+    }
+    if (bytes >= 1024 * 1024 * 1024) {
+        return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+    }
+    return `${Math.round(bytes / (1024 * 1024))} MB`;
+}
+
+/** Turns a unix time into a short month-first date, or 'never'. */
+function mantisFormatLastUsed(unixSeconds) {
+    if (!unixSeconds) {
+        return 'never';
+    }
+    let date = new Date(unixSeconds * 1000);
+    let year = `${date.getFullYear()}`.substring(2);
+    return `${date.getMonth() + 1}/${date.getDate()}/${year}`;
+}
+
+/** Loads usage and Trash lists from the server and shows them. */
+async function mantisCleanupLoad() {
+    let list = getRequiredElementById('mantis_cleanup_list');
+    list.innerText = 'Loading your models...';
+    try {
+        let [usage, trash] = await Promise.all([mantisApi('MantisModelUsage', {}), mantisApi('MantisListTrash', {})]);
+        mantisCleanupModels = usage.models || [];
+        mantisTrashModels = trash.models || [];
+    }
+    catch (e) {
+        list.innerText = `Could not load your models: ${e}`;
+        return;
+    }
+    mantisCleanupRender();
+    mantisTrashRender();
+}
+
+/** Shows the model list, filtered and sorted by the pickers. */
+function mantisCleanupRender() {
+    let list = getRequiredElementById('mantis_cleanup_list');
+    let type = getRequiredElementById('mantis_cleanup_type').value;
+    let sort = getRequiredElementById('mantis_cleanup_sort').value;
+    let models = [];
+    for (let model of mantisCleanupModels) {
+        if (type == '' || model.type == type) {
+            models.push(model);
+        }
+    }
+    if (sort == 'most') {
+        models.sort((a, b) => b.count - a.count || b.last_used - a.last_used);
+    }
+    else if (sort == 'oldest') {
+        models.sort((a, b) => a.last_used - b.last_used || a.count - b.count);
+    }
+    else if (sort == 'size') {
+        models.sort((a, b) => b.size - a.size);
+    }
+    else {
+        models.sort((a, b) => a.count - b.count || a.last_used - b.last_used || b.size - a.size);
+    }
+    let totalSize = 0;
+    let neverUsed = 0;
+    for (let model of models) {
+        totalSize += model.size;
+        if (model.count == 0) {
+            neverUsed++;
+        }
+    }
+    getRequiredElementById('mantis_cleanup_summary').innerText = `${models.length} models · ${mantisFormatSize(totalSize)} · ${neverUsed} never used since tracking began`;
+    list.innerHTML = '';
+    if (models.length == 0) {
+        list.innerText = 'No models found.';
+        return;
+    }
+    for (let model of models) {
+        let row = createDiv(null, 'mantis-update-row');
+        let uses = model.count == 1 ? '1 use' : `${model.count} uses`;
+        row.innerHTML = `<span class="mantis-cleanup-type">${model.type == 'LoRA' ? 'LoRA' : 'Checkpoint'}</span>
+            <span class="mantis-update-name">${escapeHtml(mantisNoExt(model.name))}</span>
+            <span class="mantis-update-versions">${uses} · last used ${mantisFormatLastUsed(model.last_used)} · ${mantisFormatSize(model.size)}</span>
+            <button class="basic-button mantis-cleanup-trash-button">Move to Trash</button>
+            <span class="mantis-update-status"></span>`;
+        row.querySelector('button').addEventListener('click', (e) => mantisCleanupTrash(model, row, e.target));
+        list.appendChild(row);
+    }
+}
+
+/** Shows the Trash panel with Restore and Delete buttons. */
+function mantisTrashRender() {
+    let panel = getRequiredElementById('mantis_trash_panel');
+    panel.innerHTML = '';
+    if (mantisTrashModels.length == 0) {
+        panel.style.display = 'none';
+        return;
+    }
+    panel.style.display = '';
+    let totalSize = 0;
+    for (let model of mantisTrashModels) {
+        totalSize += model.size;
+    }
+    let title = createDiv(null, 'mantis-updates-title mantis-trash-title');
+    title.innerHTML = `<span>Trash: ${mantisTrashModels.length} model${mantisTrashModels.length == 1 ? '' : 's'} (${mantisFormatSize(totalSize)}). These are hidden from Mantis until you restore them.</span>
+        <button class="basic-button mantis-trash-empty-button">Empty Trash</button>`;
+    title.querySelector('button').addEventListener('click', () => mantisEmptyTrash());
+    panel.appendChild(title);
+    for (let model of mantisTrashModels) {
+        let row = createDiv(null, 'mantis-update-row');
+        row.innerHTML = `<span class="mantis-cleanup-type">${model.type == 'LoRA' ? 'LoRA' : 'Checkpoint'}</span>
+            <span class="mantis-update-name">${escapeHtml(mantisNoExt(model.name))}</span>
+            <span class="mantis-update-versions">${mantisFormatSize(model.size)}</span>
+            <button class="basic-button mantis-civitai-download">Restore</button>
+            <button class="basic-button mantis-cleanup-trash-button">Delete for Good</button>
+            <span class="mantis-update-status"></span>`;
+        let buttons = row.querySelectorAll('button');
+        buttons[0].addEventListener('click', (e) => mantisRestoreFromTrash(model, row, e.target));
+        buttons[1].addEventListener('click', (e) => mantisDeleteFromTrash(model, row, e.target));
+        panel.appendChild(row);
+    }
+}
+
+/** Moves one model to the Trash. */
+async function mantisCleanupTrash(model, row, button) {
+    if (!confirm(`Move "${mantisNoExt(model.name)}" to the Trash?\n\nIt will disappear from Mantis, but you can restore it from the Trash list at the top of this tab.`)) {
+        return;
+    }
+    let status = row.querySelector('.mantis-update-status');
+    button.disabled = true;
+    status.innerText = 'Moving...';
+    try {
+        await mantisApi('MantisTrashModel', { 'modelName': model.name, 'subtype': model.type });
+    }
+    catch (e) {
+        status.innerText = `${e}`;
+        button.disabled = false;
+        return;
+    }
+    await mantisRefreshModels();
+    await mantisCleanupLoad();
+}
+
+/** Puts one model back from the Trash. */
+async function mantisRestoreFromTrash(model, row, button) {
+    let status = row.querySelector('.mantis-update-status');
+    button.disabled = true;
+    status.innerText = 'Restoring...';
+    try {
+        await mantisApi('MantisRestoreModel', { 'modelName': model.name, 'subtype': model.type, 'root': model.root });
+    }
+    catch (e) {
+        status.innerText = `${e}`;
+        button.disabled = false;
+        return;
+    }
+    await mantisRefreshModels();
+    await mantisCleanupLoad();
+}
+
+/** Deletes one model from the Trash for good (it goes to the Windows Recycle Bin). */
+async function mantisDeleteFromTrash(model, row, button) {
+    if (!confirm(`Delete "${mantisNoExt(model.name)}" for good?\n\nIt will go to the Windows Recycle Bin.`)) {
+        return;
+    }
+    let status = row.querySelector('.mantis-update-status');
+    button.disabled = true;
+    status.innerText = 'Deleting...';
+    try {
+        await mantisApi('MantisDeleteFromTrash', { 'modelName': model.name, 'subtype': model.type, 'root': model.root });
+    }
+    catch (e) {
+        status.innerText = `${e}`;
+        button.disabled = false;
+        return;
+    }
+    await mantisCleanupLoad();
+}
+
+/** Deletes everything in the Trash for good (to the Windows Recycle Bin). */
+async function mantisEmptyTrash() {
+    if (!confirm(`Delete all ${mantisTrashModels.length} models in the Trash for good?\n\nThey will go to the Windows Recycle Bin.`)) {
+        return;
+    }
+    let failed = 0;
+    for (let model of mantisTrashModels) {
+        try {
+            await mantisApi('MantisDeleteFromTrash', { 'modelName': model.name, 'subtype': model.type, 'root': model.root });
+        }
+        catch (e) {
+            failed++;
+        }
+    }
+    await mantisCleanupLoad();
+    if (failed > 0) {
+        showError(`${failed} model${failed == 1 ? '' : 's'} could not be deleted.`);
+    }
+}
+
 /** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */
 function mantisUpdateRamMeter() {
     if (document.hidden) {
@@ -826,6 +1031,7 @@ setTimeout(mantisHideSplash, 10000); // never stay stuck on the splash
 document.addEventListener('DOMContentLoaded', () => {
     mantisHideComfyWorkflowTab();
     mantisUpdateRamMeter();
+    getRequiredElementById('mantiscleanuptabbutton').addEventListener('shown.bs.tab', () => mantisCleanupLoad());
     let tabButton = document.getElementById('mantisedittabbutton');
     if (tabButton) {
         tabButton.addEventListener('shown.bs.tab', () => mantisEnsureEditor());

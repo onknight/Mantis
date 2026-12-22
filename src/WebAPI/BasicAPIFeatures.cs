@@ -54,6 +54,7 @@ public static class BasicAPIFeatures
         ModelsAPI.Register();
         BackendAPI.Register();
         AdminAPI.Register();
+        MantisAPI.Register();
         UtilAPI.Register();
     }
 

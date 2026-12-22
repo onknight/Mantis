@@ -362,3 +362,29 @@
 .mantis-ram-fill.mantis-ram-danger {
     background: #ff4d4d;
 }
+
+/* Model Cleanup tab */
+.mantis-cleanup-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.mantis-cleanup-summary {
+    color: var(--text-soft);
+}
+.mantis-cleanup-type {
+    min-width: 80px;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+}
+.mantis-cleanup-trash-button {
+    border-color: #FFB300 !important;
+}
+.mantis-trash-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}

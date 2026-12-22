@@ -1,0 +1,388 @@
+using FreneticUtilities.FreneticExtensions;
+using FreneticUtilities.FreneticToolkit;
+using Newtonsoft.Json.Linq;
+using SwarmUI.Accounts;
+using SwarmUI.Core;
+using SwarmUI.Text2Image;
+using SwarmUI.Utils;
+using System.IO;
+
+namespace SwarmUI.WebAPI;
+
+/// <summary>Mantis additions: model usage tracking, and a model Trash with Restore.</summary>
+public static class MantisAPI
+{
+    /// <summary>The model types that the usage log and Trash cover.</summary>
+    public static readonly string[] TrackedTypes = ["Stable-Diffusion", "LoRA"];
+
+    /// <summary>File extensions that count as a model file (not a preview or metadata file).</summary>
+    public static readonly string[] ModelExtensions = [".safetensors", ".gguf", ".ckpt", ".pt", ".pth", ".sft", ".bin"];
+
+    /// <summary>Hidden folder (dot-prefixed, so the model scanner skips it) inside each model root, used as the Trash.</summary>
+    public const string TrashFolderName = ".Mantis_Trash";
+
+    /// <summary>Lock for reading and writing the usage file.</summary>
+    public static readonly object UsageLock = new();
+
+    /// <summary>Usage data: key is "type|name", value has "count" and "last_used" (unix seconds).</summary>
+    public static JObject Usage = null;
+
+    /// <summary>Where usage data is saved.</summary>
+    public static string UsageFilePath => $"{Program.DataDir}/MantisModelUsage.json";
+
+    public static void Register()
+    {
+        API.RegisterAPICall(MantisModelUsage, false, Permissions.FundamentalModelAccess);
+        API.RegisterAPICall(MantisTrashModel, true, Permissions.DeleteModels);
+        API.RegisterAPICall(MantisListTrash, false, Permissions.FundamentalModelAccess);
+        API.RegisterAPICall(MantisRestoreModel, true, Permissions.DeleteModels);
+        API.RegisterAPICall(MantisDeleteFromTrash, true, Permissions.DeleteModels);
+        T2IEngine.PreGenerateEvent += RecordGeneration;
+    }
+
+    /// <summary>Normalizes a model name for the usage log: forward slashes, no extension, lowercase.</summary>
+    public static string NormalizeName(string name)
+    {
+        name = name.Replace('\\', '/').Trim();
+        string lower = name.ToLowerFast();
+        foreach (string ext in ModelExtensions)
+        {
+            if (lower.EndsWith(ext))
+            {
+                return lower[..^ext.Length];
+            }
+        }
+        return lower;
+    }
+
+    /// <summary>Loads the usage file if it hasn't been loaded yet. Must be called inside <see cref="UsageLock"/>.</summary>
+    public static void EnsureUsageLoaded()
+    {
+        if (Usage is not null)
+        {
+            return;
+        }
+        try
+        {
+            Usage = File.Exists(UsageFilePath) ? JObject.Parse(File.ReadAllText(UsageFilePath)) : [];
+        }
+        catch (Exception ex)
+        {
+            Logs.Warning($"Mantis could not read the model usage log, starting a new one: {ex.Message}");
+            Usage = [];
+        }
+    }
+
+    /// <summary>Adds one use of a model to the log. Must be called inside <see cref="UsageLock"/>.</summary>
+    public static void RecordUse(string type, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return;
+        }
+        string key = $"{type}|{NormalizeName(name)}";
+        JObject entry = Usage[key] as JObject;
+        if (entry is null)
+        {
+            entry = new JObject() { ["count"] = 0 };
+            Usage[key] = entry;
+        }
+        entry["count"] = (entry["count"]?.Value<long>() ?? 0) + 1;
+        entry["last_used"] = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    }
+
+    /// <summary>Generation hook: logs the main model and every LoRA used. Never lets an error stop a generation.</summary>
+    public static void RecordGeneration(T2IEngine.PreGenerationEventParams param)
+    {
+        try
+        {
+            T2IParamInput input = param.UserInput;
+            lock (UsageLock)
+            {
+                EnsureUsageLoaded();
+                if (input.TryGet(T2IParamTypes.Model, out T2IModel model) && model is not null)
+                {
+                    RecordUse("Stable-Diffusion", model.Name);
+                }
+                if (input.TryGet(T2IParamTypes.Loras, out List<string> loras))
+                {
+                    foreach (string lora in loras.Distinct())
+                    {
+                        RecordUse("LoRA", lora);
+                    }
+                }
+                File.WriteAllText(UsageFilePath, Usage.ToString());
+            }
+        }
+        catch (Exception ex)
+        {
+            Logs.Warning($"Mantis could not log model usage: {ex.Message}");
+        }
+    }
+
+    /// <summary>Size of a file in bytes, or 0 if it can't be read.</summary>
+    public static long SizeOf(string path)
+    {
+        try
+        {
+            return new FileInfo(path).Length;
+        }
+        catch (Exception)
+        {
+            return 0;
+        }
+    }
+
+    [API.APIDescription("(Mantis) Lists every checkpoint and LoRA with its size, use count and last-used time.", "\"models\": [{\"type\": \"LoRA\", \"name\": \"x.safetensors\", \"size\": 123, \"count\": 4, \"last_used\": 1700000000}]")]
+    public static async Task<JObject> MantisModelUsage(Session session)
+    {
+        JObject usage;
+        lock (UsageLock)
+        {
+            EnsureUsageLoaded();
+            usage = (JObject)Usage.DeepClone();
+        }
+        JArray list = [];
+        foreach (string type in TrackedTypes)
+        {
+            if (!Program.T2IModelSets.TryGetValue(type, out T2IModelHandler handler))
+            {
+                continue;
+            }
+            foreach (T2IModel model in handler.Models.Values)
+            {
+                if (model.Name.StartsWith("Mantis_Backups/") || !session.User.IsAllowedModel(model.Name))
+                {
+                    continue;
+                }
+                JObject entry = usage[$"{type}|{NormalizeName(model.Name)}"] as JObject;
+                list.Add(new JObject()
+                {
+                    ["type"] = type,
+                    ["name"] = model.Name,
+                    ["title"] = model.Metadata?.Title,
+                    ["size"] = SizeOf(model.RawFilePath),
+                    ["count"] = entry?["count"]?.Value<long>() ?? 0,
+                    ["last_used"] = entry?["last_used"]?.Value<long>() ?? 0
+                });
+            }
+        }
+        return new JObject() { ["models"] = list };
+    }
+
+    /// <summary>Finds which model root folder a file lives in, or null.</summary>
+    public static string RootFor(T2IModelHandler handler, string fullPath)
+    {
+        foreach (string root in handler.FolderPaths)
+        {
+            string fullRoot = Path.GetFullPath(root).TrimEnd('/', '\\') + Path.DirectorySeparatorChar;
+            if (fullPath.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                return fullRoot;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Moves a model file and its preview/metadata files to a new place, creating folders as needed.</summary>
+    public static void MoveWithAttachments(string from, string to)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(to));
+        File.Move(from, to);
+        string fromBase = from.BeforeLast('.');
+        string toBase = to.BeforeLast('.');
+        foreach (string ext in T2IModelHandler.AllModelAttachedExtensions)
+        {
+            if (File.Exists($"{fromBase}{ext}") && !File.Exists($"{toBase}{ext}"))
+            {
+                File.Move($"{fromBase}{ext}", $"{toBase}{ext}");
+            }
+        }
+    }
+
+    /// <summary>Removes empty folders from a path upwards, stopping at the given root.</summary>
+    public static void RemoveEmptyFolders(string folder, string stopAt)
+    {
+        try
+        {
+            string stop = Path.GetFullPath(stopAt).TrimEnd('/', '\\');
+            string current = Path.GetFullPath(folder).TrimEnd('/', '\\');
+            while (current.Length > stop.Length && current.StartsWith(stop, StringComparison.OrdinalIgnoreCase) && Directory.Exists(current) && !Directory.EnumerateFileSystemEntries(current).Any())
+            {
+                Directory.Delete(current);
+                current = Path.GetDirectoryName(current);
+            }
+        }
+        catch (Exception)
+        {
+            // Leftover empty folders are harmless.
+        }
+    }
+
+    /// <summary>Checks a Trash-relative name and turns it into a full path inside that Trash, or null if it tries to escape.</summary>
+    public static string SafeTrashPath(string trashDir, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || name.Contains(".."))
+        {
+            return null;
+        }
+        string full = Path.GetFullPath(Path.Combine(trashDir, name));
+        return full.StartsWith(Path.GetFullPath(trashDir) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ? full : null;
+    }
+
+    [API.APIDescription("(Mantis) Moves a model into the hidden Mantis Trash folder, so it can be restored later.", "\"success\": true")]
+    public static async Task<JObject> MantisTrashModel(Session session,
+        [API.APIParameter("Full name of the model, as listed.")] string modelName,
+        [API.APIParameter("Model type, `Stable-Diffusion` or `LoRA`.")] string subtype = "Stable-Diffusion")
+    {
+        if (!TrackedTypes.Contains(subtype) || !Program.T2IModelSets.TryGetValue(subtype, out T2IModelHandler handler))
+        {
+            return new JObject() { ["error"] = "Invalid model type." };
+        }
+        using ManyReadOneWriteLock.ReadClaim claim = Program.RefreshLock.LockRead();
+        if (!session.User.IsAllowedModel(modelName) || !handler.Models.TryGetValue(modelName, out T2IModel model))
+        {
+            return new JObject() { ["error"] = "Model not found." };
+        }
+        string fullPath = Path.GetFullPath(model.RawFilePath);
+        string root = RootFor(handler, fullPath);
+        if (root is null)
+        {
+            return new JObject() { ["error"] = "Could not work out which model folder this model is in." };
+        }
+        string relative = fullPath[root.Length..];
+        string target = Path.Combine(root, TrashFolderName, relative);
+        if (File.Exists(target))
+        {
+            return new JObject() { ["error"] = "A model with that name is already in the Trash. Delete or restore that one first." };
+        }
+        try
+        {
+            MoveWithAttachments(fullPath, target);
+        }
+        catch (Exception ex)
+        {
+            Logs.Warning($"Mantis could not move {modelName} to the Trash: {ex.Message}");
+            return new JObject() { ["error"] = $"Could not move it to the Trash: {ex.Message}" };
+        }
+        RemoveEmptyFolders(Path.GetDirectoryName(fullPath), root);
+        handler.Models.Remove(model.Name, out _);
+        Interlocked.Increment(ref ModelsAPI.ModelEditID);
+        Logs.Info($"Mantis moved {subtype} model '{modelName}' to the Trash.");
+        return new JObject() { ["success"] = true };
+    }
+
+    [API.APIDescription("(Mantis) Lists the models in the Mantis Trash.", "\"models\": [{\"type\": \"LoRA\", \"name\": \"x.safetensors\", \"root\": 0, \"size\": 123}]")]
+    public static async Task<JObject> MantisListTrash(Session session)
+    {
+        JArray list = [];
+        foreach (string type in TrackedTypes)
+        {
+            if (!Program.T2IModelSets.TryGetValue(type, out T2IModelHandler handler))
+            {
+                continue;
+            }
+            for (int i = 0; i < handler.FolderPaths.Length; i++)
+            {
+                string trashDir = Path.GetFullPath(Path.Combine(handler.FolderPaths[i], TrashFolderName));
+                if (!Directory.Exists(trashDir))
+                {
+                    continue;
+                }
+                foreach (string file in Directory.EnumerateFiles(trashDir, "*", SearchOption.AllDirectories))
+                {
+                    string lower = file.ToLowerFast();
+                    if (!ModelExtensions.Any(ext => lower.EndsWith(ext)))
+                    {
+                        continue;
+                    }
+                    list.Add(new JObject()
+                    {
+                        ["type"] = type,
+                        ["name"] = Path.GetRelativePath(trashDir, file).Replace('\\', '/'),
+                        ["root"] = i,
+                        ["size"] = SizeOf(file)
+                    });
+                }
+            }
+        }
+        return new JObject() { ["models"] = list };
+    }
+
+    /// <summary>Finds the Trash folder for a type and root index, or null.</summary>
+    public static string TrashDirFor(string subtype, int root, out T2IModelHandler handler, out string rootDir)
+    {
+        rootDir = null;
+        if (!TrackedTypes.Contains(subtype) || !Program.T2IModelSets.TryGetValue(subtype, out handler) || root < 0 || root >= handler.FolderPaths.Length)
+        {
+            handler = null;
+            return null;
+        }
+        rootDir = Path.GetFullPath(handler.FolderPaths[root]);
+        return Path.Combine(rootDir, TrashFolderName);
+    }
+
+    [API.APIDescription("(Mantis) Puts a model from the Trash back where it was.", "\"success\": true")]
+    public static async Task<JObject> MantisRestoreModel(Session session,
+        [API.APIParameter("Name of the model inside the Trash, as listed.")] string modelName,
+        [API.APIParameter("Model type, `Stable-Diffusion` or `LoRA`.")] string subtype,
+        [API.APIParameter("Which model folder it came from, as listed.")] int root = 0)
+    {
+        string trashDir = TrashDirFor(subtype, root, out T2IModelHandler handler, out string rootDir);
+        string source = trashDir is null ? null : SafeTrashPath(trashDir, modelName);
+        if (source is null || !File.Exists(source))
+        {
+            return new JObject() { ["error"] = "That model is not in the Trash." };
+        }
+        string target = Path.Combine(rootDir, Path.GetRelativePath(trashDir, source));
+        if (File.Exists(target))
+        {
+            return new JObject() { ["error"] = "A model with that name is already back in your models folder." };
+        }
+        try
+        {
+            MoveWithAttachments(source, target);
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not restore it: {ex.Message}" };
+        }
+        RemoveEmptyFolders(Path.GetDirectoryName(source), trashDir);
+        Interlocked.Increment(ref ModelsAPI.ModelEditID);
+        Logs.Info($"Mantis restored {subtype} model '{modelName}' from the Trash.");
+        return new JObject() { ["success"] = true };
+    }
+
+    [API.APIDescription("(Mantis) Removes a model from the Trash for good, sending it to the Windows Recycle Bin.", "\"success\": true")]
+    public static async Task<JObject> MantisDeleteFromTrash(Session session,
+        [API.APIParameter("Name of the model inside the Trash, as listed.")] string modelName,
+        [API.APIParameter("Model type, `Stable-Diffusion` or `LoRA`.")] string subtype,
+        [API.APIParameter("Which model folder it came from, as listed.")] int root = 0)
+    {
+        string trashDir = TrashDirFor(subtype, root, out _, out _);
+        string source = trashDir is null ? null : SafeTrashPath(trashDir, modelName);
+        if (source is null || !File.Exists(source))
+        {
+            return new JObject() { ["error"] = "That model is not in the Trash." };
+        }
+        try
+        {
+            Utilities.SendFileToRecycle(source);
+            string fileBase = source.BeforeLast('.');
+            foreach (string ext in T2IModelHandler.AllModelAttachedExtensions)
+            {
+                if (File.Exists($"{fileBase}{ext}"))
+                {
+                    Utilities.SendFileToRecycle($"{fileBase}{ext}");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not delete it: {ex.Message}" };
+        }
+        RemoveEmptyFolders(Path.GetDirectoryName(source), trashDir);
+        Logs.Info($"Mantis deleted {subtype} model '{modelName}' from the Trash (sent to the Recycle Bin).");
+        return new JObject() { ["success"] = true };
+    }
+}

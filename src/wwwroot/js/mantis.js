@@ -366,7 +366,16 @@ function mantisListFinished(path, isRefresh, callback, depth, filter = null) {
 
 /** Opens a finished picture big when you click it. */
 function mantisSelectFinished(image, div) {
+    mantisFreeFullViewModal();
     imageFullView.showImage(image.data.src, image.data.metadata);
+}
+
+/** The big picture viewer lives inside the Generate tab, so it can't show on other tabs. Moves it to the page itself so it works everywhere. */
+function mantisFreeFullViewModal() {
+    let modal = document.getElementById('image_fullview_modal');
+    if (modal && modal.parentElement != document.body) {
+        document.body.appendChild(modal);
+    }
 }
 
 let mantisFinishedBrowser = new GenPageBrowserClass('mantis_finished_browser', mantisListFinished, 'mantisfinishedbrowser', 'Big Thumbnails', describeOutputFile, mantisSelectFinished, '', 3);

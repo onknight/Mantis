@@ -1670,4 +1670,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+/** Sends a picture to the printer: opens the normal Windows print window, with the picture fitted to the page and turned to match its shape. */
+function mantisPrintImage(src) {
+    if (!src) {
+        return;
+    }
+    let url = new URL(src, window.location.href).href;
+    let img = new Image();
+    img.onload = () => {
+        let landscape = img.naturalWidth > img.naturalHeight;
+        let frame = document.createElement('iframe');
+        frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+        document.body.appendChild(frame);
+        let doc = frame.contentDocument;
+        doc.open();
+        doc.write(`<!DOCTYPE html><html><head><title>Mantis Print</title><style>
+            @page { size: ${landscape ? 'landscape' : 'portrait'}; margin: 0.25in; }
+            html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
+            body { display: flex; align-items: center; justify-content: center; }
+            img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+        </style></head><body><img src="${escapeHtml(url)}"></body></html>`);
+        doc.close();
+        let printImg = doc.querySelector('img');
+        let go = () => {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+            setTimeout(() => frame.remove(), 60000);
+        };
+        if (printImg.complete) {
+            go();
+        }
+        else {
+            printImg.onload = go;
+        }
+    };
+    img.onerror = () => showError('Could not load that picture to print.');
+    img.src = url;
+}
+
+registerMediaButton('Print', (src) => mantisPrintImage(src), 'Prints this picture, fitted to the page', ['image'], true, true);
 registerMediaButton('Send to Edit', (src) => mantisSendToEdit(src), 'Opens this picture in the Mantis Edit tab', ['image'], true, true);

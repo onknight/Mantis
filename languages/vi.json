@@ -808,6 +808,8 @@
         "Click the star on any card to pin it here (up to 6).": "Nhấp vào ngôi sao trên thẻ bất kỳ để ghim vào đây (tối đa 6).",
         "You already have 6 favourites. Click the star on one of them to make room.": "Bạn đã có 6 mục yêu thích. Nhấp vào ngôi sao của một mục để bớt chỗ.",
         "Add to or remove from your favourites (up to 6)": "Thêm vào hoặc bỏ khỏi mục yêu thích (tối đa 6)",
-        "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại."
+        "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại.",
+        "Folders ▾": "Thư mục ▾",
+        "Root": "Gốc"
     }
 }

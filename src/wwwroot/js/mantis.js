@@ -1725,6 +1725,67 @@ function mantisWatchFavorites() {
 }
 setInterval(mantisWatchFavorites, 1500);
 
+// ---------------- Folders button beside Presets (jumps the History list to a folder) ----------------
+
+/** Opens the History tab and shows one folder in it. */
+function mantisGoToFolder(path) {
+    let menu = document.getElementById('mantis_folders_menu');
+    if (menu) {
+        menu.style.display = 'none';
+    }
+    let tab = document.getElementById('imagehistorytabclickable');
+    if (tab) {
+        tab.click();
+    }
+    if (typeof imageHistoryBrowser != 'undefined') {
+        imageHistoryBrowser.navigate(path);
+    }
+}
+
+/** Shows or hides the list of folders under the Folders button. */
+function mantisToggleFolderMenu(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    let menu = document.getElementById('mantis_folders_menu');
+    if (!menu) {
+        return;
+    }
+    if (menu.style.display != 'none') {
+        menu.style.display = 'none';
+        return;
+    }
+    menu.innerHTML = '';
+    let names = [];
+    if (typeof imageHistoryBrowser != 'undefined' && imageHistoryBrowser.tree) {
+        names = imageHistoryBrowser.tree.childrenKeys.filter(n => !imageHistoryBrowser.tree.children[n].fileData);
+    }
+    let addItem = (label, path) => {
+        let item = createDiv(null, 'mantis-folders-menu-item');
+        item.innerText = label;
+        let current = typeof imageHistoryBrowser != 'undefined' ? (imageHistoryBrowser.folder || '') : '';
+        if (current == path || current == path.replace(/\/$/, '')) {
+            item.classList.add('mantis-folders-menu-current');
+        }
+        item.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            mantisGoToFolder(path);
+        });
+        menu.appendChild(item);
+    };
+    addItem(mantisT('Root'), '');
+    for (let name of names) {
+        addItem(name, `${name}/`);
+    }
+    menu.style.display = 'block';
+}
+
+document.addEventListener('click', () => {
+    let menu = document.getElementById('mantis_folders_menu');
+    if (menu) {
+        menu.style.display = 'none';
+    }
+});
+
 /** Adds the fold button beside the + button, and unfolds automatically when you click into the prompt. */
 function mantisSetupPromptFold() {
     let wrapper = document.querySelector('.alt-text-add-button-wrapper');

@@ -808,6 +808,8 @@
         "Click the star on any card to pin it here (up to 6).": "Clique na estrela de um cartão para fixá-lo aqui (até 6).",
         "You already have 6 favourites. Click the star on one of them to make room.": "Você já tem 6 favoritos. Clique na estrela de um deles para abrir espaço.",
         "Add to or remove from your favourites (up to 6)": "Adicionar aos favoritos ou remover (até 6)",
-        "Prompt folded away. Click here to show it.": "Prompt recolhido. Clique aqui para mostrá-lo."
+        "Prompt folded away. Click here to show it.": "Prompt recolhido. Clique aqui para mostrá-lo.",
+        "Folders ▾": "Pastas ▾",
+        "Root": "Raiz"
     }
 }

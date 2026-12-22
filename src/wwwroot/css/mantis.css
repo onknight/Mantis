@@ -691,3 +691,43 @@
 #sdlorabrowser-foldertree > *:not(.mantis-favorites) {
     display: none !important;
 }
+
+/* History folder tree is hidden; the Folders button beside Presets jumps between folders instead */
+#imagehistorybrowser-foldertree,
+#imagehistorybrowser-foldertree + .browser-folder-tree-splitter,
+#imagehistorybrowser-splitter {
+    display: none !important;
+}
+.mantis-folders-item {
+    position: relative;
+}
+.mantis-folders-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    z-index: 2000;
+    min-width: 160px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: #121B22;
+    border: 1px solid #00E676;
+    border-radius: 8px;
+    padding: 4px 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+.mantis-folders-menu-item {
+    padding: 6px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.mantis-folders-menu-item:hover {
+    background: #1E2D38;
+    color: #00E676;
+}
+.mantis-folders-menu-current {
+    color: #00E676;
+    font-weight: bold;
+}
+#imagehistorybrowser-fullcontent {
+    width: 100% !important;
+}

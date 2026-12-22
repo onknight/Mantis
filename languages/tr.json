@@ -808,6 +808,8 @@
         "Click the star on any card to pin it here (up to 6).": "Buraya sabitlemek için bir karttaki yıldıza tıkla (en fazla 6).",
         "You already have 6 favourites. Click the star on one of them to make room.": "Zaten 6 favorin var. Yer açmak için birinin yıldızına tıkla.",
         "Add to or remove from your favourites (up to 6)": "Favorilerine ekle ya da çıkar (en fazla 6)",
-        "Prompt folded away. Click here to show it.": "İstem katlandı. Göstermek için buraya tıkla."
+        "Prompt folded away. Click here to show it.": "İstem katlandı. Göstermek için buraya tıkla.",
+        "Folders ▾": "Klasörler ▾",
+        "Root": "Kök"
     }
 }

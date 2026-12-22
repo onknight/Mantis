@@ -498,10 +498,45 @@ function mantisLoadSignature() {
         return;
     }
     let img = new Image();
+    img.onload = () => {
+        mantisSignatureImage = mantisTrimSignature(img);
+    };
     img.src = data;
     mantisSignatureImage = img;
     preview.src = data;
     preview.style.display = '';
+}
+
+/** Cuts away the see-through border around a signature, so it sits right in the corner. */
+function mantisTrimSignature(img) {
+    let canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    let ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    let pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let left = canvas.width;
+    let top = canvas.height;
+    let right = -1;
+    let bottom = -1;
+    for (let y = 0; y < canvas.height; y++) {
+        for (let x = 0; x < canvas.width; x++) {
+            if (pixels[(y * canvas.width + x) * 4 + 3] > 8) {
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+                top = Math.min(top, y);
+                bottom = Math.max(bottom, y);
+            }
+        }
+    }
+    if (right < 0) {
+        return img;
+    }
+    let trimmed = document.createElement('canvas');
+    trimmed.width = right - left + 1;
+    trimmed.height = bottom - top + 1;
+    trimmed.getContext('2d').drawImage(canvas, left, top, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
+    return trimmed;
 }
 
 /** Saves the auto-sign on/off choice. */
@@ -549,12 +584,14 @@ function mantisApplySignature(ctx, width, height) {
         return;
     }
     let sig = mantisSignatureImage;
-    if (!sig.complete || !sig.naturalWidth) {
+    let naturalWidth = sig.naturalWidth || sig.width;
+    let naturalHeight = sig.naturalHeight || sig.height;
+    if (!naturalWidth || (sig.complete === false)) {
         showError('Your signature has not loaded yet, so this one was saved without it.');
         return;
     }
-    let sigWidth = Math.min(sig.naturalWidth, Math.round(width * 0.2));
-    let sigHeight = Math.round(sig.naturalHeight * sigWidth / sig.naturalWidth);
+    let sigWidth = Math.min(naturalWidth, Math.round(width * 0.2));
+    let sigHeight = Math.round(naturalHeight * sigWidth / naturalWidth);
     let margin = Math.round(width * 0.015);
     ctx.drawImage(sig, width - sigWidth - margin, height - sigHeight - margin, sigWidth, sigHeight);
 }

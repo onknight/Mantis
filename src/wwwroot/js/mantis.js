@@ -1,3 +1,8 @@
+/** Translates a piece of Mantis text into the chosen language, if a translation exists. */
+function mantisT(text) {
+    return typeof translate == 'function' ? translate(text) : text;
+}
+
 // ==========================================================================
 // Mantis additions to the SwarmUI page.
 // - Hides the Comfy Workflow tab button (the ComfyUI backend still works).
@@ -39,7 +44,7 @@ function mantisEnsureEditor(onReady = null) {
             setTimeout(wait, 100);
         }
         else {
-            showError('The Mantis editor did not finish loading. Try opening the Edit tab again.');
+            showError(mantisT('The Mantis editor did not finish loading. Try opening the Edit tab again.'));
         }
     };
     wait();
@@ -74,7 +79,7 @@ async function mantisEditorCopy(editor, wholePicture) {
         else {
             let layer = editor.AppConfig.layer;
             if (!layer || layer.type == null) {
-                showError('This layer is empty, so there is nothing to copy.');
+                showError(mantisT('This layer is empty, so there is nothing to copy.'));
                 return;
             }
             canvas = editor.Layers.convert_layer_to_canvas(null);
@@ -102,7 +107,7 @@ async function mantisEditorPaste(editor) {
                 }
             }
         }
-        showError('There is no picture on the clipboard to paste.');
+        showError(mantisT('There is no picture on the clipboard to paste.'));
     }
     catch (e) {
         showError(`Could not paste. If Firefox shows a small "Paste" button, click it. (${e})`);
@@ -146,7 +151,7 @@ function mantisStartFloating(editor, layer) {
     place({ x: config.WIDTH / 2, y: config.HEIGHT / 2 });
     let hint = doc.createElement('div');
     hint.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100000;background:#121B22;border:1px solid #00E676;color:#E6F1F5;border-radius:8px;padding:6px 14px;font:14px sans-serif;pointer-events:none;';
-    hint.innerText = 'Move the mouse to place it, then click to drop it. (Esc drops it where it is.)';
+    hint.innerText = mantisT('Move the mouse to place it, then click to drop it. (Esc drops it where it is.)');
     doc.body.appendChild(hint);
     let onMove = (e) => {
         place(mantisEditorWorldPos(editor, e.clientX, e.clientY));
@@ -207,10 +212,10 @@ function mantisShowEditorMenu(editor, x, y) {
     menu.id = 'mantis_editor_menu';
     menu.style.cssText = `position:fixed;left:${x}px;top:${y}px;z-index:100000;background:#121B22;border:1px solid #00E676;border-radius:8px;padding:4px 0;min-width:190px;box-shadow:0 6px 20px rgba(0,0,0,0.6);font:15px sans-serif;`;
     let entries = [
-        ['Copy layer', () => mantisEditorCopy(editor, false)],
-        ['Copy whole picture', () => mantisEditorCopy(editor, true)],
-        ['Paste as new selection', () => mantisEditorPaste(editor)],
-        ['Open file as new selection...', () => mantisEditorOpenAsSelection(editor)]
+        [mantisT('Copy layer'), () => mantisEditorCopy(editor, false)],
+        [mantisT('Copy whole picture'), () => mantisEditorCopy(editor, true)],
+        [mantisT('Paste as new selection'), () => mantisEditorPaste(editor)],
+        [mantisT('Open file as new selection...'), () => mantisEditorOpenAsSelection(editor)]
     ];
     for (let [label, action] of entries) {
         let item = doc.createElement('div');
@@ -334,7 +339,7 @@ function mantisSendToEdit(src) {
     mantisEnsureEditor((editor) => {
         let layers = editor.AppConfig.layers || [];
         let hasWork = layers.length > 1 || (layers.length == 1 && layers[0].type != null);
-        if (hasWork && !confirm('Replace what is in the Edit tab with this picture?\n(Anything not saved will be lost.)')) {
+        if (hasWork && !confirm(mantisT('Replace what is in the Edit tab with this picture?\n(Anything not saved will be lost.)'))) {
             return;
         }
         editor.Layers.reset_layers(false).then(() => {
@@ -422,7 +427,7 @@ function mantisCloseCompare() {
     }
     let button = document.getElementById('mantis_compare_button');
     if (button) {
-        button.innerText = 'Before / After';
+        button.innerText = mantisT('Before / After');
     }
 }
 
@@ -434,12 +439,12 @@ function mantisToggleCompare() {
         return;
     }
     if (!mantisEditOriginalUrl) {
-        showError('Use "Send to Edit" on a picture first, so there is an original to compare with.');
+        showError(mantisT('Use "Send to Edit" on a picture first, so there is an original to compare with.'));
         return;
     }
     let after = mantisFlattenEditor();
     if (!after) {
-        showError('There is nothing in the editor to compare yet.');
+        showError(mantisT('There is nothing in the editor to compare yet.'));
         return;
     }
     box.innerHTML = `
@@ -452,9 +457,9 @@ function mantisToggleCompare() {
                 <span class="mantis-compare-label mantis-compare-label-after">AFTER</span>
             </div>
         </div>
-        <div class="mantis-compare-hint">Drag across the picture to compare. Click "Back to Editing" when you're done.</div>`;
+        <div class="mantis-compare-hint">${mantisT('Drag across the picture to compare. Click "Back to Editing" when you\'re done.')}</div>`;
     box.style.display = '';
-    getRequiredElementById('mantis_compare_button').innerText = 'Back to Editing';
+    getRequiredElementById('mantis_compare_button').innerText = mantisT('Back to Editing');
     let frame = box.querySelector('.mantis-compare-frame');
     let before = box.querySelector('.mantis-compare-before');
     let line = box.querySelector('.mantis-compare-line');
@@ -574,13 +579,13 @@ function mantisChooseSignature() {
                 localStorage.setItem('mantis_signature', reader.result);
             }
             catch (e) {
-                showError('That signature picture is too big to remember. Try a smaller PNG.');
+                showError(mantisT('That signature picture is too big to remember. Try a smaller PNG.'));
                 return;
             }
             getRequiredElementById('mantis_autosign_on').checked = true;
             mantisSaveSignatureSettings();
             mantisLoadSignature();
-            doNoticePopover('Signature set. Auto-sign is on.', 'notice-pop-green');
+            doNoticePopover(mantisT('Signature set. Auto-sign is on.'), 'notice-pop-green');
         };
         reader.readAsDataURL(file);
     });
@@ -596,7 +601,7 @@ function mantisApplySignature(ctx, width, height) {
     let naturalWidth = sig.naturalWidth || sig.width;
     let naturalHeight = sig.naturalHeight || sig.height;
     if (!naturalWidth || (sig.complete === false)) {
-        showError('Your signature has not loaded yet, so this one was saved without it.');
+        showError(mantisT('Your signature has not loaded yet, so this one was saved without it.'));
         return;
     }
     let sigWidth = Math.min(naturalWidth, Math.round(width * 0.2));
@@ -615,13 +620,13 @@ function mantisSaveToFinished() {
     let frame = document.getElementById('mantis_editor_frame');
     let editor = frame ? frame.contentWindow : null;
     if (!editor || !editor.Layers || !editor.AppConfig) {
-        showError('Open a picture in the Edit tab first.');
+        showError(mantisT('Open a picture in the Edit tab first.'));
         return;
     }
     let config = editor.AppConfig;
     let hasImage = (config.layers || []).some(l => l.type != null);
     if (!hasImage) {
-        showError('There is nothing in the editor to save yet.');
+        showError(mantisT('There is nothing in the editor to save yet.'));
         return;
     }
     let canvas = editor.document.createElement('canvas');
@@ -636,7 +641,7 @@ function mantisSaveToFinished() {
     let day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     let time = `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
     let defaultName = `${time}-mantis`;
-    let chosen = prompt('Name this finished piece:', defaultName);
+    let chosen = prompt(mantisT('Name this finished piece:'), defaultName);
     if (chosen == null) {
         return;
     }
@@ -644,12 +649,12 @@ function mantisSaveToFinished() {
     let button = document.getElementById('mantis_save_finished_button');
     if (button) {
         button.disabled = true;
-        button.innerText = 'Saving...';
+        button.innerText = mantisT('Saving...');
     }
     let done = () => {
         if (button) {
             button.disabled = false;
-            button.innerText = 'Save to Finished';
+            button.innerText = mantisT('Save to Finished');
         }
     };
     genericRequest('AddImageToHistory', {
@@ -676,7 +681,7 @@ function mantisClosePicture() {
     if (!editor || !editor.Layers || !editor.AppConfig) {
         return;
     }
-    if (!confirm('Close this picture? Anything not saved to Finished will be lost.')) {
+    if (!confirm(mantisT('Close this picture? Anything not saved to Finished will be lost.'))) {
         return;
     }
     editor.Layers.reset_layers(true);
@@ -729,7 +734,7 @@ function mantisCivitaiLoad(url) {
     let searchId = ++mantisCivitaiSearchId;
     let status = getRequiredElementById('mantis_civitai_status');
     let more = getRequiredElementById('mantis_civitai_more');
-    status.innerText = 'Searching Civitai...';
+    status.innerText = mantisT('Searching Civitai...');
     more.style.display = 'none';
     genericRequest('ForwardMetadataRequest', { 'url': url }, data => {
         if (searchId != mantisCivitaiSearchId) {
@@ -822,7 +827,7 @@ function mantisCivitaiModelPicture(model, version) {
 /** HTML for a card picture. */
 function mantisCivitaiPictureHtml(pic) {
     if (!pic) {
-        return '<span>No picture</span>';
+        return `<span>${mantisT('No picture')}</span>`;
     }
     if (pic.isVideo) {
         return `<video src="${escapeHtmlNoBr(pic.url)}" muted loop autoplay playsinline></video>`;
@@ -843,8 +848,8 @@ function mantisCivitaiCard(model) {
             <div class="mantis-civitai-meta">${escapeHtml(model.creator ? model.creator.username : '')} &middot; ${downloads} downloads</div>
             <select class="mantis-civitai-version">${versionOptions}</select>
             <div class="mantis-civitai-actions">
-                <button class="basic-button mantis-civitai-download">Download</button>
-                <a class="mantis-civitai-link" href="https://civitai.red/models/${model.id}" target="_blank" rel="noreferrer noopener">View on Civitai</a>
+                <button class="basic-button mantis-civitai-download">${mantisT('Download')}</button>
+                <a class="mantis-civitai-link" href="https://civitai.red/models/${model.id}" target="_blank" rel="noreferrer noopener">${mantisT('View on Civitai')}</a>
             </div>
         </div>`;
     let pictureBox = card.querySelector('.mantis-civitai-picture');
@@ -866,10 +871,10 @@ function mantisCivitaiCard(model) {
 /** Downloads the chosen version into the right model folder, with its picture and details. */
 function mantisCivitaiDownload(model, versionId, button) {
     button.disabled = true;
-    button.innerText = 'Getting details...';
+    button.innerText = mantisT('Getting details...');
     modelDownloader.getCivitaiMetadata(`${model.id}`, `${versionId}`, (rawData, rawVersion, metadata, modelType, downloadUrl, img, imgs, errMsg) => {
         button.disabled = false;
-        button.innerText = 'Download';
+        button.innerText = mantisT('Download');
         if (!rawData || errMsg) {
             showError(errMsg || 'Could not get the details for that model from Civitai.');
             return;
@@ -944,7 +949,7 @@ async function mantisCheckForUpdates() {
     let panel = getRequiredElementById('mantis_updates');
     let button = getRequiredElementById('mantis_update_check_button');
     panel.style.display = '';
-    panel.innerHTML = '<div class="mantis-updates-title">Checking your models for updates...</div>';
+    panel.innerHTML = `<div class="mantis-updates-title">${mantisT('Checking your models for updates...')}</div>`;
     button.disabled = true;
     let showPaid = getRequiredElementById('mantis_civitai_show_paid').checked;
     let updates = [];
@@ -1020,21 +1025,21 @@ function mantisShowUpdates(updates, backups) {
         row.innerHTML = `<span class="mantis-update-badge">UPDATE</span>
             <span class="mantis-update-name">${escapeHtml(name)}</span>
             <span class="mantis-update-versions">${escapeHtml(update.currentName)} &rarr; ${escapeHtml(update.newest.name)}</span>
-            <button class="basic-button mantis-civitai-download">Update</button>
+            <button class="basic-button mantis-civitai-download">${mantisT('Update')}</button>
             <span class="mantis-update-status"></span>`;
         row.querySelector('button').addEventListener('click', (e) => mantisDoUpdate(update, row, e.target));
         panel.appendChild(row);
     }
     if (backups.length > 0) {
         let backupTitle = createDiv(null, 'mantis-updates-title');
-        backupTitle.innerText = 'Previous versions you can go back to';
+        backupTitle.innerText = mantisT('Previous versions you can go back to');
         panel.appendChild(backupTitle);
         for (let backup of backups) {
             let row = createDiv(null, 'mantis-update-row');
             let name = mantisOriginalNameForBackup(backup.file.name);
             row.innerHTML = `<span class="mantis-update-name">${escapeHtml(name)}</span>
                 <span class="mantis-update-versions">${backup.subtype == 'LoRA' ? 'LoRA' : 'Checkpoint'} backup</span>
-                <button class="basic-button">Revert</button>
+                <button class="basic-button">${mantisT('Revert')}</button>
                 <span class="mantis-update-status"></span>`;
             row.querySelector('button').addEventListener('click', (e) => mantisDoRevert(backup, row, e.target));
             panel.appendChild(row);
@@ -1064,7 +1069,7 @@ async function mantisDoUpdate(update, row, button) {
     let subtype = update.subtype;
     button.disabled = true;
     try {
-        status.innerText = 'Getting details...';
+        status.innerText = mantisT('Getting details...');
         let meta = await new Promise((resolve, reject) => {
             modelDownloader.getCivitaiMetadata(`${update.model.id}`, `${update.newest.id}`, (rawData, rawVersion, metadata, modelType, downloadUrl, img, imgs, errMsg) => {
                 if (!rawData || errMsg) {
@@ -1074,7 +1079,7 @@ async function mantisDoUpdate(update, row, button) {
                 resolve({ metadata: metadata, downloadUrl: downloadUrl });
             }, update.model.name, true, null, update.model);
         });
-        status.innerText = 'Backing up the old version...';
+        status.innerText = mantisT('Backing up the old version...');
         await mantisRefreshModels();
         let existingBackups = await mantisListLocalModels(subtype);
         let oldBackup = existingBackups.find(f => mantisNoExt(f.name) == backupName);
@@ -1082,14 +1087,14 @@ async function mantisDoUpdate(update, row, button) {
             await mantisApi('DeleteModel', { 'modelName': oldBackup.name, 'subtype': subtype });
         }
         await mantisApi('RenameModel', { 'oldName': update.file.name, 'newName': backupName, 'subtype': subtype });
-        status.innerText = 'Downloading the new version...';
+        status.innerText = mantisT('Downloading the new version...');
         try {
             await mantisDownloadModel(meta.downloadUrl, subtype, name, JSON.stringify(meta.metadata), (pct) => {
                 status.innerText = `Downloading... ${roundToStr(pct * 100, 1)}%`;
             });
         }
         catch (e) {
-            status.innerText = 'Download failed, putting the old version back...';
+            status.innerText = mantisT('Download failed, putting the old version back...');
             await mantisRefreshModels();
             let list = await mantisListLocalModels(subtype);
             let backup = list.find(f => mantisNoExt(f.name) == backupName);
@@ -1099,8 +1104,8 @@ async function mantisDoUpdate(update, row, button) {
             throw e;
         }
         await mantisRefreshModels();
-        status.innerText = 'Updated! The old version is saved as a backup.';
-        button.innerText = 'Done';
+        status.innerText = mantisT('Updated! The old version is saved as a backup.');
+        button.innerText = mantisT('Done');
     }
     catch (e) {
         status.innerText = `Update failed: ${e}`;
@@ -1118,7 +1123,7 @@ async function mantisDoRevert(backup, row, button) {
     }
     button.disabled = true;
     try {
-        status.innerText = 'Reverting...';
+        status.innerText = mantisT('Reverting...');
         await mantisRefreshModels();
         let list = await mantisListLocalModels(subtype);
         let current = list.find(f => mantisNoExt(f.name) == name);
@@ -1127,8 +1132,8 @@ async function mantisDoRevert(backup, row, button) {
         }
         await mantisApi('RenameModel', { 'oldName': backup.file.name, 'newName': name, 'subtype': subtype });
         await mantisRefreshModels();
-        status.innerText = 'Reverted to the previous version.';
-        button.innerText = 'Done';
+        status.innerText = mantisT('Reverted to the previous version.');
+        button.innerText = mantisT('Done');
     }
     catch (e) {
         status.innerText = `Revert failed: ${e}`;
@@ -1142,11 +1147,11 @@ async function mantisDoRevert(backup, row, button) {
 function mantisFreeMemory() {
     let button = getRequiredElementById('mantis_free_memory_button');
     button.disabled = true;
-    button.innerText = 'Freeing...';
+    button.innerText = mantisT('Freeing...');
     let done = (text) => {
         button.innerText = text;
         setTimeout(() => {
-            button.innerText = 'Free Memory';
+            button.innerText = mantisT('Free Memory');
             button.disabled = false;
         }, 2500);
     };
@@ -1191,7 +1196,7 @@ function mantisFormatLastUsed(unixSeconds) {
 /** Loads usage and Trash lists from the server and shows them. */
 async function mantisCleanupLoad() {
     let list = getRequiredElementById('mantis_cleanup_list');
-    list.innerText = 'Loading your models...';
+    list.innerText = mantisT('Loading your models...');
     try {
         let [usage, trash] = await Promise.all([mantisApi('MantisModelUsage', {}), mantisApi('MantisListTrash', {})]);
         mantisCleanupModels = usage.models || [];
@@ -1239,7 +1244,7 @@ function mantisCleanupRender() {
     getRequiredElementById('mantis_cleanup_summary').innerText = `${models.length} models · ${mantisFormatSize(totalSize)} · ${neverUsed} never used since tracking began`;
     list.innerHTML = '';
     if (models.length == 0) {
-        list.innerText = 'No models found.';
+        list.innerText = mantisT('No models found.');
         return;
     }
     for (let model of models) {
@@ -1248,7 +1253,7 @@ function mantisCleanupRender() {
         row.innerHTML = `<span class="mantis-cleanup-type">${model.type == 'LoRA' ? 'LoRA' : 'Checkpoint'}</span>
             <span class="mantis-update-name">${escapeHtml(mantisNoExt(model.name))}</span>
             <span class="mantis-update-versions">${uses} · last used ${mantisFormatLastUsed(model.last_used)} · ${mantisFormatSize(model.size)}</span>
-            <button class="basic-button mantis-cleanup-trash-button">Move to Trash</button>
+            <button class="basic-button mantis-cleanup-trash-button">${mantisT('Move to Trash')}</button>
             <span class="mantis-update-status"></span>`;
         row.querySelector('button').addEventListener('click', (e) => mantisCleanupTrash(model, row, e.target));
         list.appendChild(row);
@@ -1270,7 +1275,7 @@ function mantisTrashRender() {
     }
     let title = createDiv(null, 'mantis-updates-title mantis-trash-title');
     title.innerHTML = `<span>Trash: ${mantisTrashModels.length} model${mantisTrashModels.length == 1 ? '' : 's'} (${mantisFormatSize(totalSize)}). These are hidden from Mantis until you restore them.</span>
-        <button class="basic-button mantis-trash-empty-button">Empty Trash</button>`;
+        <button class="basic-button mantis-trash-empty-button">${mantisT('Empty Trash')}</button>`;
     title.querySelector('button').addEventListener('click', () => mantisEmptyTrash());
     panel.appendChild(title);
     for (let model of mantisTrashModels) {
@@ -1278,8 +1283,8 @@ function mantisTrashRender() {
         row.innerHTML = `<span class="mantis-cleanup-type">${model.type == 'LoRA' ? 'LoRA' : 'Checkpoint'}</span>
             <span class="mantis-update-name">${escapeHtml(mantisNoExt(model.name))}</span>
             <span class="mantis-update-versions">${mantisFormatSize(model.size)}</span>
-            <button class="basic-button mantis-civitai-download">Restore</button>
-            <button class="basic-button mantis-cleanup-trash-button">Delete for Good</button>
+            <button class="basic-button mantis-civitai-download">${mantisT('Restore')}</button>
+            <button class="basic-button mantis-cleanup-trash-button">${mantisT('Delete for Good')}</button>
             <span class="mantis-update-status"></span>`;
         let buttons = row.querySelectorAll('button');
         buttons[0].addEventListener('click', (e) => mantisRestoreFromTrash(model, row, e.target));
@@ -1295,7 +1300,7 @@ async function mantisCleanupTrash(model, row, button) {
     }
     let status = row.querySelector('.mantis-update-status');
     button.disabled = true;
-    status.innerText = 'Moving...';
+    status.innerText = mantisT('Moving...');
     try {
         await mantisApi('MantisTrashModel', { 'modelName': model.name, 'subtype': model.type });
     }
@@ -1312,7 +1317,7 @@ async function mantisCleanupTrash(model, row, button) {
 async function mantisRestoreFromTrash(model, row, button) {
     let status = row.querySelector('.mantis-update-status');
     button.disabled = true;
-    status.innerText = 'Restoring...';
+    status.innerText = mantisT('Restoring...');
     try {
         await mantisApi('MantisRestoreModel', { 'modelName': model.name, 'subtype': model.type, 'root': model.root });
     }
@@ -1332,7 +1337,7 @@ async function mantisDeleteFromTrash(model, row, button) {
     }
     let status = row.querySelector('.mantis-update-status');
     button.disabled = true;
-    status.innerText = 'Deleting...';
+    status.innerText = mantisT('Deleting...');
     try {
         await mantisApi('MantisDeleteFromTrash', { 'modelName': model.name, 'subtype': model.type, 'root': model.root });
     }
@@ -1361,6 +1366,69 @@ async function mantisEmptyTrash() {
     await mantisCleanupLoad();
     if (failed > 0) {
         showError(`${failed} model${failed == 1 ? '' : 's'} could not be deleted.`);
+    }
+}
+
+// ---------------- Translations for Mantis's own screens ----------------
+
+/** Parts of the page that Mantis added, whose fixed text should be translated. */
+let mantisTranslateRoots = ['mantis_edit_tab', 'mantis_finished_tab', 'mantis_ram_settings', 'mantis_free_memory_button', 'Utilities-Cleanup-Tab', 'Utilities-Civitai-Tab', 'mantisedittabbutton', 'mantisfinishedtabbutton', 'mantiscleanuptabbutton', 'mantiscivitaitabbutton', 'mantis_restart_top_button'];
+
+/** Parts whose text Mantis changes while running, so they're left alone. */
+let mantisTranslateSkip = ['mantis_ram_label', 'mantis_ram_limit_text', 'mantis_guard_danger_text', 'mantis_guard_minutes_text', 'mantis_print_status', 'mantis_ollama_status', 'mantis_cleanup_summary', 'mantis_cleanup_list', 'mantis_trash_panel', 'mantis_updates', 'mantis_civitai_grid', 'mantis_civitai_downloads', 'mantis_finished_browser', 'mantis_editor_frame', 'mantis_compare', 'mantis_signature_preview', 'mantis_print_program'];
+
+/** Marks Mantis's fixed text so SwarmUI's translator translates it into the chosen language. */
+function mantisMarkTranslatable() {
+    let isSkipped = (elem) => {
+        for (let node = elem; node; node = node.parentElement) {
+            if (node.id && mantisTranslateSkip.includes(node.id)) {
+                return true;
+            }
+        }
+        return false;
+    };
+    let hasLetters = (text) => /\p{L}/u.test(text);
+    for (let id of mantisTranslateRoots) {
+        let root = document.getElementById(id);
+        if (!root || isSkipped(root)) {
+            continue;
+        }
+        let elems = [root, ...root.querySelectorAll('*')];
+        for (let elem of elems) {
+            if (isSkipped(elem) || ['SCRIPT', 'STYLE', 'IFRAME', 'IMG', 'SELECT'].includes(elem.tagName)) {
+                continue;
+            }
+            if (elem.children.length == 0) {
+                if (hasLetters(elem.textContent) || elem.title || elem.placeholder) {
+                    elem.classList.add('translate');
+                }
+                continue;
+            }
+            for (let node of [...elem.childNodes]) {
+                if (node.nodeType != Node.TEXT_NODE || !hasLetters(node.textContent)) {
+                    continue;
+                }
+                let text = node.textContent;
+                let trimmed = text.trim();
+                let span = document.createElement('span');
+                span.className = 'translate';
+                span.textContent = trimmed;
+                let lead = text.substring(0, text.indexOf(trimmed));
+                let tail = text.substring(text.indexOf(trimmed) + trimmed.length);
+                let frag = document.createDocumentFragment();
+                if (lead) {
+                    frag.appendChild(document.createTextNode(lead));
+                }
+                frag.appendChild(span);
+                if (tail) {
+                    frag.appendChild(document.createTextNode(tail));
+                }
+                node.replaceWith(frag);
+            }
+        }
+    }
+    if (typeof applyTranslations == 'function') {
+        applyTranslations();
     }
 }
 
@@ -1503,7 +1571,7 @@ function mantisToggleRamSettings() {
 /** Asks Ollama to drop its loaded models from memory. Resolves true if it worked. */
 async function mantisUnloadOllama() {
     let status = getRequiredElementById('mantis_ollama_status');
-    status.innerText = 'Unloading...';
+    status.innerText = mantisT('Unloading...');
     try {
         let data = await mantisApi('MantisUnloadOllama', { 'address': getRequiredElementById('mantis_ollama_address').value });
         status.innerText = data.unloaded > 0 ? `Unloaded ${data.unloaded} model${data.unloaded == 1 ? '' : 's'}` : 'Nothing was loaded';
@@ -1531,14 +1599,14 @@ function mantisShowRamWarning(usedGb, limitGb, go) {
     }
     let overlay = createDiv('mantis_ram_warning', 'mantis-ram-warning');
     overlay.innerHTML = `<div class="mantis-ram-warning-box">
-            <div class="mantis-ram-warning-title">RAM is running high</div>
+            <div class="mantis-ram-warning-title">${mantisT('RAM is running high')}</div>
             <div class="mantis-ram-warning-text">Your computer is using <b>${usedGb.toFixed(1)} GB</b> of RAM, which is over your limit of <b>${limitGb} GB</b>. Generating now could lock things up.</div>
             <div class="mantis-ram-warning-buttons">
-                <button class="basic-button" data-choice="free">Free Memory, then Generate</button>
-                <button class="basic-button" data-choice="ollama">Unload Ollama, then Generate</button>
-                <button class="basic-button" data-choice="both">Do Both, then Generate</button>
-                <button class="basic-button" data-choice="anyway">Generate Anyway</button>
-                <button class="basic-button" data-choice="cancel">Cancel</button>
+                <button class="basic-button" data-choice="free">${mantisT('Free Memory, then Generate')}</button>
+                <button class="basic-button" data-choice="ollama">${mantisT('Unload Ollama, then Generate')}</button>
+                <button class="basic-button" data-choice="both">${mantisT('Do Both, then Generate')}</button>
+                <button class="basic-button" data-choice="anyway">${mantisT('Generate Anyway')}</button>
+                <button class="basic-button" data-choice="cancel">${mantisT('Cancel')}</button>
             </div>
             <div class="mantis-ram-warning-status"></div>
         </div>`;
@@ -1554,15 +1622,15 @@ function mantisShowRamWarning(usedGb, limitGb, go) {
                 other.disabled = true;
             }
             if (choice == 'ollama' || choice == 'both') {
-                status.innerText = 'Unloading Ollama...';
+                status.innerText = mantisT('Unloading Ollama...');
                 await mantisUnloadOllama();
             }
             if (choice == 'free' || choice == 'both') {
-                status.innerText = 'Freeing memory...';
+                status.innerText = mantisT('Freeing memory...');
                 await mantisFreeMemoryAsync();
             }
             if (choice != 'anyway') {
-                status.innerText = 'Letting memory settle...';
+                status.innerText = mantisT('Letting memory settle...');
                 await new Promise(resolve => setTimeout(resolve, 1500));
                 mantisUpdateRamMeter();
             }
@@ -1611,15 +1679,15 @@ document.addEventListener('visibilitychange', mantisUpdateRamMeter);
 
 /** Restarts Mantis, then reloads this page once it's back up. */
 function mantisRestartServer() {
-    if (!confirm('Restart Mantis now? Anything generating will be stopped.')) {
+    if (!confirm(mantisT('Restart Mantis now? Anything generating will be stopped.'))) {
         return;
     }
     genericRequest('RestartServer', {}, data => {
         let area = document.getElementById('shutdown_notice_area');
         if (area) {
-            area.innerText = ' Restarting... this page will reload by itself.';
+            area.innerText = mantisT(' Restarting... this page will reload by itself.');
         }
-        doNoticePopover('Restarting Mantis... this page will reload by itself.', 'notice-pop-green', window.innerWidth / 2, 80);
+        doNoticePopover(mantisT('Restarting Mantis... this page will reload by itself.'), 'notice-pop-green', window.innerWidth / 2, 80);
         let tries = 0;
         let check = () => {
             tries++;
@@ -1665,6 +1733,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mantisWatchEditorFrame();
     mantisLoadSignature();
     mantisLoadPrintProgram();
+    mantisMarkTranslatable();
     mantisCheckRamGuard(true);
     setInterval(() => mantisCheckRamGuard(false), 5000);
     mantisUpdateRamMeter();
@@ -1750,7 +1819,7 @@ function mantisPrintImage(src) {
             printImg.onload = go;
         }
     };
-    img.onerror = () => showError('Could not load that picture to print.');
+    img.onerror = () => showError(mantisT('Could not load that picture to print.'));
     img.src = url;
 }
 
@@ -1769,7 +1838,7 @@ function mantisLoadPrintProgram() {
 function mantisSavePrintProgram() {
     let status = getRequiredElementById('mantis_print_status');
     let program = getRequiredElementById('mantis_print_program').value.trim();
-    status.innerText = 'Saving...';
+    status.innerText = mantisT('Saving...');
     genericRequest('MantisSetPrintProgram', { 'program': program }, () => {
         mantisPrintProgram = program.replace(/^"|"$/g, '');
         status.innerText = program == '' ? 'Saved. Print will use Firefox.' : 'Saved. Print will open your printing program.';
@@ -1794,7 +1863,7 @@ function mantisPrint(src) {
     }
     genericRequest('MantisPrintWithProgram', { 'path': outPath }, async (data) => {
         if (!data.store_app) {
-            doNoticePopover('Opening in your printing program...', 'notice-pop-green');
+            doNoticePopover(mantisT('Opening in your printing program...'), 'notice-pop-green');
             return;
         }
         let copied = false;
@@ -1806,10 +1875,10 @@ function mantisPrint(src) {
             // Clipboard not allowed; show the location instead.
         }
         if (copied) {
-            doNoticePopover('Opening your printing program. The picture\'s location is copied: paste it with Ctrl+V when you pick the file.', 'notice-pop-green');
+            doNoticePopover(mantisT('Opening your printing program. The picture\'s location is copied: paste it with Ctrl+V when you pick the file.'), 'notice-pop-green');
         }
         else {
-            prompt('Opening your printing program. Copy this location to find the picture:', data.file);
+            prompt(mantisT('Opening your printing program. Copy this location to find the picture:'), data.file);
         }
     }, 0, (e) => {
         showError(`${e} Printing from Firefox instead.`);

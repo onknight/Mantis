@@ -317,3 +317,10 @@ textarea:focus {
     42% { box-shadow: 0 0 14px rgba(255, 82, 82, 0.9); }
     70% { box-shadow: 0 0 4px rgba(255, 82, 82, 0.5); }
 }
+
+/* Mantis: idle stop X brought up a touch: dark red fill and a soft red X, so it's easy to spot */
+.mantis-top-generate-group .alt-interrupt.interrupt-button-none {
+    background: #4A1515 !important;
+    color: #FF8A80 !important;
+    opacity: 0.85;
+}

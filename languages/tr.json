@@ -803,6 +803,7 @@
         "Prompt folded away. Click the arrow to show it.": "İstem katlandı. Göstermek için oka tıkla.",
         "Favourites": "Favoriler",
         "Add to or remove from your favourites": "Favorilerine ekle ya da çıkar",
-        "Show only your favourites (click again to show everything)": "Yalnızca favorilerini göster (hepsini görmek için tekrar tıkla)"
+        "Show only your favourites (click again to show everything)": "Yalnızca favorilerini göster (hepsini görmek için tekrar tıkla)",
+        "Prompt folded away. Click here to show it.": "İstem katlandı. Göstermek için buraya tıkla."
     }
 }

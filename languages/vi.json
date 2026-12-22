@@ -803,6 +803,7 @@
         "Prompt folded away. Click the arrow to show it.": "Câu lệnh đã được thu gọn. Nhấp vào mũi tên để hiện lại.",
         "Favourites": "Yêu thích",
         "Add to or remove from your favourites": "Thêm vào hoặc bỏ khỏi mục yêu thích",
-        "Show only your favourites (click again to show everything)": "Chỉ hiện mục yêu thích (nhấp lại để hiện tất cả)"
+        "Show only your favourites (click again to show everything)": "Chỉ hiện mục yêu thích (nhấp lại để hiện tất cả)",
+        "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại."
     }
 }

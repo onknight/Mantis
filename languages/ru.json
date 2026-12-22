@@ -803,6 +803,7 @@
         "Prompt folded away. Click the arrow to show it.": "Запрос свёрнут. Нажмите на стрелку, чтобы показать его.",
         "Favourites": "Избранное",
         "Add to or remove from your favourites": "Добавить в избранное или убрать из него",
-        "Show only your favourites (click again to show everything)": "Показывать только избранное (нажмите ещё раз, чтобы показать всё)"
+        "Show only your favourites (click again to show everything)": "Показывать только избранное (нажмите ещё раз, чтобы показать всё)",
+        "Prompt folded away. Click here to show it.": "Запрос свёрнут. Нажмите здесь, чтобы показать его."
     }
 }

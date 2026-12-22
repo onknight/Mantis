@@ -803,6 +803,7 @@
         "Prompt folded away. Click the arrow to show it.": "プロンプトはたたまれています。矢印をクリックすると表示されます。",
         "Favourites": "お気に入り",
         "Add to or remove from your favourites": "お気に入りに追加・削除",
-        "Show only your favourites (click again to show everything)": "お気に入りだけを表示（もう一度クリックで全部表示）"
+        "Show only your favourites (click again to show everything)": "お気に入りだけを表示（もう一度クリックで全部表示）",
+        "Prompt folded away. Click here to show it.": "プロンプトはたたまれています。ここをクリックすると表示されます。"
     }
 }

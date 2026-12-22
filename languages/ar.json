@@ -803,6 +803,7 @@
         "Prompt folded away. Click the arrow to show it.": "تم طي الوصف. انقر على السهم لإظهاره.",
         "Favourites": "المفضلة",
         "Add to or remove from your favourites": "إضافة إلى المفضلة أو إزالة منها",
-        "Show only your favourites (click again to show everything)": "إظهار المفضلة فقط (انقر مرة أخرى لإظهار الكل)"
+        "Show only your favourites (click again to show everything)": "إظهار المفضلة فقط (انقر مرة أخرى لإظهار الكل)",
+        "Prompt folded away. Click here to show it.": "تم طي الوصف. انقر هنا لإظهاره."
     }
 }

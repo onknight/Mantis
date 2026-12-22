@@ -591,10 +591,13 @@
 .mantis-prompt-folded .alt_prompt_textboxes br {
     display: none !important;
 }
+.mantis-prompt-folded .alt_prompt_textboxes {
+    cursor: pointer;
+}
 .mantis-prompt-folded .alt_prompt_textboxes::before {
     content: attr(data-mantis-folded-label);
     display: block;
-    padding: 6px 10px;
+    padding: 6px 10px 6px 40px;
     color: var(--text-soft);
     font-style: italic;
 }

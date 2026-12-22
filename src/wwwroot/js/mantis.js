@@ -1522,19 +1522,14 @@ function mantisSetPromptFolded(folded) {
     region.classList.toggle('mantis-prompt-folded', folded);
     let boxes = region.querySelector('.alt_prompt_textboxes');
     if (boxes) {
-        boxes.dataset.mantisFoldedLabel = mantisT('Prompt folded away. Click the arrow to show it.');
+        boxes.dataset.mantisFoldedLabel = mantisT('Prompt folded away. Click here to show it.');
     }
     button.innerHTML = folded ? '&#x25B4;' : '&#x25BE;';
     button.title = folded ? mantisT('Show the prompt boxes') : mantisT('Fold the prompt boxes away');
-    try {
-        localStorage.setItem('mantis_prompt_folded', `${folded}`);
-    }
-    catch (e) {
-        // Just won't be remembered.
-    }
     if (typeof genTabLayout != 'undefined') {
         genTabLayout.altPromptSizeHandle();
     }
+    mantisFixFoldedPromptTop();
 }
 
 /** Moves the Generate button up into the top bar, between the tabs and the RAM meter, so it's always in reach. */
@@ -1694,14 +1689,48 @@ function mantisSetupPromptFold() {
             }
         });
     }
-    let saved = false;
+    let boxes = document.querySelector('#alt_prompt_region .alt_prompt_textboxes');
+    if (boxes) {
+        boxes.addEventListener('click', () => {
+            if (mantisPromptFolded) {
+                mantisSetPromptFolded(false);
+            }
+        });
+    }
     try {
-        saved = localStorage.getItem('mantis_prompt_folded') == 'true';
+        localStorage.removeItem('mantis_prompt_folded');
+        if (typeof genTabLayout != 'undefined' && !genTabLayout.mantisFoldWrapped) {
+            genTabLayout.mantisFoldWrapped = true;
+            let original = genTabLayout.reapplyPositions.bind(genTabLayout);
+            genTabLayout.reapplyPositions = function () {
+                original();
+                mantisFixFoldedPromptTop();
+            };
+        }
     }
     catch (e) {
-        // Nothing saved.
+        console.log('Mantis prompt fold: ' + e);
     }
-    mantisSetPromptFolded(saved);
+    // The prompt always opens unfolded, so a reload always brings it back.
+    mantisSetPromptFolded(false);
+}
+
+/** While folded, the layout only counts the hidden text boxes, so the folded line slid off the bottom. This lifts it back into view. */
+function mantisFixFoldedPromptTop() {
+    try {
+        if (!mantisPromptFolded || typeof genTabLayout == 'undefined' || genTabLayout.isSmallWindow) {
+            return;
+        }
+        let region = document.getElementById('alt_prompt_region');
+        let boxes = region ? region.querySelector('.alt_prompt_textboxes') : null;
+        if (!boxes || !genTabLayout.altImageRegion) {
+            return;
+        }
+        region.style.top = `calc(-${boxes.offsetHeight + genTabLayout.altImageRegion.offsetHeight}px - 1rem - 7px)`;
+    }
+    catch (e) {
+        console.log('Mantis prompt fold: ' + e);
+    }
 }
 
 /** Updates the RAM meter in the top bar. Green normally, amber when getting full, red when nearly full. */

@@ -803,6 +803,7 @@
         "Prompt folded away. Click the arrow to show it.": "Prompt recolhido. Clique na seta para mostrá-lo.",
         "Favourites": "Favoritos",
         "Add to or remove from your favourites": "Adicionar aos favoritos ou remover",
-        "Show only your favourites (click again to show everything)": "Mostrar só seus favoritos (clique de novo para mostrar tudo)"
+        "Show only your favourites (click again to show everything)": "Mostrar só seus favoritos (clique de novo para mostrar tudo)",
+        "Prompt folded away. Click here to show it.": "Prompt recolhido. Clique aqui para mostrá-lo."
     }
 }

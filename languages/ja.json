@@ -807,6 +807,7 @@
         "Favourites": "お気に入り",
         "Click the star on any card to pin it here (up to 6).": "カードの星をクリックするとここに固定できます（最大 6 件）。",
         "You already have 6 favourites. Click the star on one of them to make room.": "お気に入りはすでに 6 件です。どれかの星をクリックして空きを作ってください。",
-        "Add to or remove from your favourites (up to 6)": "お気に入りに追加・削除（最大 6 件）"
+        "Add to or remove from your favourites (up to 6)": "お気に入りに追加・削除（最大 6 件）",
+        "Prompt folded away. Click here to show it.": "プロンプトはたたまれています。ここをクリックすると表示されます。"
     }
 }

@@ -807,6 +807,7 @@
         "Favourites": "Favoriter",
         "Click the star on any card to pin it here (up to 6).": "Klicka på stjärnan på ett kort för att fästa det här (upp till 6).",
         "You already have 6 favourites. Click the star on one of them to make room.": "Du har redan 6 favoriter. Klicka på stjärnan på en av dem för att göra plats.",
-        "Add to or remove from your favourites (up to 6)": "Lägg till eller ta bort från dina favoriter (upp till 6)"
+        "Add to or remove from your favourites (up to 6)": "Lägg till eller ta bort från dina favoriter (upp till 6)",
+        "Prompt folded away. Click here to show it.": "Prompten är hopfälld. Klicka här för att visa den."
     }
 }

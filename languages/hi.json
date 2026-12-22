@@ -807,6 +807,7 @@
         "Favourites": "पसंदीदा",
         "Click the star on any card to pin it here (up to 6).": "किसी भी कार्ड का तारा क्लिक करके उसे यहाँ पिन करें (6 तक)।",
         "You already have 6 favourites. Click the star on one of them to make room.": "आपके पहले से 6 पसंदीदा हैं। जगह बनाने के लिए उनमें से किसी एक का तारा क्लिक करें।",
-        "Add to or remove from your favourites (up to 6)": "पसंदीदा में जोड़ें या हटाएँ (6 तक)"
+        "Add to or remove from your favourites (up to 6)": "पसंदीदा में जोड़ें या हटाएँ (6 तक)",
+        "Prompt folded away. Click here to show it.": "प्रॉम्प्ट समेटा गया है। दिखाने के लिए यहाँ क्लिक करें।"
     }
 }

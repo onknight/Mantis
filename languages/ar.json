@@ -807,6 +807,7 @@
         "Favourites": "المفضلة",
         "Click the star on any card to pin it here (up to 6).": "انقر على النجمة في أي بطاقة لتثبيتها هنا (حتى 6).",
         "You already have 6 favourites. Click the star on one of them to make room.": "لديك بالفعل 6 مفضلات. انقر على نجمة إحداها لإفساح المجال.",
-        "Add to or remove from your favourites (up to 6)": "إضافة إلى المفضلة أو إزالة منها (حتى 6)"
+        "Add to or remove from your favourites (up to 6)": "إضافة إلى المفضلة أو إزالة منها (حتى 6)",
+        "Prompt folded away. Click here to show it.": "تم طي الوصف. انقر هنا لإظهاره."
     }
 }

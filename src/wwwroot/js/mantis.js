@@ -1522,7 +1522,7 @@ function mantisSetPromptFolded(folded) {
     region.classList.toggle('mantis-prompt-folded', folded);
     let boxes = region.querySelector('.alt_prompt_textboxes');
     if (boxes) {
-        boxes.dataset.mantisFoldedLabel = mantisT('Prompt folded away. Click the arrow to show it.');
+        boxes.dataset.mantisFoldedLabel = mantisT('Prompt folded away. Click here to show it.');
     }
     button.innerHTML = folded ? '&#x25B4;' : '&#x25BE;';
     button.title = folded ? mantisT('Show the prompt boxes') : mantisT('Fold the prompt boxes away');
@@ -1736,6 +1736,14 @@ function mantisSetupPromptFold() {
     button.id = 'mantis_prompt_fold_button';
     button.addEventListener('click', () => mantisSetPromptFolded(!mantisPromptFolded));
     wrapper.appendChild(button);
+    let boxes = document.querySelector('#alt_prompt_region .alt_prompt_textboxes');
+    if (boxes) {
+        boxes.addEventListener('click', () => {
+            if (mantisPromptFolded) {
+                mantisSetPromptFolded(false);
+            }
+        });
+    }
     let prompt = document.getElementById('alt_prompt_textbox');
     if (prompt) {
         prompt.addEventListener('focus', () => {

@@ -807,6 +807,7 @@
         "Favourites": "Favoris",
         "Click the star on any card to pin it here (up to 6).": "Cliquez sur l'étoile d'une carte pour l'épingler ici (jusqu'à 6).",
         "You already have 6 favourites. Click the star on one of them to make room.": "Vous avez déjà 6 favoris. Cliquez sur l'étoile de l'un d'eux pour faire de la place.",
-        "Add to or remove from your favourites (up to 6)": "Ajouter à vos favoris ou en retirer (jusqu'à 6)"
+        "Add to or remove from your favourites (up to 6)": "Ajouter à vos favoris ou en retirer (jusqu'à 6)",
+        "Prompt folded away. Click here to show it.": "Prompt replié. Cliquez ici pour l'afficher."
     }
 }

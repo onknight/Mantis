@@ -800,6 +800,9 @@
         "Restart Mantis now": "Starta om Mantis nu",
         "Show the prompt boxes": "Visa promptrutorna",
         "Fold the prompt boxes away": "Fäll ihop promptrutorna",
-        "Prompt folded away. Click the arrow to show it.": "Prompten är hopfälld. Klicka på pilen för att visa den."
+        "Prompt folded away. Click the arrow to show it.": "Prompten är hopfälld. Klicka på pilen för att visa den.",
+        "Favourites": "Favoriter",
+        "Add to or remove from your favourites": "Lägg till eller ta bort från dina favoriter",
+        "Show only your favourites (click again to show everything)": "Visa bara dina favoriter (klicka igen för att visa allt)"
     }
 }

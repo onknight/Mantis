@@ -1548,6 +1548,133 @@ function mantisMoveGenerateToTop() {
     spot.insertBefore(button, spot.firstChild);
 }
 
+// ---------------- Favourites: a star on each card, and a "Favourites" button in the Models and LoRAs lists ----------------
+
+/** Lists that get stars and a Favourites button: browser id, model type, and the wrapper holding the browser. */
+let mantisFavoriteTargets = [
+    { id: 'modelbrowser', type: 'Stable-Diffusion', wrapper: () => typeof sdModelBrowser != 'undefined' ? sdModelBrowser : null },
+    { id: 'sdlorabrowser', type: 'LoRA', wrapper: () => typeof sdLoraBrowser != 'undefined' ? sdLoraBrowser : null }
+];
+
+/** Reads the saved favourites for a model type. */
+function mantisGetFavorites(type) {
+    try {
+        let list = JSON.parse(localStorage.getItem(`mantis_favorites_${type}`) || '[]');
+        return Array.isArray(list) ? list : [];
+    }
+    catch (e) {
+        return [];
+    }
+}
+
+/** Adds or removes one model from the favourites. */
+function mantisToggleFavorite(type, name) {
+    let list = mantisGetFavorites(type);
+    if (list.includes(name)) {
+        list = list.filter(n => n != name);
+    }
+    else {
+        list.push(name);
+    }
+    try {
+        localStorage.setItem(`mantis_favorites_${type}`, JSON.stringify(list));
+    }
+    catch (e) {
+        // Just won't be remembered.
+    }
+    mantisWatchFavorites();
+}
+
+/** Whether a list is showing favourites only. */
+function mantisFavoritesOnly(type) {
+    try {
+        return localStorage.getItem(`mantis_favorites_only_${type}`) == 'true';
+    }
+    catch (e) {
+        return false;
+    }
+}
+
+/** Flips a list between all models and favourites only. */
+function mantisToggleFavoritesOnly(type) {
+    try {
+        localStorage.setItem(`mantis_favorites_only_${type}`, `${!mantisFavoritesOnly(type)}`);
+    }
+    catch (e) {
+        // Just won't be remembered.
+    }
+    mantisWatchFavorites();
+}
+
+/** Keeps the stars, the Favourites button and the filter in step for one list. */
+function mantisUpdateFavorites(target) {
+    let wrapper = target.wrapper();
+    if (!wrapper || !wrapper.browser || !wrapper.browser.contentDiv) {
+        return;
+    }
+    let browser = wrapper.browser;
+    let favorites = mantisGetFavorites(target.type);
+    let only = mantisFavoritesOnly(target.type);
+    for (let card of browser.contentDiv.children) {
+        if (!card.dataset || !card.dataset.name) {
+            continue;
+        }
+        let star = card.querySelector('.mantis-fav-star');
+        if (!star) {
+            star = createDiv(null, 'mantis-fav-star');
+            star.title = mantisT('Add to or remove from your favourites');
+            star.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                mantisToggleFavorite(target.type, card.dataset.name);
+            });
+            card.classList.add('mantis-fav-card');
+            card.appendChild(star);
+        }
+        let on = favorites.includes(card.dataset.name);
+        card.classList.toggle('mantis-fav-is-on', on);
+        star.classList.toggle('mantis-fav-on', on);
+        let symbol = on ? '\u2605' : '\u2606';
+        if (star.innerText != symbol) {
+            star.innerText = symbol;
+        }
+    }
+    browser.contentDiv.classList.toggle('mantis-favorites-only', only);
+    let header = browser.headerBar || document.getElementById(`${target.id}-header`);
+    if (!header) {
+        return;
+    }
+    let button = header.querySelector('.mantis-favorites-button');
+    if (!button) {
+        button = document.createElement('button');
+        button.className = 'basic-button mantis-favorites-button';
+        button.title = mantisT('Show only your favourites (click again to show everything)');
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            mantisToggleFavoritesOnly(target.type);
+        });
+        header.prepend(button);
+    }
+    let label = `\u2605 ${mantisT('Favourites')}${favorites.length ? ` (${favorites.length})` : ''}`;
+    if (button.innerText != label) {
+        button.innerText = label;
+    }
+    button.classList.toggle('mantis-favorites-button-on', only);
+}
+
+/** Runs every so often, since the lists rebuild themselves. Never lets an error reach the rest of the page. */
+function mantisWatchFavorites() {
+    for (let target of mantisFavoriteTargets) {
+        try {
+            mantisUpdateFavorites(target);
+        }
+        catch (e) {
+            console.log('Mantis favourites: ' + e);
+        }
+    }
+}
+setInterval(mantisWatchFavorites, 1500);
+
 /** Adds the fold button beside the + button, and unfolds automatically when you click into the prompt. */
 function mantisSetupPromptFold() {
     let wrapper = document.querySelector('.alt-text-add-button-wrapper');

@@ -800,6 +800,9 @@
         "Restart Mantis now": "立即重启 Mantis",
         "Show the prompt boxes": "显示提示词框",
         "Fold the prompt boxes away": "折叠提示词框",
-        "Prompt folded away. Click the arrow to show it.": "提示词已折叠。点击箭头即可显示。"
+        "Prompt folded away. Click the arrow to show it.": "提示词已折叠。点击箭头即可显示。",
+        "Favourites": "收藏",
+        "Add to or remove from your favourites": "加入或移出收藏",
+        "Show only your favourites (click again to show everything)": "只显示收藏（再点一次显示全部）"
     }
 }

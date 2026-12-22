@@ -800,6 +800,9 @@
         "Restart Mantis now": "今すぐ Mantis を再起動",
         "Show the prompt boxes": "プロンプト欄を表示",
         "Fold the prompt boxes away": "プロンプト欄をたたむ",
-        "Prompt folded away. Click the arrow to show it.": "プロンプトはたたまれています。矢印をクリックすると表示されます。"
+        "Prompt folded away. Click the arrow to show it.": "プロンプトはたたまれています。矢印をクリックすると表示されます。",
+        "Favourites": "お気に入り",
+        "Add to or remove from your favourites": "お気に入りに追加・削除",
+        "Show only your favourites (click again to show everything)": "お気に入りだけを表示（もう一度クリックで全部表示）"
     }
 }

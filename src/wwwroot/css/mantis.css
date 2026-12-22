@@ -608,3 +608,35 @@
     font-size: 1.2rem;
     border-radius: 8px;
 }
+
+/* Favourites: star on each model / LoRA card, and the Favourites button that shows only starred ones */
+.mantis-fav-card {
+    position: relative;
+}
+.mantis-fav-star {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    z-index: 3;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #94A3B8;
+    text-shadow: 0 0 3px #000;
+}
+.mantis-fav-star:hover,
+.mantis-fav-star.mantis-fav-on {
+    color: #FFB300;
+}
+.mantis-favorites-button {
+    margin-right: 6px;
+    color: #FFB300;
+}
+.mantis-favorites-button-on {
+    background: #FFB300 !important;
+    color: #121B22 !important;
+    font-weight: bold;
+}
+.mantis-favorites-only > [data-name]:not(.mantis-fav-is-on) {
+    display: none !important;
+}

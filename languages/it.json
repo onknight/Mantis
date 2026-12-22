@@ -800,6 +800,9 @@
         "Restart Mantis now": "Riavvia Mantis ora",
         "Show the prompt boxes": "Mostra le caselle del prompt",
         "Fold the prompt boxes away": "Ripiega le caselle del prompt",
-        "Prompt folded away. Click the arrow to show it.": "Prompt ripiegato. Clicca sulla freccia per mostrarlo."
+        "Prompt folded away. Click the arrow to show it.": "Prompt ripiegato. Clicca sulla freccia per mostrarlo.",
+        "Favourites": "Preferiti",
+        "Add to or remove from your favourites": "Aggiungi ai preferiti o rimuovi",
+        "Show only your favourites (click again to show everything)": "Mostra solo i preferiti (clicca di nuovo per mostrare tutto)"
     }
 }

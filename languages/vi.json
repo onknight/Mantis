@@ -800,6 +800,9 @@
         "Restart Mantis now": "Khởi động lại Mantis ngay",
         "Show the prompt boxes": "Hiện các ô câu lệnh",
         "Fold the prompt boxes away": "Thu gọn các ô câu lệnh",
-        "Prompt folded away. Click the arrow to show it.": "Câu lệnh đã được thu gọn. Nhấp vào mũi tên để hiện lại."
+        "Prompt folded away. Click the arrow to show it.": "Câu lệnh đã được thu gọn. Nhấp vào mũi tên để hiện lại.",
+        "Favourites": "Yêu thích",
+        "Add to or remove from your favourites": "Thêm vào hoặc bỏ khỏi mục yêu thích",
+        "Show only your favourites (click again to show everything)": "Chỉ hiện mục yêu thích (nhấp lại để hiện tất cả)"
     }
 }

@@ -800,6 +800,9 @@
         "Restart Mantis now": "Mantis अभी पुनः आरंभ करें",
         "Show the prompt boxes": "प्रॉम्प्ट बॉक्स दिखाएँ",
         "Fold the prompt boxes away": "प्रॉम्प्ट बॉक्स समेटें",
-        "Prompt folded away. Click the arrow to show it.": "प्रॉम्प्ट समेटा गया है। दिखाने के लिए तीर पर क्लिक करें।"
+        "Prompt folded away. Click the arrow to show it.": "प्रॉम्प्ट समेटा गया है। दिखाने के लिए तीर पर क्लिक करें।",
+        "Favourites": "पसंदीदा",
+        "Add to or remove from your favourites": "पसंदीदा में जोड़ें या हटाएँ",
+        "Show only your favourites (click again to show everything)": "केवल पसंदीदा दिखाएँ (सब दिखाने के लिए फिर क्लिक करें)"
     }
 }

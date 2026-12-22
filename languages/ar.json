@@ -800,6 +800,9 @@
         "Restart Mantis now": "إعادة تشغيل Mantis الآن",
         "Show the prompt boxes": "إظهار مربعات الوصف",
         "Fold the prompt boxes away": "طي مربعات الوصف",
-        "Prompt folded away. Click the arrow to show it.": "تم طي الوصف. انقر على السهم لإظهاره."
+        "Prompt folded away. Click the arrow to show it.": "تم طي الوصف. انقر على السهم لإظهاره.",
+        "Favourites": "المفضلة",
+        "Add to or remove from your favourites": "إضافة إلى المفضلة أو إزالة منها",
+        "Show only your favourites (click again to show everything)": "إظهار المفضلة فقط (انقر مرة أخرى لإظهار الكل)"
     }
 }

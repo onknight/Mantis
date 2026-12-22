@@ -799,6 +799,9 @@
         "Restart Mantis now": "",
         "Show the prompt boxes": "",
         "Fold the prompt boxes away": "",
-        "Prompt folded away. Click the arrow to show it.": ""
+        "Prompt folded away. Click the arrow to show it.": "",
+        "Favourites": "",
+        "Add to or remove from your favourites": "",
+        "Show only your favourites (click again to show everything)": ""
     }
 }

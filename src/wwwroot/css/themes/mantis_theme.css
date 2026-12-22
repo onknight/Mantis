@@ -270,3 +270,32 @@ textarea:focus {
     padding: 4px 8px;
     box-shadow: 0 0 10px rgba(255, 179, 0, 0.35);
 }
+
+/* Mantis: every top-bar control lights up on hover, like Free Memory and Restart */
+.mantis-top-generate-group .alt-prompt-buttons {
+    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.mantis-top-generate-group .alt-prompt-generate-button:hover,
+.mantis-top-generate-group .alt-prompt-center-button:hover {
+    background: #69F0AE !important;
+    color: #0B1116 !important;
+    box-shadow: 0 0 12px rgba(0, 230, 118, 0.7);
+}
+.mantis-top-generate-group .alt-interrupt:hover {
+    background: #FF5252 !important;
+    color: #FFFFFF !important;
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(255, 82, 82, 0.7);
+}
+.mantis-ram-meter {
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+.mantis-ram-meter:hover {
+    background: #00E676;
+}
+.mantis-ram-meter:hover .mantis-ram-label {
+    color: #0B1116;
+}
+.mantis-ram-meter:hover .mantis-ram-bar {
+    background: #0B1116;
+}

@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "Подпись задана. Она будет добавлена при сохранении в «Готовые».",
         "Whole picture": "Вся картинка",
         "Current step": "Текущий шаг",
-        "What the two bars on a picture being made mean": "Что значат две полоски на создаваемой картинке"
+        "What the two bars on a picture being made mean": "Что значат две полоски на создаваемой картинке",
+        "Show only models made for one base, like Illustrious or Flux": "Показывать только модели для одной базы, например Illustrious или Flux"
     }
 }

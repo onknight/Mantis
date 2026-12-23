@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "İmza ayarlandı. Bitenler'e kaydettiğinizde eklenecek.",
         "Whole picture": "Tüm resim",
         "Current step": "Geçerli adım",
-        "What the two bars on a picture being made mean": "Yapılan bir resimdeki iki çubuğun anlamı"
+        "What the two bars on a picture being made mean": "Yapılan bir resimdeki iki çubuğun anlamı",
+        "Show only models made for one base, like Illustrious or Flux": "Yalnızca tek bir taban için yapılmış modelleri göster, örn. Illustrious veya Flux"
     }
 }

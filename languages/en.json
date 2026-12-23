@@ -814,6 +814,7 @@
         "Signature set. It will be added when you Save to Finished.": "",
         "Whole picture": "",
         "Current step": "",
-        "What the two bars on a picture being made mean": ""
+        "What the two bars on a picture being made mean": "",
+        "Show only models made for one base, like Illustrious or Flux": ""
     }
 }

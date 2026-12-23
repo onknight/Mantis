@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "签名已设置。保存到“完成”时会自动添加。",
         "Whole picture": "整张图片",
         "Current step": "当前步骤",
-        "What the two bars on a picture being made mean": "正在生成的图片上两条进度条的含义"
+        "What the two bars on a picture being made mean": "正在生成的图片上两条进度条的含义",
+        "Show only models made for one base, like Illustrious or Flux": "只显示为某一底模制作的模型，例如 Illustrious 或 Flux"
     }
 }

@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "Signaturen är inställd. Den läggs till när du sparar till Färdiga.",
         "Whole picture": "Hela bilden",
         "Current step": "Aktuellt steg",
-        "What the two bars on a picture being made mean": "Vad de två staplarna på en bild som skapas betyder"
+        "What the two bars on a picture being made mean": "Vad de två staplarna på en bild som skapas betyder",
+        "Show only models made for one base, like Illustrious or Flux": "Visa bara modeller gjorda för en bas, som Illustrious eller Flux"
     }
 }

@@ -2452,3 +2452,160 @@ function mantisPlaceProgressLegend() {
     }
 }
 setInterval(mantisPlaceProgressLegend, 1000);
+
+// ---------------- Filter the Models and LoRAs lists by base (SDXL, Illustrious, Pony, Flux...) ----------------
+
+/** Lists that get a base filter. Same ones as the favourites. */
+let mantisBaseTargets = [
+    { id: 'modelbrowser', type: 'Stable-Diffusion', wrapper: () => typeof sdModelBrowser != 'undefined' ? sdModelBrowser : null },
+    { id: 'sdlorabrowser', type: 'LoRA', wrapper: () => typeof sdLoraBrowser != 'undefined' ? sdLoraBrowser : null }
+];
+
+/** For each list, the base of each model by name, and the bases seen. */
+let mantisBaseByName = {};
+
+/**
+ * Works out a model's base. The model file itself only says "SDXL" for Illustrious, Pony and NoobAI,
+ * so those are spotted from the name, tags and description.
+ */
+function mantisModelBase(data) {
+    let text = `${data.name || ''} ${data.title || ''} ${data.tags || ''} ${data.description || ''} ${data.usage_hint || ''} ${data.merged_from || ''}`.toLowerCase();
+    if (/illustrious|noobai|noob-ai|\bnoob\b/.test(text)) {
+        return 'Illustrious';
+    }
+    if (/\bpony\b|ponyxl|pony diffusion/.test(text)) {
+        return 'Pony';
+    }
+    let helpers = typeof modelsHelpers != 'undefined' ? modelsHelpers : null;
+    let compat = helpers && data.compat_class ? helpers.compatClasses[data.compat_class] : null;
+    if (compat && compat.shortCode) {
+        return compat.shortCode;
+    }
+    let arch = helpers && data.architecture ? helpers.modelClasses[data.architecture] : null;
+    if (arch && arch.name) {
+        return arch.name.replace(/\s*\/?\s*LoRA$/i, '');
+    }
+    return mantisT('Unknown');
+}
+
+/** The base chosen in a list's filter, or '' for all. */
+function mantisBaseChoice(type) {
+    try {
+        return localStorage.getItem(`mantis_base_filter_${type}`) || '';
+    }
+    catch (e) {
+        return '';
+    }
+}
+
+/** Hooks into each list so every model's base is noted when its card is made, then redraws once. */
+function mantisHookBaseFilters() {
+    for (let target of mantisBaseTargets) {
+        let wrapper = target.wrapper();
+        if (!wrapper || !wrapper.modelDescribeCallbacks || wrapper.mantisBaseHooked) {
+            continue;
+        }
+        wrapper.mantisBaseHooked = true;
+        mantisBaseByName[target.type] = {};
+        wrapper.modelDescribeCallbacks.push((result, model) => {
+            try {
+                if (model && model.data) {
+                    mantisBaseByName[target.type][model.name] = mantisModelBase(model.data);
+                }
+            }
+            catch (e) {
+                console.log('Mantis base filter: ' + e);
+            }
+        });
+        try {
+            if (wrapper.browser && wrapper.browser.rerender) {
+                wrapper.browser.rerender();
+            }
+        }
+        catch (e) {
+            console.log('Mantis base filter: ' + e);
+        }
+    }
+}
+
+/** Keeps the base dropdown and the hidden cards in step for one list. */
+function mantisUpdateBaseFilter(target) {
+    let wrapper = target.wrapper();
+    if (!wrapper || !wrapper.browser || !wrapper.browser.contentDiv) {
+        return;
+    }
+    let browser = wrapper.browser;
+    let bases = mantisBaseByName[target.type] || {};
+    let choice = mantisBaseChoice(target.type);
+    let header = browser.headerBar || document.getElementById(`${target.id}-header`);
+    if (header) {
+        let select = header.querySelector('.mantis-base-filter');
+        if (!select) {
+            select = document.createElement('select');
+            select.className = 'mantis-base-filter';
+            select.title = mantisT('Show only models made for one base, like Illustrious or Flux');
+            select.addEventListener('change', () => {
+                try {
+                    localStorage.setItem(`mantis_base_filter_${target.type}`, select.value);
+                }
+                catch (e) {
+                    // Just won't be remembered.
+                }
+                mantisWatchBaseFilters();
+            });
+            let favButton = header.querySelector('.mantis-favorites-button');
+            if (favButton) {
+                favButton.after(select);
+            }
+            else {
+                header.prepend(select);
+            }
+        }
+        let seen = [...new Set(Object.values(bases))].sort((a, b) => a.localeCompare(b));
+        if (choice && !seen.includes(choice)) {
+            seen.push(choice);
+        }
+        let wanted = ['', ...seen];
+        let have = [...select.options].map(o => o.value);
+        if (wanted.join('|') != have.join('|')) {
+            select.innerHTML = '';
+            for (let base of wanted) {
+                let option = document.createElement('option');
+                option.value = base;
+                option.innerText = base == '' ? mantisT('All bases') : base;
+                select.appendChild(option);
+            }
+        }
+        if (select.value != choice) {
+            select.value = choice;
+        }
+        select.classList.toggle('mantis-base-filter-on', choice != '');
+    }
+    for (let card of browser.contentDiv.children) {
+        if (!card.dataset || !card.dataset.name) {
+            continue;
+        }
+        let base = bases[card.dataset.name];
+        let hide = choice != '' && base != null && base != choice;
+        card.classList.toggle('mantis-base-hidden', hide);
+    }
+}
+
+/** Runs every so often, since the lists rebuild themselves. Never lets an error reach the rest of the page. */
+function mantisWatchBaseFilters() {
+    try {
+        mantisHookBaseFilters();
+    }
+    catch (e) {
+        console.log('Mantis base filter: ' + e);
+    }
+    for (let target of mantisBaseTargets) {
+        try {
+            mantisUpdateBaseFilter(target);
+        }
+        catch (e) {
+            console.log('Mantis base filter: ' + e);
+        }
+    }
+}
+setInterval(mantisWatchBaseFilters, 1500);

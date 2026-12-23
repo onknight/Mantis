@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "署名を設定しました。「完成」に保存すると追加されます。",
         "Whole picture": "画像全体",
         "Current step": "現在のステップ",
-        "What the two bars on a picture being made mean": "作成中の画像に出る2本のバーの意味"
+        "What the two bars on a picture being made mean": "作成中の画像に出る2本のバーの意味",
+        "Show only models made for one base, like Illustrious or Flux": "IllustriousやFluxなど、1つのベース用のモデルだけを表示"
     }
 }

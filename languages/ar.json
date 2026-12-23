@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "تم تعيين التوقيع. سيُضاف عند الحفظ في المكتملة.",
         "Whole picture": "الصورة كاملة",
         "Current step": "الخطوة الحالية",
-        "What the two bars on a picture being made mean": "معنى الشريطين على الصورة قيد الإنشاء"
+        "What the two bars on a picture being made mean": "معنى الشريطين على الصورة قيد الإنشاء",
+        "Show only models made for one base, like Illustrious or Flux": "اعرض فقط النماذج المصنوعة لأساس واحد، مثل Illustrious أو Flux"
     }
 }

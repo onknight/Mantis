@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "हस्ताक्षर सेट हो गया। पूर्ण में सहेजने पर जोड़ा जाएगा।",
         "Whole picture": "पूरा चित्र",
         "Current step": "वर्तमान चरण",
-        "What the two bars on a picture being made mean": "बन रहे चित्र पर दोनों पट्टियों का मतलब"
+        "What the two bars on a picture being made mean": "बन रहे चित्र पर दोनों पट्टियों का मतलब",
+        "Show only models made for one base, like Illustrious or Flux": "केवल एक बेस के लिए बने मॉडल दिखाएँ, जैसे Illustrious या Flux"
     }
 }

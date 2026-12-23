@@ -718,3 +718,16 @@
     width: 0;
     height: 0;
 }
+
+/* Base filter (SDXL, Illustrious, Flux...) in the Models and LoRAs lists */
+.mantis-base-filter {
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+    max-width: 12rem;
+}
+.mantis-base-filter-on {
+    outline: 2px solid var(--emphasis);
+}
+.mantis-base-hidden {
+    display: none !important;
+}

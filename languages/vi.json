@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "Đã đặt chữ ký. Nó sẽ được thêm khi bạn lưu vào Hoàn thành.",
         "Whole picture": "Toàn bộ ảnh",
         "Current step": "Bước hiện tại",
-        "What the two bars on a picture being made mean": "Ý nghĩa hai thanh trên ảnh đang tạo"
+        "What the two bars on a picture being made mean": "Ý nghĩa hai thanh trên ảnh đang tạo",
+        "Show only models made for one base, like Illustrious or Flux": "Chỉ hiện mô hình làm cho một nền, như Illustrious hoặc Flux"
     }
 }

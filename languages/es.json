@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "Firma establecida. Se añadirá al guardar en Terminados.",
         "Whole picture": "Imagen completa",
         "Current step": "Paso actual",
-        "What the two bars on a picture being made mean": "Qué significan las dos barras de una imagen en proceso"
+        "What the two bars on a picture being made mean": "Qué significan las dos barras de una imagen en proceso",
+        "Show only models made for one base, like Illustrious or Flux": "Mostrar solo modelos hechos para una base, como Illustrious o Flux"
     }
 }

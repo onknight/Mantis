@@ -815,6 +815,7 @@
         "Signature set. It will be added when you Save to Finished.": "Handtekening ingesteld. Hij wordt toegevoegd als je opslaat in Klaar.",
         "Whole picture": "Hele afbeelding",
         "Current step": "Huidige stap",
-        "What the two bars on a picture being made mean": "Wat de twee balken op een afbeelding in de maak betekenen"
+        "What the two bars on a picture being made mean": "Wat de twee balken op een afbeelding in de maak betekenen",
+        "Show only models made for one base, like Illustrious or Flux": "Alleen modellen voor één basis tonen, zoals Illustrious of Flux"
     }
 }

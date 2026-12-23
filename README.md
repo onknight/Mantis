@@ -10,6 +10,10 @@ I love SwarmUI, but there were a few friction points in my day-to-day workflow t
 
 Mantis runs completely isolated from any existing legacy SwarmUI installation, so you can experiment, tweak, and generate without risking your stable setup.
 
+## User Manual
+
+New to Mantis? The **[Mantis 2.0 User Manual](Mantis-Manual.md)** explains every tab and button, with pictures.
+
 ## Screenshots
 
 ### Start / Splash Screen

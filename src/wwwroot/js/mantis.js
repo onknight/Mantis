@@ -2469,14 +2469,19 @@ let mantisBaseByName = {};
  * so those are spotted from the name, tags and description.
  */
 function mantisModelBase(data) {
-    let text = `${data.name || ''} ${data.title || ''} ${data.tags || ''} ${data.description || ''} ${data.usage_hint || ''} ${data.merged_from || ''}`.toLowerCase();
-    if (/illustrious|noobai|noob-ai|\bnoob\b/.test(text)) {
-        return 'Illustrious';
-    }
-    if (/\bpony\b|ponyxl|pony diffusion/.test(text)) {
-        return 'Pony';
-    }
     let helpers = typeof modelsHelpers != 'undefined' ? modelsHelpers : null;
+    // Illustrious, NoobAI and Pony are all built on SDXL, so only an SDXL model (or one of unknown type) can be one of them.
+    // A Flux or Krea model that merely mentions Illustrious in its notes stays where it belongs.
+    let couldBeXlFamily = !data.compat_class || data.compat_class == 'stable-diffusion-xl-v1';
+    if (couldBeXlFamily) {
+        let text = `${data.name || ''} ${data.title || ''} ${data.tags || ''} ${data.description || ''} ${data.usage_hint || ''} ${data.merged_from || ''}`.toLowerCase();
+        if (/illustrious|noobai|noob-ai|\bnoob\b/.test(text)) {
+            return 'Illustrious';
+        }
+        if (/\bpony\b|ponyxl|pony diffusion/.test(text)) {
+            return 'Pony';
+        }
+    }
     let compat = helpers && data.compat_class ? helpers.compatClasses[data.compat_class] : null;
     if (compat && compat.shortCode) {
         return compat.shortCode;

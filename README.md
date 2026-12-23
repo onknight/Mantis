@@ -2,6 +2,10 @@
   <img src="https://github.com/onknight/Mantis/raw/master/LOGO.jpg" alt="Mantis Logo" width="600" />
 </p>
 
+<p align="center">
+  <a href="https://buymeacoffee.com/onknightstudios"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+</p>
+
 # Mantis (Forked From SwarmUI)
 
 ## Why I Built Mantis

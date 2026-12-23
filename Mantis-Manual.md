@@ -9,6 +9,7 @@ Mantis is a free image generator for Windows by Onknight Studios. It is built on
 - [Finished tab](#finished-tab)
 - [Utilities tab](#utilities-tab)
 - [User and Server tabs](#user-and-server-tabs)
+- [Support Mantis](#support-mantis)
 - [Troubleshooting](#troubleshooting)
 
 ## Getting started
@@ -169,6 +170,10 @@ Model Cleanup shows how often you use each model and LoRA, so you can clear out 
 - **Backends:** the ComfyUI engine that makes the pictures.
 - **Server Configuration:** server-wide settings, such as the models folder and port.
 - **Users**, **Extensions** and **Logs:** accounts, add-ons, and the log to check when something goes wrong.
+
+## Support Mantis
+
+Mantis is free. If it saves you time or makes you smile, you can [buy me a coffee](https://buymeacoffee.com/onknightstudios) to help keep it growing. Thank you!
 
 ## Troubleshooting
 

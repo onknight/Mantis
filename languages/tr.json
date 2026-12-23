@@ -812,6 +812,9 @@
         "No": "Hayır",
         "Signature saved. Tick Auto-sign to have it added for you.": "İmza kaydedildi. Kendiliğinden eklenmesi için Otomatik imza'yı işaretleyin.",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "İmza resme eklendi. Başka bir yere koymak için Taşı aracıyla sürükleyin.",
-        "Signature set. It will be added when you Save to Finished.": "İmza ayarlandı. Bitenler'e kaydettiğinizde eklenecek."
+        "Signature set. It will be added when you Save to Finished.": "İmza ayarlandı. Bitenler'e kaydettiğinizde eklenecek.",
+        "Whole picture": "Tüm resim",
+        "Current step": "Geçerli adım",
+        "What the two bars on a picture being made mean": "Yapılan bir resimdeki iki çubuğun anlamı"
     }
 }

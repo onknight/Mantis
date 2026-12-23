@@ -812,6 +812,9 @@
         "No": "Нет",
         "Signature saved. Tick Auto-sign to have it added for you.": "Подпись сохранена. Отметьте «Автоподпись», чтобы она добавлялась сама.",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Подпись добавлена на картинку. Перетащите её инструментом «Перемещение», если нужно в другое место.",
-        "Signature set. It will be added when you Save to Finished.": "Подпись задана. Она будет добавлена при сохранении в «Готовые»."
+        "Signature set. It will be added when you Save to Finished.": "Подпись задана. Она будет добавлена при сохранении в «Готовые».",
+        "Whole picture": "Вся картинка",
+        "Current step": "Текущий шаг",
+        "What the two bars on a picture being made mean": "Что значат две полоски на создаваемой картинке"
     }
 }

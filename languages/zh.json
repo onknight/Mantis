@@ -812,6 +812,9 @@
         "No": "否",
         "Signature saved. Tick Auto-sign to have it added for you.": "签名已保存。勾选“自动签名”即可自动添加。",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "签名已添加到图片上。如需放在别处，用移动工具拖动即可。",
-        "Signature set. It will be added when you Save to Finished.": "签名已设置。保存到“完成”时会自动添加。"
+        "Signature set. It will be added when you Save to Finished.": "签名已设置。保存到“完成”时会自动添加。",
+        "Whole picture": "整张图片",
+        "Current step": "当前步骤",
+        "What the two bars on a picture being made mean": "正在生成的图片上两条进度条的含义"
     }
 }

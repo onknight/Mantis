@@ -2404,3 +2404,35 @@ function mantisPrint(src) {
 
 registerMediaButton('Print', (src) => mantisPrint(src), 'Prints this picture, fitted to the page', ['image'], true, true);
 registerMediaButton('Send to Edit', (src) => mantisSendToEdit(src), 'Opens this picture in the Mantis Edit tab', ['image'], true, true);
+
+// ---------------- Legend for the progress bars ----------------
+
+/** Puts a small key on the far right of the bottom tab row, saying what the two progress bars mean. Not a tab: just a label that sits there. */
+function mantisPlaceProgressLegend() {
+    try {
+        let tabs = document.getElementById('bottombartabcollection');
+        let bar = document.getElementById('t2i_bottom_bar');
+        if (!tabs || !bar) {
+            return;
+        }
+        let legend = document.getElementById('mantis_progress_legend');
+        if (!legend) {
+            legend = createDiv('mantis_progress_legend', 'mantis-progress-legend');
+            legend.innerHTML = `<span class="mantis-legend-swatch mantis-legend-overall"></span><span class="mantis-legend-overall-text"></span><span class="mantis-legend-swatch mantis-legend-current"></span><span class="mantis-legend-current-text"></span>`;
+            legend.querySelector('.mantis-legend-overall-text').innerText = mantisT('Whole picture');
+            legend.querySelector('.mantis-legend-current-text').innerText = mantisT('Current step');
+            legend.title = mantisT('What the two bars on a picture being made mean');
+            bar.appendChild(legend);
+        }
+        // Line it up with the tab row, on the far right.
+        let top = tabs.offsetTop + Math.round((tabs.offsetHeight - legend.offsetHeight) / 2);
+        if (legend.style.top != `${top}px`) {
+            legend.style.top = `${top}px`;
+        }
+        legend.style.display = tabs.offsetHeight > 0 ? '' : 'none';
+    }
+    catch (e) {
+        console.log('Mantis progress legend: ' + e);
+    }
+}
+setInterval(mantisPlaceProgressLegend, 1000);

@@ -812,6 +812,9 @@
         "No": "لا",
         "Signature saved. Tick Auto-sign to have it added for you.": "تم حفظ التوقيع. فعّل التوقيع التلقائي ليُضاف تلقائيًا.",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "تمت إضافة التوقيع إلى الصورة. اسحبه بأداة النقل إذا أردته في مكان آخر.",
-        "Signature set. It will be added when you Save to Finished.": "تم تعيين التوقيع. سيُضاف عند الحفظ في المكتملة."
+        "Signature set. It will be added when you Save to Finished.": "تم تعيين التوقيع. سيُضاف عند الحفظ في المكتملة.",
+        "Whole picture": "الصورة كاملة",
+        "Current step": "الخطوة الحالية",
+        "What the two bars on a picture being made mean": "معنى الشريطين على الصورة قيد الإنشاء"
     }
 }

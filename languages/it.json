@@ -812,6 +812,9 @@
         "No": "No",
         "Signature saved. Tick Auto-sign to have it added for you.": "Firma salvata. Spunta Firma automatica per aggiungerla da sola.",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Firma aggiunta all'immagine. Trascinala con lo strumento Sposta se la vuoi altrove.",
-        "Signature set. It will be added when you Save to Finished.": "Firma impostata. Verrà aggiunta quando salvi in Finiti."
+        "Signature set. It will be added when you Save to Finished.": "Firma impostata. Verrà aggiunta quando salvi in Finiti.",
+        "Whole picture": "Immagine intera",
+        "Current step": "Passo attuale",
+        "What the two bars on a picture being made mean": "Cosa indicano le due barre su un'immagine in lavorazione"
     }
 }

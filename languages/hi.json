@@ -812,6 +812,9 @@
         "No": "नहीं",
         "Signature saved. Tick Auto-sign to have it added for you.": "हस्ताक्षर सहेजा गया। अपने आप जोड़ने के लिए ऑटो-साइन चुनें।",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "हस्ताक्षर चित्र में जोड़ा गया। कहीं और चाहिए तो मूव टूल से खींचें।",
-        "Signature set. It will be added when you Save to Finished.": "हस्ताक्षर सेट हो गया। पूर्ण में सहेजने पर जोड़ा जाएगा।"
+        "Signature set. It will be added when you Save to Finished.": "हस्ताक्षर सेट हो गया। पूर्ण में सहेजने पर जोड़ा जाएगा।",
+        "Whole picture": "पूरा चित्र",
+        "Current step": "वर्तमान चरण",
+        "What the two bars on a picture being made mean": "बन रहे चित्र पर दोनों पट्टियों का मतलब"
     }
 }

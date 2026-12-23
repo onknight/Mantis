@@ -812,6 +812,9 @@
         "No": "いいえ",
         "Signature saved. Tick Auto-sign to have it added for you.": "署名を保存しました。自動で入れるには「自動署名」にチェックを入れてください。",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "署名を画像に追加しました。別の場所に置くには移動ツールでドラッグしてください。",
-        "Signature set. It will be added when you Save to Finished.": "署名を設定しました。「完成」に保存すると追加されます。"
+        "Signature set. It will be added when you Save to Finished.": "署名を設定しました。「完成」に保存すると追加されます。",
+        "Whole picture": "画像全体",
+        "Current step": "現在のステップ",
+        "What the two bars on a picture being made mean": "作成中の画像に出る2本のバーの意味"
     }
 }

@@ -812,6 +812,9 @@
         "No": "Nej",
         "Signature saved. Tick Auto-sign to have it added for you.": "Signaturen sparad. Bocka i Autosignera för att den ska läggas till automatiskt.",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Signaturen har lagts till på bilden. Dra den med flyttverktyget om du vill ha den någon annanstans.",
-        "Signature set. It will be added when you Save to Finished.": "Signaturen är inställd. Den läggs till när du sparar till Färdiga."
+        "Signature set. It will be added when you Save to Finished.": "Signaturen är inställd. Den läggs till när du sparar till Färdiga.",
+        "Whole picture": "Hela bilden",
+        "Current step": "Aktuellt steg",
+        "What the two bars on a picture being made mean": "Vad de två staplarna på en bild som skapas betyder"
     }
 }

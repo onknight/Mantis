@@ -812,6 +812,9 @@
         "No": "Nee",
         "Signature saved. Tick Auto-sign to have it added for you.": "Handtekening opgeslagen. Vink Auto-ondertekenen aan om hem automatisch toe te voegen.",
         "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Handtekening aan de afbeelding toegevoegd. Sleep hem met het verplaatsgereedschap als je hem ergens anders wilt.",
-        "Signature set. It will be added when you Save to Finished.": "Handtekening ingesteld. Hij wordt toegevoegd als je opslaat in Klaar."
+        "Signature set. It will be added when you Save to Finished.": "Handtekening ingesteld. Hij wordt toegevoegd als je opslaat in Klaar.",
+        "Whole picture": "Hele afbeelding",
+        "Current step": "Huidige stap",
+        "What the two bars on a picture being made mean": "Wat de twee balken op een afbeelding in de maak betekenen"
     }
 }

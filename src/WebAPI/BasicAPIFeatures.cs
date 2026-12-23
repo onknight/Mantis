@@ -334,7 +334,8 @@ public static class BasicAPIFeatures
         [API.APIParameter("Selected models to predownload.")] string models,
         [API.APIParameter("If true, install with AMD GPU compatibility.")] bool install_amd,
         [API.APIParameter("Selected user language.")] string language,
-        [API.APIParameter("If true, make a Desktop shortcut.")] bool make_shortcut = false)
+        [API.APIParameter("If true, make a Desktop shortcut.")] bool make_shortcut = false,
+        [API.APIParameter("Web port for Mantis to use (default 7810).")] int port = 7810)
     {
         if (Program.ServerSettings.IsInstalled)
         {
@@ -343,7 +344,7 @@ public static class BasicAPIFeatures
         }
         try
         {
-            await Installation.Install(socket, theme, installed_for, backend, models, install_amd, language, make_shortcut, session);
+            await Installation.Install(socket, theme, installed_for, backend, models, install_amd, language, make_shortcut, session, port);
         }
         catch (SwarmReadableErrorException ex)
         {

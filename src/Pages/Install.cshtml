@@ -232,6 +232,10 @@
                 <div class="install_hint">Requires registering an account to use the UI, heavily restricts access.</div>
             </div>
         </fieldset>
+        <br>
+        <div class="install_q_head">Which port should Mantis use?</div>
+        <div class="install_hint">Mantis opens in your browser at <b>localhost:</b> plus this number. 7810 is the default, so it never clashes with SwarmUI on 7801. Only change it if another program already uses 7810. You can also change it later in Server &rarr; Server Configuration &rarr; Network.</div>
+        <input type="number" class="auto-number" id="installer_port" min="1024" max="65535" value="7810" style="width: 8rem;">
     </div>
 
     <div id="installer_section_backends" style="display: none;">
@@ -311,6 +315,7 @@
         You have selected:
         <br>&bullet; Theme: <span class="final_confirm_info" id="theme_val_info"></span>
         <br>&bullet; UI Is For: <span class="final_confirm_info" id="installed_for_val_info"></span>
+        <br>&bullet; Port: <span class="final_confirm_info" id="port_val_info"></span>
         <br>&bullet; Backend: <span class="final_confirm_info" id="backend_val_info"></span>
         <br>&bullet; Model: <span class="final_confirm_info" id="model_val_info"></span>
         <br>Are you sure this is all correct?

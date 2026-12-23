@@ -30,6 +30,10 @@ class InstallerClass {
         for (let elem of document.getElementsByTagName('fieldset')) {
             elem.addEventListener('change', this.check.bind(this));
         }
+        let portBox = document.getElementById('installer_port');
+        if (portBox) {
+            portBox.addEventListener('input', this.check.bind(this));
+        }
         for (let elem of getRequiredElementById('install_path_selection_field').getElementsByClassName('installer-click-radio')) {
             let radio = elem.getElementsByTagName('input')[0];
             elem.addEventListener('click', () => {
@@ -109,7 +113,7 @@ class InstallerClass {
             case 'themes':
                 return getRadioSelectionInFieldset('theme_selection_field') != null;
             case 'installed_for':
-                return getRadioSelectionInFieldset('installed_for_selection_field') != null;
+                return getRadioSelectionInFieldset('installed_for_selection_field') != null && this.getPort() != null;
             case 'backends':
                 let backend = getRadioSelectionInFieldset('backend_selection_field');
                 if (backend == null) {
@@ -142,8 +146,22 @@ class InstallerClass {
         let data = this.getSubmittable();
         getRequiredElementById('theme_val_info').innerText = data.theme;
         getRequiredElementById('installed_for_val_info').innerText = data.installed_for;
+        getRequiredElementById('port_val_info').innerText = data.port == null ? '(not a valid port)' : `${data.port}`;
         getRequiredElementById('backend_val_info').innerText = data.backend;
         getRequiredElementById('model_val_info').innerText = data.models;
+    }
+
+    /** Returns the chosen port, or null if the box doesn't hold a whole number from 1024 to 65535. */
+    getPort() {
+        let box = document.getElementById('installer_port');
+        if (!box) {
+            return 7810;
+        }
+        let port = parseInt(box.value);
+        if (isNaN(port) || `${port}` != box.value.trim() || port < 1024 || port > 65535) {
+            return null;
+        }
+        return port;
     }
 
     getSubmittable() {
@@ -165,7 +183,8 @@ class InstallerClass {
             models: models.length == 0 ? 'none' : this.modelsToDownload().join(', '),
             language: document.getElementById('installer_language').value,
             install_amd: install_amd,
-            make_shortcut: make_shortcut
+            make_shortcut: make_shortcut,
+            port: this.getPort()
         };
     }
 

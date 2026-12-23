@@ -259,8 +259,8 @@ public class Settings : AutoConfiguration
             + "\nAdvanced server users may wish to manually specify a host bind address here.")]
         public string Host = "localhost";
 
-        [ConfigComment("What web port to use. Default is '7801'.")]
-        public int Port = 7801;
+        [ConfigComment("What web port to use. Default is '7810' (Mantis uses 7810 so it never clashes with SwarmUI on 7801).")]
+        public int Port = 7810;
 
         [ConfigComment("If true, if the port is already in use, the server will try to find another port to use instead.\nIf false, the server will fail to start if the port is already in use.")]
         public bool PortCanChange = true;

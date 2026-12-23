@@ -56,21 +56,21 @@ public class Installation
     }
 
     /// <summary>Configure the "installed for" setting during installation.</summary>
-    public static async Task InstalledFor(string installed_for)
+    public static async Task InstalledFor(string installed_for, int port)
     {
         switch (installed_for)
         {
             case "just_self":
                 await Output("Configuring settings as 'just yourself' install.");
                 Program.ServerSettings.Network.Host = "localhost";
-                Program.ServerSettings.Network.Port = 7801;
+                Program.ServerSettings.Network.Port = port;
                 Program.ServerSettings.Network.PortCanChange = true;
                 Program.ServerSettings.LaunchMode = "web"; // TODO: Electron?
                 break;
             case "just_self_lan":
                 await Output("Configuring settings as 'just yourself (LAN)' install.");
                 Program.ServerSettings.Network.Host = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "*" : "0.0.0.0";
-                Program.ServerSettings.Network.Port = 7801;
+                Program.ServerSettings.Network.Port = port;
                 Program.ServerSettings.Network.PortCanChange = true;
                 Program.ServerSettings.LaunchMode = "web";
                 break;
@@ -310,7 +310,7 @@ public class Installation
     }
 
     /// <summary>Main install function entry point.</summary>
-    public static async Task Install(WebSocket socket, string theme, string installed_for, string backend, string models, bool install_amd, string language, bool make_shortcut, Session session)
+    public static async Task Install(WebSocket socket, string theme, string installed_for, string backend, string models, bool install_amd, string language, bool make_shortcut, Session session, int port = 7810)
     {
         if (Directory.Exists("dlbackend/comfy"))
         {
@@ -320,7 +320,12 @@ public class Installation
         await Output("Installation request received, processing...");
         await Theme(theme);
         Program.ServerSettings.DefaultUser.Language = language;
-        await InstalledFor(installed_for);
+        if (port < 1024 || port > 65535)
+        {
+            throw new SwarmUserErrorException($"Port {port} isn't valid. Pick a number from 1024 to 65535.");
+        }
+        await Output($"Mantis will use port {port}.");
+        await InstalledFor(installed_for, port);
         StepsThusFar = 1;
         TotalSteps = 4;
         if (backend == "comfyui")

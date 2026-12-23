@@ -8,6 +8,8 @@
 
 # Mantis (Forked From SwarmUI)
 
+AI Artist, Hobbyist Coder & Disability Advocate 🎨💻 | Offline-first apps, home servers & digital art 🏠 | ☕ buymeacoffee.com/onknightstudios
+
 ## Why I Built Mantis
 
 I love SwarmUI, but there were a few friction points in my day-to-day workflow that I wanted to solve directly inside the UI. I got tired of constantly jumping out to a separate file editor, and I wanted a built-in model browser where I could actually find and download models without leaving the app—so I built those right in. I also stripped out the features and clutter I didn't use to create something more **slimmed down, compact, and fierce**.

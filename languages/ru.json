@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "Показывать только избранное (нажмите ещё раз, чтобы показать всё)",
         "Prompt folded away. Click here to show it.": "Запрос свёрнут. Нажмите здесь, чтобы показать его.",
         "Show the folders": "Показать папки",
-        "Slide the folders away": "Убрать папки"
+        "Slide the folders away": "Убрать папки",
+        "Use this signature?": "Использовать эту подпись?",
+        "Yes": "Да",
+        "No": "Нет",
+        "Signature saved. Tick Auto-sign to have it added for you.": "Подпись сохранена. Отметьте «Автоподпись», чтобы она добавлялась сама.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Подпись добавлена на картинку. Перетащите её инструментом «Перемещение», если нужно в другое место.",
+        "Signature set. It will be added when you Save to Finished.": "Подпись задана. Она будет добавлена при сохранении в «Готовые»."
     }
 }

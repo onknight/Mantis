@@ -575,26 +575,149 @@ function mantisChooseSignature() {
         }
         let reader = new FileReader();
         reader.onload = () => {
-            try {
-                localStorage.setItem('mantis_signature', reader.result);
-            }
-            catch (e) {
-                showError(mantisT('That signature picture is too big to remember. Try a smaller PNG.'));
-                return;
-            }
-            getRequiredElementById('mantis_autosign_on').checked = true;
-            mantisSaveSignatureSettings();
-            mantisLoadSignature();
-            doNoticePopover(mantisT('Signature set. Auto-sign is on.'), 'notice-pop-green');
+            mantisConfirmSignature(reader.result, () => {
+                try {
+                    localStorage.setItem('mantis_signature', reader.result);
+                }
+                catch (e) {
+                    showError(mantisT('That signature picture is too big to remember. Try a smaller PNG.'));
+                    return;
+                }
+                mantisLoadSignature();
+                if (!getRequiredElementById('mantis_autosign_on').checked) {
+                    doNoticePopover(mantisT('Signature saved. Tick Auto-sign to have it added for you.'), 'notice-pop-green');
+                    return;
+                }
+                // Auto-sign is on, so put it on the picture straight away.
+                let img = new Image();
+                img.onload = () => {
+                    if (mantisPlaceSignatureInEditor(mantisTrimSignature(img))) {
+                        doNoticePopover(mantisT('Signature added to the picture. Drag it with the Move tool if you want it somewhere else.'), 'notice-pop-green');
+                    }
+                    else {
+                        doNoticePopover(mantisT('Signature set. It will be added when you Save to Finished.'), 'notice-pop-green');
+                    }
+                };
+                img.src = reader.result;
+            });
         };
         reader.readAsDataURL(file);
     });
     input.click();
 }
 
+/** Shows the signature you picked and asks if it's the right one. Calls onYes if you say yes. */
+function mantisConfirmSignature(dataUrl, onYes) {
+    let back = document.createElement('div');
+    back.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;';
+    let box = document.createElement('div');
+    box.style.cssText = 'background:#121B22;border:1px solid #00E676;border-radius:10px;padding:18px 22px;color:#E6F1F5;text-align:center;max-width:520px;';
+    let title = document.createElement('div');
+    title.style.cssText = 'font-size:18px;margin-bottom:12px;';
+    title.innerText = mantisT('Use this signature?');
+    let pic = document.createElement('img');
+    pic.src = dataUrl;
+    pic.style.cssText = 'max-width:460px;max-height:200px;display:block;margin:0 auto 16px;background:repeating-conic-gradient(#888 0% 25%, #bbb 0% 50%) 50% / 16px 16px;';
+    let yes = document.createElement('button');
+    yes.className = 'basic-button';
+    yes.innerText = mantisT('Yes');
+    yes.style.marginRight = '12px';
+    let no = document.createElement('button');
+    no.className = 'basic-button';
+    no.innerText = mantisT('No');
+    let close = () => {
+        document.removeEventListener('keydown', onKey, true);
+        back.remove();
+    };
+    let onKey = (e) => {
+        if (e.key == 'Enter') {
+            e.preventDefault();
+            close();
+            onYes();
+        }
+        else if (e.key == 'Escape') {
+            e.preventDefault();
+            close();
+        }
+    };
+    yes.addEventListener('click', () => {
+        close();
+        onYes();
+    });
+    no.addEventListener('click', close);
+    box.append(title, pic, yes, no);
+    back.appendChild(box);
+    document.body.appendChild(back);
+    document.addEventListener('keydown', onKey, true);
+    yes.focus();
+}
+
+/** The name given to the signature layer Mantis adds to the editor. */
+let mantisSignatureLayerName = 'Signature';
+
+/** Adds the signature to the picture in the Edit tab as its own layer, in the bottom-right corner. Returns false if there's no picture open. */
+function mantisPlaceSignatureInEditor(sig) {
+    let frame = document.getElementById('mantis_editor_frame');
+    let editor = frame ? frame.contentWindow : null;
+    if (!editor || !editor.FileOpen || !editor.AppConfig || !sig) {
+        return false;
+    }
+    let config = editor.AppConfig;
+    if (!(config.layers || []).some(l => l.type == 'image' && l.name != mantisSignatureLayerName)) {
+        return false;
+    }
+    // Swap out a signature placed earlier, so there's only ever one.
+    for (let old of (config.layers || []).filter(l => l.name == mantisSignatureLayerName)) {
+        try {
+            editor.Layers.delete(old.id);
+        }
+        catch (e) {
+            console.log('Mantis signature: ' + e);
+        }
+    }
+    let naturalWidth = sig.naturalWidth || sig.width;
+    let naturalHeight = sig.naturalHeight || sig.height;
+    let sigWidth = Math.max(1, Math.min(naturalWidth, Math.round(config.WIDTH * 0.2)));
+    let sigHeight = Math.max(1, Math.round(naturalHeight * sigWidth / naturalWidth));
+    let margin = Math.round(config.WIDTH * 0.015);
+    let sized = document.createElement('canvas');
+    sized.width = sigWidth;
+    sized.height = sigHeight;
+    sized.getContext('2d').drawImage(sig, 0, 0, sigWidth, sigHeight);
+    let oldIds = new Set((config.layers || []).map(l => l.id));
+    editor.FileOpen.file_open_url_handler({ url: sized.toDataURL('image/png') });
+    let tries = 0;
+    let waitForLayer = () => {
+        let layer = (config.layers || []).find(l => !oldIds.has(l.id) && l.type == 'image');
+        if (layer) {
+            layer.name = mantisSignatureLayerName;
+            layer.x = config.WIDTH - sigWidth - margin;
+            layer.y = config.HEIGHT - sigHeight - margin;
+            config.need_render = true;
+            try {
+                editor.Layers.refresh_layers_list && editor.Layers.refresh_layers_list();
+            }
+            catch (e) {
+                // Just a cosmetic refresh.
+            }
+        }
+        else if (tries++ < 50) {
+            setTimeout(waitForLayer, 100);
+        }
+    };
+    waitForLayer();
+    return true;
+}
+
 /** Draws the signature in the bottom-right corner of a finished picture, if auto-sign is on. */
 function mantisApplySignature(ctx, width, height) {
     if (!getRequiredElementById('mantis_autosign_on').checked || !mantisSignatureImage) {
+        return;
+    }
+    // Already signed in the editor (it's one of the layers), so don't sign twice.
+    let frame = document.getElementById('mantis_editor_frame');
+    let editor = frame ? frame.contentWindow : null;
+    if (editor && editor.AppConfig && (editor.AppConfig.layers || []).some(l => l.name == mantisSignatureLayerName)) {
         return;
     }
     let sig = mantisSignatureImage;

@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "Alleen je favorieten tonen (klik nogmaals om alles te tonen)",
         "Prompt folded away. Click here to show it.": "Prompt ingeklapt. Klik hier om hem te tonen.",
         "Show the folders": "Mappen tonen",
-        "Slide the folders away": "Mappen wegschuiven"
+        "Slide the folders away": "Mappen wegschuiven",
+        "Use this signature?": "Deze handtekening gebruiken?",
+        "Yes": "Ja",
+        "No": "Nee",
+        "Signature saved. Tick Auto-sign to have it added for you.": "Handtekening opgeslagen. Vink Auto-ondertekenen aan om hem automatisch toe te voegen.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Handtekening aan de afbeelding toegevoegd. Sleep hem met het verplaatsgereedschap als je hem ergens anders wilt.",
+        "Signature set. It will be added when you Save to Finished.": "Handtekening ingesteld. Hij wordt toegevoegd als je opslaat in Klaar."
     }
 }

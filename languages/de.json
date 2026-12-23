@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "Nur deine Favoriten zeigen (nochmal klicken, um alles zu zeigen)",
         "Prompt folded away. Click here to show it.": "Eingabe eingeklappt. Klicke hier, um sie anzuzeigen.",
         "Show the folders": "Ordner anzeigen",
-        "Slide the folders away": "Ordner wegschieben"
+        "Slide the folders away": "Ordner wegschieben",
+        "Use this signature?": "Diese Signatur verwenden?",
+        "Yes": "Ja",
+        "No": "Nein",
+        "Signature saved. Tick Auto-sign to have it added for you.": "Signatur gespeichert. Hake Auto-Signatur an, damit sie automatisch hinzugefügt wird.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Signatur zum Bild hinzugefügt. Zieh sie mit dem Verschieben-Werkzeug, wenn sie woanders hin soll.",
+        "Signature set. It will be added when you Save to Finished.": "Signatur festgelegt. Sie wird beim Speichern unter Fertig hinzugefügt."
     }
 }

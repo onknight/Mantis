@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "只显示收藏（再点一次显示全部）",
         "Prompt folded away. Click here to show it.": "提示词已折叠。点击这里即可显示。",
         "Show the folders": "显示文件夹",
-        "Slide the folders away": "收起文件夹"
+        "Slide the folders away": "收起文件夹",
+        "Use this signature?": "使用这个签名吗？",
+        "Yes": "是",
+        "No": "否",
+        "Signature saved. Tick Auto-sign to have it added for you.": "签名已保存。勾选“自动签名”即可自动添加。",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "签名已添加到图片上。如需放在别处，用移动工具拖动即可。",
+        "Signature set. It will be added when you Save to Finished.": "签名已设置。保存到“完成”时会自动添加。"
     }
 }

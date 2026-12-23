@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "Yalnızca favorilerini göster (hepsini görmek için tekrar tıkla)",
         "Prompt folded away. Click here to show it.": "İstem katlandı. Göstermek için buraya tıkla.",
         "Show the folders": "Klasörleri göster",
-        "Slide the folders away": "Klasörleri gizle"
+        "Slide the folders away": "Klasörleri gizle",
+        "Use this signature?": "Bu imza kullanılsın mı?",
+        "Yes": "Evet",
+        "No": "Hayır",
+        "Signature saved. Tick Auto-sign to have it added for you.": "İmza kaydedildi. Kendiliğinden eklenmesi için Otomatik imza'yı işaretleyin.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "İmza resme eklendi. Başka bir yere koymak için Taşı aracıyla sürükleyin.",
+        "Signature set. It will be added when you Save to Finished.": "İmza ayarlandı. Bitenler'e kaydettiğinizde eklenecek."
     }
 }

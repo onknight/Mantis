@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "केवल पसंदीदा दिखाएँ (सब दिखाने के लिए फिर क्लिक करें)",
         "Prompt folded away. Click here to show it.": "प्रॉम्प्ट समेटा गया है। दिखाने के लिए यहाँ क्लिक करें।",
         "Show the folders": "फ़ोल्डर दिखाएँ",
-        "Slide the folders away": "फ़ोल्डर हटाएँ"
+        "Slide the folders away": "फ़ोल्डर हटाएँ",
+        "Use this signature?": "क्या यह हस्ताक्षर इस्तेमाल करें?",
+        "Yes": "हाँ",
+        "No": "नहीं",
+        "Signature saved. Tick Auto-sign to have it added for you.": "हस्ताक्षर सहेजा गया। अपने आप जोड़ने के लिए ऑटो-साइन चुनें।",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "हस्ताक्षर चित्र में जोड़ा गया। कहीं और चाहिए तो मूव टूल से खींचें।",
+        "Signature set. It will be added when you Save to Finished.": "हस्ताक्षर सेट हो गया। पूर्ण में सहेजने पर जोड़ा जाएगा।"
     }
 }

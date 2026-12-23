@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "إظهار المفضلة فقط (انقر مرة أخرى لإظهار الكل)",
         "Prompt folded away. Click here to show it.": "تم طي الوصف. انقر هنا لإظهاره.",
         "Show the folders": "إظهار المجلدات",
-        "Slide the folders away": "إخفاء المجلدات"
+        "Slide the folders away": "إخفاء المجلدات",
+        "Use this signature?": "استخدام هذا التوقيع؟",
+        "Yes": "نعم",
+        "No": "لا",
+        "Signature saved. Tick Auto-sign to have it added for you.": "تم حفظ التوقيع. فعّل التوقيع التلقائي ليُضاف تلقائيًا.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "تمت إضافة التوقيع إلى الصورة. اسحبه بأداة النقل إذا أردته في مكان آخر.",
+        "Signature set. It will be added when you Save to Finished.": "تم تعيين التوقيع. سيُضاف عند الحفظ في المكتملة."
     }
 }

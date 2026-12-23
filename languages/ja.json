@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "お気に入りだけを表示（もう一度クリックで全部表示）",
         "Prompt folded away. Click here to show it.": "プロンプトはたたまれています。ここをクリックすると表示されます。",
         "Show the folders": "フォルダーを表示",
-        "Slide the folders away": "フォルダーをしまう"
+        "Slide the folders away": "フォルダーをしまう",
+        "Use this signature?": "この署名を使いますか？",
+        "Yes": "はい",
+        "No": "いいえ",
+        "Signature saved. Tick Auto-sign to have it added for you.": "署名を保存しました。自動で入れるには「自動署名」にチェックを入れてください。",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "署名を画像に追加しました。別の場所に置くには移動ツールでドラッグしてください。",
+        "Signature set. It will be added when you Save to Finished.": "署名を設定しました。「完成」に保存すると追加されます。"
     }
 }

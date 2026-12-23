@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "Chỉ hiện mục yêu thích (nhấp lại để hiện tất cả)",
         "Prompt folded away. Click here to show it.": "Câu lệnh đã được thu gọn. Nhấp vào đây để hiện lại.",
         "Show the folders": "Hiện thư mục",
-        "Slide the folders away": "Ẩn thư mục"
+        "Slide the folders away": "Ẩn thư mục",
+        "Use this signature?": "Dùng chữ ký này?",
+        "Yes": "Có",
+        "No": "Không",
+        "Signature saved. Tick Auto-sign to have it added for you.": "Đã lưu chữ ký. Đánh dấu Tự ký để nó được thêm tự động.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Đã thêm chữ ký vào ảnh. Kéo bằng công cụ Di chuyển nếu muốn đặt chỗ khác.",
+        "Signature set. It will be added when you Save to Finished.": "Đã đặt chữ ký. Nó sẽ được thêm khi bạn lưu vào Hoàn thành."
     }
 }

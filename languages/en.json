@@ -805,6 +805,12 @@
         "Show only your favourites (click again to show everything)": "",
         "Prompt folded away. Click here to show it.": "",
         "Show the folders": "",
-        "Slide the folders away": ""
+        "Slide the folders away": "",
+        "Use this signature?": "",
+        "Yes": "",
+        "No": "",
+        "Signature saved. Tick Auto-sign to have it added for you.": "",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "",
+        "Signature set. It will be added when you Save to Finished.": ""
     }
 }

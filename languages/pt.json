@@ -806,6 +806,12 @@
         "Show only your favourites (click again to show everything)": "Mostrar só seus favoritos (clique de novo para mostrar tudo)",
         "Prompt folded away. Click here to show it.": "Prompt recolhido. Clique aqui para mostrá-lo.",
         "Show the folders": "Mostrar as pastas",
-        "Slide the folders away": "Ocultar as pastas"
+        "Slide the folders away": "Ocultar as pastas",
+        "Use this signature?": "Usar esta assinatura?",
+        "Yes": "Sim",
+        "No": "Não",
+        "Signature saved. Tick Auto-sign to have it added for you.": "Assinatura guardada. Marque Assinatura automática para ser adicionada sozinha.",
+        "Signature added to the picture. Drag it with the Move tool if you want it somewhere else.": "Assinatura adicionada à imagem. Arraste-a com a ferramenta Mover se a quiser noutro sítio.",
+        "Signature set. It will be added when you Save to Finished.": "Assinatura definida. Será adicionada ao guardar em Concluídos."
     }
 }

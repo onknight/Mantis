@@ -1,6 +1,5 @@
-# Contributing to SwarmUI
-
-Please open an Issue or Discussion, or ask on [Discord](https://discord.gg/q2y38cqjNw) before opening a pull request, to make sure your work doesn't overlap with others, and to ensure you don't spend time working on an idea that doesn't make sense or can't be pulled.
+# Contributing to Mantis 
+Emal me with subkject line Mantis 2.0 at @onknightstudio@cegeco.ca
 
 ## Extensions
 

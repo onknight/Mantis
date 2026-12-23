@@ -325,38 +325,3 @@ textarea:focus {
     opacity: 0.85;
 }
 
-/* Mantis: key for the progress bars, far right of the bottom tab row */
-#t2i_bottom_bar {
-    position: relative;
-}
-.mantis-progress-legend {
-    position: absolute;
-    right: 12px;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 10px;
-    border-radius: 6px;
-    background: rgba(11, 17, 22, 0.85);
-    border: 1px solid #1E2A33;
-    color: #E6F1F5;
-    font-size: 0.85rem;
-    pointer-events: auto;
-    white-space: nowrap;
-}
-.mantis-legend-swatch {
-    display: inline-block;
-    width: 22px;
-    height: 6px;
-    border-radius: 3px;
-}
-.mantis-legend-overall {
-    background-color: #00D2FF;
-    box-shadow: 0 0 6px rgba(0, 210, 255, 0.8);
-}
-.mantis-legend-current {
-    background-color: #00E676;
-    box-shadow: 0 0 6px rgba(0, 230, 118, 0.8);
-    margin-left: 10px;
-}

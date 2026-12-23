@@ -2422,7 +2422,23 @@ function mantisPlaceProgressLegend() {
             legend.querySelector('.mantis-legend-overall-text').innerText = mantisT('Whole picture');
             legend.querySelector('.mantis-legend-current-text').innerText = mantisT('Current step');
             legend.title = mantisT('What the two bars on a picture being made mean');
+            // Hidden copies of the real bars, so the key always matches the theme's colours.
+            let sample = createDiv(null, 'image-preview-progress-inner mantis-legend-sample');
+            sample.innerHTML = `<div class="image-preview-progress-overall"></div><div class="image-preview-progress-current"></div>`;
+            legend.appendChild(sample);
             bar.appendChild(legend);
+        }
+        // Copy the colours from the hidden bars, so switching themes updates the key too.
+        let sample = legend.querySelector('.mantis-legend-sample');
+        for (let [from, to] of [['.image-preview-progress-overall', '.mantis-legend-overall'], ['.image-preview-progress-current', '.mantis-legend-current']]) {
+            let style = getComputedStyle(sample.querySelector(from));
+            let swatch = legend.querySelector(to);
+            if (swatch.style.backgroundColor != style.backgroundColor) {
+                swatch.style.backgroundColor = style.backgroundColor;
+            }
+            if (swatch.style.boxShadow != style.boxShadow) {
+                swatch.style.boxShadow = style.boxShadow;
+            }
         }
         // Line it up with the tab row, on the far right.
         let top = tabs.offsetTop + Math.round((tabs.offsetHeight - legend.offsetHeight) / 2);

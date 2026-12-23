@@ -681,3 +681,40 @@
     line-height: 1;
     padding: 2px 8px;
 }
+
+/* Key for the progress bars, far right of the bottom tab row. Its colours follow whatever theme is in use. */
+#t2i_bottom_bar {
+    position: relative;
+}
+.mantis-progress-legend {
+    position: absolute;
+    right: 12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--background);
+    border: 1px solid var(--light-border, var(--button-border));
+    color: var(--text);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.mantis-legend-swatch {
+    display: inline-block;
+    width: 22px;
+    height: 6px;
+    border-radius: 3px;
+}
+.mantis-legend-current {
+    margin-left: 10px;
+}
+/* Hidden copies of the real bars, so the key can read their colours from the theme. */
+.mantis-legend-sample {
+    position: absolute !important;
+    visibility: hidden;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}

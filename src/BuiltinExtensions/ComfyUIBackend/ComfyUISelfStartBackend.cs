@@ -42,6 +42,10 @@ public class ComfyUISelfStartBackend : ComfyUIAPIAbstractBackend
         [ManualSettingsOptions(Impl = null, Vals = ["false", "true", "taesd"], ManualNames = ["Disabled", "Enabled (fast latent2rgb)", "Enabled HD (slow TAESD)"])]
         public string EnablePreviews = "true";
 
+        [ConfigComment("If you have an AMD graphics card, pick its family here.\nEvery time ComfyUI starts, Mantis checks that it still has the AMD (ROCm) version of PyTorch, and if an update swapped it for the NVIDIA version, Mantis puts the AMD one back by itself.\nLeave on 'None' for NVIDIA cards.")]
+        [ManualSettingsOptions(Impl = null, Vals = ["none", "gfx110X-all", "gfx120X-all", "gfx103X-all", "gfx1151"], ManualNames = ["None (NVIDIA or other)", "AMD Radeon RX 7000 series (gfx110X)", "AMD Radeon RX 9000 series (gfx120X)", "AMD Radeon RX 6000 series (gfx103X)", "AMD Ryzen AI Max (gfx1151)"])]
+        public string AmdGraphicsCard = "none";
+
         [ConfigComment("Which GPU to use, if multiple are available.\nShould be a single number, like '0'.\nYou can use syntax like '0,1' to provide multiple GPUs to one backend (only applicable if you have custom nodes that can take advantage of this.)")]
         public string GPU_ID = "0";
 
@@ -547,6 +551,17 @@ public class ComfyUISelfStartBackend : ComfyUIAPIAbstractBackend
             if (!libs.Contains("pip"))
             {
                 Logs.Warning($"Python lib folder at '{lib}' appears to not contain pip. Python operations will likely fail. Please make sure your system has a valid python3-pip install.");
+            }
+            string amdCard = (Settings.AmdGraphicsCard ?? "none").Trim();
+            if (amdCard != "none" && amdCard != "" && RequirementPartMatcher.IsOnlyMatches(amdCard))
+            {
+                // AMD cards need the ROCm build of PyTorch. A ComfyUI update can swap in the NVIDIA build, so put the AMD one back if that happened.
+                string torchRaw = getRawVersion("torch");
+                if (torchRaw is null || !torchRaw.Contains("rocm"))
+                {
+                    Logs.Warning($"ComfyUI has PyTorch '{torchRaw ?? "(none)"}', not the AMD (ROCm) version. Mantis is putting the AMD version back for your {amdCard} card. This can take a few minutes.");
+                    await pipCall("Installing AMD (ROCm) PyTorch", $"install torch torchvision torchaudio --index-url https://rocm.nightlies.amd.com/v2/{amdCard}/ --force-reinstall");
+                }
             }
             foreach ((string libFolder, string pipName) in RequiredPythonPackages)
             {

@@ -816,6 +816,9 @@
         "Whole picture": "Hele afbeelding",
         "Current step": "Huidige stap",
         "What the two bars on a picture being made mean": "Wat de twee balken op een afbeelding in de maak betekenen",
-        "Show only models made for one base, like Illustrious or Flux": "Alleen modellen voor één basis tonen, zoals Illustrious of Flux"
+        "Show only models made for one base, like Illustrious or Flux": "Alleen modellen voor één basis tonen, zoals Illustrious of Flux",
+        "Are you sure you want to shut Mantis down?": "Weet je zeker dat je Mantis wilt afsluiten?",
+        "update(s) available for Mantis:": "update(s) beschikbaar voor Mantis:",
+        "Are you sure you want to update and restart Mantis?": "Weet je zeker dat je Mantis wilt bijwerken en herstarten?"
     }
 }

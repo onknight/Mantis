@@ -816,6 +816,9 @@
         "Whole picture": "Tüm resim",
         "Current step": "Geçerli adım",
         "What the two bars on a picture being made mean": "Yapılan bir resimdeki iki çubuğun anlamı",
-        "Show only models made for one base, like Illustrious or Flux": "Yalnızca tek bir taban için yapılmış modelleri göster, örn. Illustrious veya Flux"
+        "Show only models made for one base, like Illustrious or Flux": "Yalnızca tek bir taban için yapılmış modelleri göster, örn. Illustrious veya Flux",
+        "Are you sure you want to shut Mantis down?": "Mantis'i kapatmak istediğinize emin misiniz?",
+        "update(s) available for Mantis:": "Mantis için güncelleme mevcut:",
+        "Are you sure you want to update and restart Mantis?": "Mantis'i güncelleyip yeniden başlatmak istediğinize emin misiniz?"
     }
 }

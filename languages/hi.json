@@ -816,6 +816,9 @@
         "Whole picture": "पूरा चित्र",
         "Current step": "वर्तमान चरण",
         "What the two bars on a picture being made mean": "बन रहे चित्र पर दोनों पट्टियों का मतलब",
-        "Show only models made for one base, like Illustrious or Flux": "केवल एक बेस के लिए बने मॉडल दिखाएँ, जैसे Illustrious या Flux"
+        "Show only models made for one base, like Illustrious or Flux": "केवल एक बेस के लिए बने मॉडल दिखाएँ, जैसे Illustrious या Flux",
+        "Are you sure you want to shut Mantis down?": "क्या आप सच में Mantis बंद करना चाहते हैं?",
+        "update(s) available for Mantis:": "Mantis के लिए अपडेट उपलब्ध:",
+        "Are you sure you want to update and restart Mantis?": "क्या आप सच में Mantis को अपडेट करके फिर से शुरू करना चाहते हैं?"
     }
 }

@@ -816,6 +816,9 @@
         "Whole picture": "Ganzes Bild",
         "Current step": "Aktueller Schritt",
         "What the two bars on a picture being made mean": "Was die zwei Balken auf einem entstehenden Bild bedeuten",
-        "Show only models made for one base, like Illustrious or Flux": "Nur Modelle für eine Basis zeigen, z. B. Illustrious oder Flux"
+        "Show only models made for one base, like Illustrious or Flux": "Nur Modelle für eine Basis zeigen, z. B. Illustrious oder Flux",
+        "Are you sure you want to shut Mantis down?": "Möchtest du Mantis wirklich beenden?",
+        "update(s) available for Mantis:": "Update(s) für Mantis verfügbar:",
+        "Are you sure you want to update and restart Mantis?": "Möchtest du Mantis wirklich aktualisieren und neu starten?"
     }
 }

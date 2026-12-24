@@ -815,6 +815,9 @@
         "Whole picture": "",
         "Current step": "",
         "What the two bars on a picture being made mean": "",
-        "Show only models made for one base, like Illustrious or Flux": ""
+        "Show only models made for one base, like Illustrious or Flux": "",
+        "Are you sure you want to shut Mantis down?": "",
+        "update(s) available for Mantis:": "",
+        "Are you sure you want to update and restart Mantis?": ""
     }
 }

@@ -816,6 +816,9 @@
         "Whole picture": "画像全体",
         "Current step": "現在のステップ",
         "What the two bars on a picture being made mean": "作成中の画像に出る2本のバーの意味",
-        "Show only models made for one base, like Illustrious or Flux": "IllustriousやFluxなど、1つのベース用のモデルだけを表示"
+        "Show only models made for one base, like Illustrious or Flux": "IllustriousやFluxなど、1つのベース用のモデルだけを表示",
+        "Are you sure you want to shut Mantis down?": "Mantisを終了してもよろしいですか？",
+        "update(s) available for Mantis:": "件のMantisの更新があります:",
+        "Are you sure you want to update and restart Mantis?": "Mantisを更新して再起動してもよろしいですか？"
     }
 }

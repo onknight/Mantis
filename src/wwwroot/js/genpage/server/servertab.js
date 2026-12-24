@@ -552,7 +552,7 @@ userAdminManager = new UserAdminManager();
 
 //// TODO: Put these in classes
 
-let shutdownConfirmationText = translatable("Are you sure you want to shut SwarmUI down?");
+let shutdownConfirmationText = translatable("Are you sure you want to shut Mantis down?");
 
 function shutdown_server() {
     if (confirm(shutdownConfirmationText.get())) {
@@ -563,7 +563,7 @@ function shutdown_server() {
 }
 
 let checkingForUpdatesText = translatable("Checking for updates...");
-let updatesAvailableSwarmText = translatable("update(s) available for SwarmUI:");
+let updatesAvailableSwarmText = translatable("update(s) available for Mantis:");
 let updatesAvailableGenericText = translatable("update(s) available for:");
 let extensionsAvailableText = translatable("extension(s) can be updated:");
 let backendsAvailableText = translatable("backend(s) can be updated:");
@@ -658,7 +658,7 @@ function check_for_updates() {
     });
 }
 
-let restartConfirmationText = translatable("Are you sure you want to update and restart SwarmUI?");
+let restartConfirmationText = translatable("Are you sure you want to update and restart Mantis?");
 
 function update_and_restart_server() {
     let noticeArea = getRequiredElementById('update_server_notice_area');

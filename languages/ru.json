@@ -816,6 +816,9 @@
         "Whole picture": "Вся картинка",
         "Current step": "Текущий шаг",
         "What the two bars on a picture being made mean": "Что значат две полоски на создаваемой картинке",
-        "Show only models made for one base, like Illustrious or Flux": "Показывать только модели для одной базы, например Illustrious или Flux"
+        "Show only models made for one base, like Illustrious or Flux": "Показывать только модели для одной базы, например Illustrious или Flux",
+        "Are you sure you want to shut Mantis down?": "Вы уверены, что хотите выключить Mantis?",
+        "update(s) available for Mantis:": "обновлений для Mantis:",
+        "Are you sure you want to update and restart Mantis?": "Вы уверены, что хотите обновить и перезапустить Mantis?"
     }
 }

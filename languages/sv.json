@@ -816,6 +816,9 @@
         "Whole picture": "Hela bilden",
         "Current step": "Aktuellt steg",
         "What the two bars on a picture being made mean": "Vad de två staplarna på en bild som skapas betyder",
-        "Show only models made for one base, like Illustrious or Flux": "Visa bara modeller gjorda för en bas, som Illustrious eller Flux"
+        "Show only models made for one base, like Illustrious or Flux": "Visa bara modeller gjorda för en bas, som Illustrious eller Flux",
+        "Are you sure you want to shut Mantis down?": "Är du säker på att du vill stänga av Mantis?",
+        "update(s) available for Mantis:": "uppdatering(ar) tillgängliga för Mantis:",
+        "Are you sure you want to update and restart Mantis?": "Är du säker på att du vill uppdatera och starta om Mantis?"
     }
 }

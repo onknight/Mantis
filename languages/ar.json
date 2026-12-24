@@ -816,6 +816,9 @@
         "Whole picture": "الصورة كاملة",
         "Current step": "الخطوة الحالية",
         "What the two bars on a picture being made mean": "معنى الشريطين على الصورة قيد الإنشاء",
-        "Show only models made for one base, like Illustrious or Flux": "اعرض فقط النماذج المصنوعة لأساس واحد، مثل Illustrious أو Flux"
+        "Show only models made for one base, like Illustrious or Flux": "اعرض فقط النماذج المصنوعة لأساس واحد، مثل Illustrious أو Flux",
+        "Are you sure you want to shut Mantis down?": "هل أنت متأكد أنك تريد إيقاف Mantis؟",
+        "update(s) available for Mantis:": "تحديث (تحديثات) متاحة لـ Mantis:",
+        "Are you sure you want to update and restart Mantis?": "هل أنت متأكد أنك تريد تحديث Mantis وإعادة تشغيله؟"
     }
 }

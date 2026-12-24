@@ -1630,7 +1630,21 @@ function mantisUpdateProgressPercents() {
         // ComfyUI's overall progress can jump back a little between stages, so only ever count up.
         let best = Math.max(percent, parseFloat(label.dataset.best || '0'));
         label.dataset.best = `${best}`;
-        let text = `${Math.min(100, Math.round(best))}%`;
+        // In the last stretch (decoding and finishing), the green bar takes over the number and counts it up to 100.
+        let stageNow = inner.dataset.stage || '';
+        let finalStretch = stageNow.startsWith('Decoding') || stageNow.startsWith('Finishing');
+        let shown = best;
+        if (finalStretch) {
+            if (!label.dataset.finalStart) {
+                label.dataset.finalStart = `${best}`;
+            }
+            let start = parseFloat(label.dataset.finalStart);
+            let current = inner.querySelector('.image-preview-progress-current');
+            let currentPercent = current ? (parseFloat(current.style.width) || 0) : 0;
+            shown = Math.max(start + (100 - start) * currentPercent / 100, parseFloat(label.dataset.shownBest || '0'));
+            label.dataset.shownBest = `${shown}`;
+        }
+        let text = `${Math.min(100, Math.round(shown))}%`;
         if (label.innerText != text) {
             label.innerText = text;
         }
@@ -1647,8 +1661,9 @@ function mantisUpdateProgressPercents() {
                 stageLabel.innerText = stageText;
             }
         }
-        // The number is the whole-picture progress, so it takes that bar's colour (whatever the theme makes it).
-        let barColor = getComputedStyle(overall).backgroundColor;
+        // The number takes the colour of the bar that's driving it: blue while drawing, green in the last stretch (whatever the theme makes them).
+        let currentBar = inner.querySelector('.image-preview-progress-current');
+        let barColor = getComputedStyle(finalStretch && currentBar ? currentBar : overall).backgroundColor;
         if (barColor && barColor != 'rgba(0, 0, 0, 0)' && label.dataset.color != barColor) {
             label.dataset.color = barColor;
             label.style.color = barColor;

@@ -125,6 +125,7 @@ public class Program
             if (File.Exists("src/bin/mantis_restarting"))
             {
                 File.Delete("src/bin/mantis_restarting");
+                MantisCameFromRestart = true;
                 if (!Console.IsOutputRedirected)
                 {
                     Console.Clear();
@@ -377,6 +378,12 @@ public class Program
                 return;
             }
             Thread.Sleep(500);
+            if (MantisCameFromRestart && LaunchMode.Trim().ToLowerFast() != "install")
+            {
+                // Mantis: the browser tab from before the restart is still open, so don't open another one. Just refresh that tab.
+                Logs.Init("Restarted, so not opening a new browser tab. Refresh the Mantis tab you already have.");
+                return;
+            }
             try
             {
                 switch (LaunchMode.Trim().ToLowerFast())
@@ -589,6 +596,9 @@ public class Program
             }
         }
     }
+
+    /// <summary>Mantis: true when this start follows a restart (Restart Server or Update and Restart), so a new browser tab isn't opened.</summary>
+    public static bool MantisCameFromRestart = false;
 
     private volatile static bool HasShutdown = false;
 

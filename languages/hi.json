@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "केवल एक बेस के लिए बने मॉडल दिखाएँ, जैसे Illustrious या Flux",
         "Are you sure you want to shut Mantis down?": "क्या आप सच में Mantis बंद करना चाहते हैं?",
         "update(s) available for Mantis:": "Mantis के लिए अपडेट उपलब्ध:",
-        "Are you sure you want to update and restart Mantis?": "क्या आप सच में Mantis को अपडेट करके फिर से शुरू करना चाहते हैं?"
+        "Are you sure you want to update and restart Mantis?": "क्या आप सच में Mantis को अपडेट करके फिर से शुरू करना चाहते हैं?",
+        "Drawing": "चित्र बन रहा है",
+        "Redrawing the face": "चेहरा फिर से बन रहा है",
+        "Finding the face": "चेहरा खोज रहा है",
+        "Decoding": "डिकोड हो रहा है",
+        "Reading the starting picture": "शुरुआती चित्र पढ़ रहा है",
+        "Loading LoRA": "LoRA लोड हो रहा है",
+        "Loading model": "मॉडल लोड हो रहा है",
+        "Reading the prompt": "प्रॉम्प्ट पढ़ रहा है",
+        "Upscaling": "बड़ा कर रहा है",
+        "Finishing": "पूरा कर रहा है",
+        "Working": "काम चल रहा है"
     }
 }

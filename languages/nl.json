@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "Alleen modellen voor één basis tonen, zoals Illustrious of Flux",
         "Are you sure you want to shut Mantis down?": "Weet je zeker dat je Mantis wilt afsluiten?",
         "update(s) available for Mantis:": "update(s) beschikbaar voor Mantis:",
-        "Are you sure you want to update and restart Mantis?": "Weet je zeker dat je Mantis wilt bijwerken en herstarten?"
+        "Are you sure you want to update and restart Mantis?": "Weet je zeker dat je Mantis wilt bijwerken en herstarten?",
+        "Drawing": "Tekenen",
+        "Redrawing the face": "Gezicht opnieuw tekenen",
+        "Finding the face": "Gezicht zoeken",
+        "Decoding": "Decoderen",
+        "Reading the starting picture": "Startafbeelding lezen",
+        "Loading LoRA": "LoRA laden",
+        "Loading model": "Model laden",
+        "Reading the prompt": "Prompt lezen",
+        "Upscaling": "Opschalen",
+        "Finishing": "Afronden",
+        "Working": "Bezig"
     }
 }

@@ -818,6 +818,17 @@
         "Show only models made for one base, like Illustrious or Flux": "",
         "Are you sure you want to shut Mantis down?": "",
         "update(s) available for Mantis:": "",
-        "Are you sure you want to update and restart Mantis?": ""
+        "Are you sure you want to update and restart Mantis?": "",
+        "Drawing": "",
+        "Redrawing the face": "",
+        "Finding the face": "",
+        "Decoding": "",
+        "Reading the starting picture": "",
+        "Loading LoRA": "",
+        "Loading model": "",
+        "Reading the prompt": "",
+        "Upscaling": "",
+        "Finishing": "",
+        "Working": ""
     }
 }

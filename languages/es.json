@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "Mostrar solo modelos hechos para una base, como Illustrious o Flux",
         "Are you sure you want to shut Mantis down?": "¿Seguro que quieres apagar Mantis?",
         "update(s) available for Mantis:": "actualización(es) disponible(s) para Mantis:",
-        "Are you sure you want to update and restart Mantis?": "¿Seguro que quieres actualizar y reiniciar Mantis?"
+        "Are you sure you want to update and restart Mantis?": "¿Seguro que quieres actualizar y reiniciar Mantis?",
+        "Drawing": "Dibujando",
+        "Redrawing the face": "Redibujando la cara",
+        "Finding the face": "Buscando la cara",
+        "Decoding": "Decodificando",
+        "Reading the starting picture": "Leyendo la imagen inicial",
+        "Loading LoRA": "Cargando LoRA",
+        "Loading model": "Cargando modelo",
+        "Reading the prompt": "Leyendo el prompt",
+        "Upscaling": "Escalando",
+        "Finishing": "Terminando",
+        "Working": "Trabajando"
     }
 }

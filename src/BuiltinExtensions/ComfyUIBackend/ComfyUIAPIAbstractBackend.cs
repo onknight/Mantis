@@ -304,6 +304,53 @@ public abstract class ComfyUIAPIAbstractBackend : AbstractT2IBackend
         }
         int nodesDone = 0;
         float curPercent = 0;
+        // Mantis: work out a plain-English name for what ComfyUI is doing right now, to show on the picture being made.
+        string stageNode = "";
+        int stepValue = 0, stepMax = 0;
+        bool sawSegment = false;
+        string stageName()
+        {
+            string classType = "";
+            if (!string.IsNullOrEmpty(stageNode) && workflowJson.TryGetValue(stageNode, out JToken nodeTok) && nodeTok is JObject nodeObj)
+            {
+                classType = $"{nodeObj["class_type"]}";
+            }
+            if (classType.Contains("Yolo") || classType.Contains("ClipSeg") || classType.Contains("Segment"))
+            {
+                sawSegment = true;
+                return "Finding the face";
+            }
+            if (classType.Contains("Sampler") || classType.Contains("SamplerCustom"))
+            {
+                string what = sawSegment ? "Redrawing the face" : "Drawing";
+                return stepMax > 1 && stepMax < 10000 ? $"{what} (step {stepValue} of {stepMax})" : what;
+            }
+            if (classType.StartsWith("VAEDecode") || classType.Contains("VAEDecode"))
+            {
+                return "Decoding";
+            }
+            if (classType.StartsWith("VAEEncode") || classType.Contains("VAEEncode"))
+            {
+                return "Reading the starting picture";
+            }
+            if (classType.Contains("Loader") || classType.Contains("LoadCheckpoint"))
+            {
+                return classType.Contains("Lora") ? "Loading LoRA" : "Loading model";
+            }
+            if (classType.Contains("TextEncode") || classType.Contains("CLIP"))
+            {
+                return "Reading the prompt";
+            }
+            if (classType.Contains("Upscale"))
+            {
+                return "Upscaling";
+            }
+            if (classType.Contains("Save") || classType.Contains("Preview") || classType.Contains("Output"))
+            {
+                return "Finishing";
+            }
+            return "Working";
+        }
         void yieldProgressUpdate()
         {
             Logs.Verbose($"Progress [{batchId}]: {nodesDone}/{expectedNodes}, curPercent={curPercent * 100:00.0}");
@@ -314,6 +361,14 @@ public abstract class ComfyUIAPIAbstractBackend : AbstractT2IBackend
                 ["overall_percent"] = (nodesDone + curPercent) / (float)(expectedNodes + 1),
                 ["current_percent"] = curPercent
             };
+            try
+            {
+                toSend["stage"] = stageName();
+            }
+            catch (Exception ex)
+            {
+                Logs.Verbose($"Mantis stage name failed: {ex.Message}");
+            }
             if (previewMetadata is not null)
             {
                 toSend["metadata"] = previewMetadata;
@@ -424,6 +479,9 @@ public abstract class ComfyUIAPIAbstractBackend : AbstractT2IBackend
                                     goto endloop;
                                 }
                                 currentNode = nodeId;
+                                stageNode = nodeId;
+                                stepValue = 0;
+                                stepMax = 0;
                                 goto case "execution_cached";
                             case "execution_cached":
                                 if (json.Value<JObject>("data").TryGetValue("nodes", out JToken nodes) && nodes is JArray nodeArr)
@@ -441,6 +499,8 @@ public abstract class ComfyUIAPIAbstractBackend : AbstractT2IBackend
                             case "progress":
                                 int max = json["data"].Value<int>("max");
                                 curPercent = json["data"].Value<float>("value") / max;
+                                stepValue = json["data"].Value<int>("value");
+                                stepMax = max;
                                 isReceivingOutputs = max == 12345 || max == 12346 || max == 12347;
                                 isExpectingVideo = max == 12346;
                                 isExpectingText = max == 12347;

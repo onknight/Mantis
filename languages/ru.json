@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "Показывать только модели для одной базы, например Illustrious или Flux",
         "Are you sure you want to shut Mantis down?": "Вы уверены, что хотите выключить Mantis?",
         "update(s) available for Mantis:": "обновлений для Mantis:",
-        "Are you sure you want to update and restart Mantis?": "Вы уверены, что хотите обновить и перезапустить Mantis?"
+        "Are you sure you want to update and restart Mantis?": "Вы уверены, что хотите обновить и перезапустить Mantis?",
+        "Drawing": "Рисование",
+        "Redrawing the face": "Перерисовка лица",
+        "Finding the face": "Поиск лица",
+        "Decoding": "Декодирование",
+        "Reading the starting picture": "Чтение исходной картинки",
+        "Loading LoRA": "Загрузка LoRA",
+        "Loading model": "Загрузка модели",
+        "Reading the prompt": "Чтение запроса",
+        "Upscaling": "Увеличение",
+        "Finishing": "Завершение",
+        "Working": "Работа"
     }
 }

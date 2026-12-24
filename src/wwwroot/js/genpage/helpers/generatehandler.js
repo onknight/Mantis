@@ -256,6 +256,13 @@ class GenerateHandler {
                     imgHolder.current_percent = data.gen_progress.current_percent;
                     overall.style.width = `${imgHolder.overall_percent * 100}%`;
                     div.querySelector('.image-preview-progress-current').style.width = `${imgHolder.current_percent * 100}%`;
+                    if (data.gen_progress.stage) {
+                        // Mantis: what ComfyUI is doing right now (Drawing, Decoding...), shown on the picture.
+                        let inner = div.querySelector('.image-preview-progress-inner');
+                        if (inner) {
+                            inner.dataset.stage = data.gen_progress.stage;
+                        }
+                    }
                     if (data.gen_progress.preview && autoLoadPreviewsElem.checked && imgHolder.image == null) {
                         this.setCurrentImage(data.gen_progress.preview, imgHolder.metadata, thisBatchId, true);
                     }

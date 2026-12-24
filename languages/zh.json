@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "只显示为某一底模制作的模型，例如 Illustrious 或 Flux",
         "Are you sure you want to shut Mantis down?": "确定要关闭 Mantis 吗？",
         "update(s) available for Mantis:": "个 Mantis 更新可用：",
-        "Are you sure you want to update and restart Mantis?": "确定要更新并重启 Mantis 吗？"
+        "Are you sure you want to update and restart Mantis?": "确定要更新并重启 Mantis 吗？",
+        "Drawing": "绘制中",
+        "Redrawing the face": "重绘面部",
+        "Finding the face": "查找面部",
+        "Decoding": "解码中",
+        "Reading the starting picture": "读取起始图片",
+        "Loading LoRA": "加载 LoRA",
+        "Loading model": "加载模型",
+        "Reading the prompt": "读取提示词",
+        "Upscaling": "放大中",
+        "Finishing": "收尾中",
+        "Working": "处理中"
     }
 }

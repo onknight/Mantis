@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "IllustriousやFluxなど、1つのベース用のモデルだけを表示",
         "Are you sure you want to shut Mantis down?": "Mantisを終了してもよろしいですか？",
         "update(s) available for Mantis:": "件のMantisの更新があります:",
-        "Are you sure you want to update and restart Mantis?": "Mantisを更新して再起動してもよろしいですか？"
+        "Are you sure you want to update and restart Mantis?": "Mantisを更新して再起動してもよろしいですか？",
+        "Drawing": "描画中",
+        "Redrawing the face": "顔を描き直し中",
+        "Finding the face": "顔を検出中",
+        "Decoding": "デコード中",
+        "Reading the starting picture": "開始画像を読み込み中",
+        "Loading LoRA": "LoRAを読み込み中",
+        "Loading model": "モデルを読み込み中",
+        "Reading the prompt": "プロンプトを読み込み中",
+        "Upscaling": "拡大中",
+        "Finishing": "仕上げ中",
+        "Working": "処理中"
     }
 }

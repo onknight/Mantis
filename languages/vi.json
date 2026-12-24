@@ -819,6 +819,17 @@
         "Show only models made for one base, like Illustrious or Flux": "Chỉ hiện mô hình làm cho một nền, như Illustrious hoặc Flux",
         "Are you sure you want to shut Mantis down?": "Bạn có chắc muốn tắt Mantis?",
         "update(s) available for Mantis:": "bản cập nhật có sẵn cho Mantis:",
-        "Are you sure you want to update and restart Mantis?": "Bạn có chắc muốn cập nhật và khởi động lại Mantis?"
+        "Are you sure you want to update and restart Mantis?": "Bạn có chắc muốn cập nhật và khởi động lại Mantis?",
+        "Drawing": "Đang vẽ",
+        "Redrawing the face": "Đang vẽ lại khuôn mặt",
+        "Finding the face": "Đang tìm khuôn mặt",
+        "Decoding": "Đang giải mã",
+        "Reading the starting picture": "Đang đọc ảnh bắt đầu",
+        "Loading LoRA": "Đang tải LoRA",
+        "Loading model": "Đang tải mô hình",
+        "Reading the prompt": "Đang đọc prompt",
+        "Upscaling": "Đang phóng to",
+        "Finishing": "Đang hoàn tất",
+        "Working": "Đang xử lý"
     }
 }

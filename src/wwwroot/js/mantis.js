@@ -1605,6 +1605,15 @@ function mantisHookGpuCrashErrors() {
 
 // ---------------- Percentage on pictures being made ----------------
 
+/** Translates a stage name from the server (like "Drawing (step 12 of 30)"), keeping the step numbers. */
+function mantisTranslateStage(stage) {
+    let match = /^(.*) \(step (\d+) of (\d+)\)$/.exec(stage);
+    if (match) {
+        return `${mantisT(match[1])} (${match[2]}/${match[3]})`;
+    }
+    return mantisT(stage);
+}
+
 /** Shows a percentage over each picture that's still being made, from its progress bar. */
 function mantisUpdateProgressPercents() {
     for (let inner of document.querySelectorAll('.image-preview-progress-inner')) {
@@ -1624,6 +1633,19 @@ function mantisUpdateProgressPercents() {
         let text = `${Math.min(100, Math.round(best))}%`;
         if (label.innerText != text) {
             label.innerText = text;
+        }
+        // What it's doing right now (Drawing, Decoding...), under the percentage.
+        let stage = inner.dataset.stage || '';
+        let stageLabel = inner.querySelector('.mantis-progress-stage');
+        if (stage && !stageLabel) {
+            stageLabel = createDiv(null, 'mantis-progress-stage');
+            inner.appendChild(stageLabel);
+        }
+        if (stageLabel) {
+            let stageText = mantisTranslateStage(stage);
+            if (stageLabel.innerText != stageText) {
+                stageLabel.innerText = stageText;
+            }
         }
         // The number is the whole-picture progress, so it takes that bar's colour (whatever the theme makes it).
         let barColor = getComputedStyle(overall).backgroundColor;

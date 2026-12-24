@@ -731,3 +731,17 @@
 .mantis-base-hidden {
     display: none !important;
 }
+
+/* What the picture being made is doing right now (Drawing, Decoding...), under the percentage */
+.mantis-progress-stage {
+    position: absolute;
+    left: 6px;
+    top: calc(10rem - 42px);
+    z-index: 2;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(11, 17, 22, 0.85);
+    color: #E6F1F5;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}

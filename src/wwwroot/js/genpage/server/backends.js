@@ -294,6 +294,7 @@ function backendLoopUpdate() {
 
 function restart_backend(id) {
     if (confirm(`Are you sure you want to restart backend ${id}?`)) {
+        serverLogs.clearView(); // Mantis: start the Logs window fresh on a restart
         genericRequest('RestartBackends', {backend: `${id}`}, data => {
             loadBackendsList();
         });
@@ -302,6 +303,7 @@ function restart_backend(id) {
 
 function restart_all_backends() {
     if (confirm('Are you sure you want to restart all backends?')) {
+        serverLogs.clearView(); // Mantis: start the Logs window fresh on a restart
         genericRequest('RestartBackends', {}, data => {
             loadBackendsList();
         });

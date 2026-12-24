@@ -26,6 +26,15 @@ class ServerLogsHelper {
         this.logLoopRate = 500;
     }
 
+    /** Empties the Logs window so it starts fresh (used when a backend restarts). Messages from now on still show up. The server keeps its own full log. */
+    clearView() {
+        for (let storedData of Object.values(this.logMessagesByType)) {
+            storedData.raw = {};
+        }
+        this.actualLogContainer.innerHTML = '';
+        this.lastBounce = 0;
+    }
+
     doPastebinModal() {
         $('#do_log_pastebin_modal').modal('show');
         this.pastebinSubmitButton.disabled = false;

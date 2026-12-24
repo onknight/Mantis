@@ -812,7 +812,8 @@ public static class AdminAPI
         {
             tasks.Add(Utilities.RunCheckedTask(async () =>
             {
-                await DoGitUpdate(Environment.CurrentDirectory, aggressive, didWork, didFail);
+                // Never aggressive for Mantis itself: that would wipe local changes, like a custom launch-windows.bat.
+                await DoGitUpdate(Environment.CurrentDirectory, false, didWork, didFail);
             }, "update core"));
         }
         if (raw.TryGetValue("extensionsToUpdate", out JToken extToken) && extToken is JArray updateExtensions)

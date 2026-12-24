@@ -684,7 +684,8 @@ function update_and_restart_server() {
     noticeArea.style.display = 'block';
     if (confirm(restartConfirmationText.get())) {
         noticeArea.innerText = checkingForUpdatesText.get();
-        let aggressive = getRequiredElementById('server_update_aggressive').checked;
+        // Mantis has no Aggressive Update: it would wipe your own local changes (like a custom launch file).
+        let aggressive = false;
         let force = getRequiredElementById('server_update_force_restart').checked;
         genericRequest('UpdateAndRestart', { 'doUpdateServer': doUpdateServer, 'extensionsToUpdate': extensionsToUpdate, 'backendsToUpdate': backendsToUpdate, 'aggressive': aggressive, 'force': force }, data => {
             noticeArea.innerText = data.result;

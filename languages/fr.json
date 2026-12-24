@@ -831,6 +831,8 @@
         "Upscaling": "Agrandissement",
         "Finishing": "Finition",
         "Working": "En cours",
-        "Saved to Finished and downloaded as": "Enregistré dans Terminés et téléchargé sous"
+        "Saves a copy of this picture wherever you pick": "Enregistre une copie de cette image où vous voulez",
+        "Pick where to save it in the window that opens...": "Choisissez où l'enregistrer dans la fenêtre qui s'ouvre...",
+        "Saved a copy to": "Copie enregistrée dans"
     }
 }

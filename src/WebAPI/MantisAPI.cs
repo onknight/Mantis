@@ -45,6 +45,7 @@ public static class MantisAPI
         API.RegisterAPICall(MantisGetPrintProgram, false, Permissions.AdminDebug);
         API.RegisterAPICall(MantisSetPrintProgram, true, Permissions.AdminDebug);
         API.RegisterAPICall(MantisPrintWithProgram, true, Permissions.AdminDebug);
+        API.RegisterAPICall(MantisSaveCopyAs, true, Permissions.AdminDebug);
         API.RegisterAPICall(MantisGetRamGuard, false, Permissions.ControlMemClean);
         API.RegisterAPICall(MantisSetRamGuard, true, Permissions.ControlMemClean);
         LoadRamGuard();
@@ -433,6 +434,97 @@ public static class MantisAPI
         {
             return new JObject() { ["error"] = $"Could not reach Ollama at {address}. Is it running? ({ex.Message})" };
         }
+    }
+
+    /// <summary>Where the last folder picked in the Download window is remembered, so it opens there next time.</summary>
+    public static string LastSaveFolderFilePath => $"{Program.DataDir}/MantisLastSaveFolder.txt";
+
+    [API.APIDescription("(Mantis) Opens a Windows 'Save As' window on this computer so you can pick a folder and name, then saves a copy of the picture there.", "\"file\": \"D:/Art/name.png\"")]
+    public static async Task<JObject> MantisSaveCopyAs(Session session,
+        [API.APIParameter("Path of the picture inside your output folder, eg `finished/2026-12-21/Wildfire.png`.")] string path)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return new JObject() { ["error"] = "The pick-a-folder window only works on Windows." };
+        }
+        if (string.IsNullOrWhiteSpace(path) || path.Contains(".."))
+        {
+            return new JObject() { ["error"] = "Invalid picture path." };
+        }
+        string root = Path.GetFullPath(Utilities.CombinePathWithAbsolute(Environment.CurrentDirectory, session.User.OutputDirectory));
+        string file = Path.GetFullPath(UserImageHistoryHelper.GetRealPathFor(session.User, $"{root}/{path}", root));
+        if (!File.Exists(file))
+        {
+            return new JObject() { ["error"] = "Could not find that picture on disk." };
+        }
+        string startFolder = "";
+        try
+        {
+            startFolder = File.Exists(LastSaveFolderFilePath) ? File.ReadAllText(LastSaveFolderFilePath).Trim() : "";
+        }
+        catch (Exception)
+        {
+            // Just start in the default place.
+        }
+        if (startFolder == "" || !Directory.Exists(startFolder))
+        {
+            startFolder = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+        }
+        // The values go in through environment variables, so nothing in a file name can change what the script does.
+        string script = "Add-Type -AssemblyName System.Windows.Forms; "
+            + "$owner = New-Object System.Windows.Forms.Form; $owner.TopMost = $true; $owner.ShowInTaskbar = $false; "
+            + "$d = New-Object System.Windows.Forms.SaveFileDialog; "
+            + "$d.Title = 'Mantis - Save a copy'; "
+            + "$d.Filter = 'PNG picture (*.png)|*.png|All files (*.*)|*.*'; "
+            + "$d.FileName = $env:MANTIS_SAVE_NAME; $d.InitialDirectory = $env:MANTIS_SAVE_DIR; $d.OverwritePrompt = $true; "
+            + "if ($d.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::Out.Write($d.FileName) }";
+        string encoded = Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(script));
+        ProcessStartInfo start = new("powershell.exe") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
+        start.ArgumentList.Add("-NoProfile");
+        start.ArgumentList.Add("-STA");
+        start.ArgumentList.Add("-NonInteractive");
+        start.ArgumentList.Add("-EncodedCommand");
+        start.ArgumentList.Add(encoded);
+        start.Environment["MANTIS_SAVE_NAME"] = Path.GetFileName(file);
+        start.Environment["MANTIS_SAVE_DIR"] = startFolder;
+        string chosen;
+        try
+        {
+            using Process p = Process.Start(start);
+            Task<string> outRead = p.StandardOutput.ReadToEndAsync();
+            Task<string> errRead = p.StandardError.ReadToEndAsync();
+            using CancellationTokenSource timeout = new(TimeSpan.FromMinutes(15));
+            await p.WaitForExitAsync(timeout.Token);
+            chosen = (await outRead).Trim();
+            string err = (await errRead).Trim();
+            if (err != "")
+            {
+                Logs.Debug($"Mantis Save As window said: {err}");
+            }
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not open the Save As window: {ex.Message}" };
+        }
+        if (chosen == "")
+        {
+            return new JObject() { ["cancelled"] = true };
+        }
+        try
+        {
+            File.Copy(file, chosen, true);
+            string folder = Path.GetDirectoryName(chosen);
+            if (!string.IsNullOrEmpty(folder))
+            {
+                File.WriteAllText(LastSaveFolderFilePath, folder);
+            }
+        }
+        catch (Exception ex)
+        {
+            return new JObject() { ["error"] = $"Could not save the copy: {ex.Message}" };
+        }
+        Logs.Info($"Mantis saved a copy of '{path}' to '{chosen}'.");
+        return new JObject() { ["file"] = chosen };
     }
 
     /// <summary>Where the chosen printing program's path is saved.</summary>

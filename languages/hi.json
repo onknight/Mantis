@@ -831,6 +831,8 @@
         "Upscaling": "बड़ा कर रहा है",
         "Finishing": "पूरा कर रहा है",
         "Working": "काम चल रहा है",
-        "Saved to Finished and downloaded as": "पूर्ण में सहेजा और डाउनलोड किया गया, नाम"
+        "Saves a copy of this picture wherever you pick": "इस चित्र की कॉपी जहाँ चाहें वहाँ सहेजें",
+        "Pick where to save it in the window that opens...": "खुलने वाली विंडो में सहेजने की जगह चुनें...",
+        "Saved a copy to": "कॉपी यहाँ सहेजी गई:"
     }
 }

@@ -786,21 +786,9 @@ function mantisSaveToFinished() {
         'Override Outpath Format': `${mantisFinishedFolder}/${day}/${fileName}`
     }, res => {
         done();
-        // Also download a copy under the same name, so it lands in your Downloads folder ready for Paint Shop, printing or sharing.
-        try {
-            let link = document.createElement('a');
-            link.href = dataUrl;
-            link.download = `${fileName}.png`;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-        }
-        catch (e) {
-            console.log('Mantis download copy: ' + e);
-        }
         if (button) {
             let rect = button.getBoundingClientRect();
-            doNoticePopover(mantisT('Saved to Finished and downloaded as') + ` "${fileName}"`, 'notice-pop-green', rect.left, rect.bottom + 10);
+            doNoticePopover(`Saved to Finished as "${fileName}"`, 'notice-pop-green', rect.left, rect.bottom + 10);
         }
         mantisRefreshFinished();
     }, 0, (e) => {
@@ -2459,7 +2447,32 @@ function mantisPrint(src) {
     });
 }
 
+/** Download button: opens a Windows Save As window so you pick the folder (and name), then saves a copy there. */
+function mantisDownloadCopy(src) {
+    let outPath = mantisOutputPathFor(src);
+    if (!outPath) {
+        // Not a saved picture (eg still a preview), so let Firefox download it.
+        let link = document.createElement('a');
+        link.href = src;
+        link.download = '';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return;
+    }
+    doNoticePopover(mantisT('Pick where to save it in the window that opens...'), 'notice-pop-green');
+    genericRequest('MantisSaveCopyAs', { 'path': outPath }, data => {
+        if (data.cancelled) {
+            return;
+        }
+        doNoticePopover(mantisT('Saved a copy to') + ` ${data.file}`, 'notice-pop-green');
+    }, 0, (e) => {
+        showError(`${e}`);
+    });
+}
+
 registerMediaButton('Print', (src) => mantisPrint(src), 'Prints this picture, fitted to the page', ['image'], true, true);
+registerMediaButton('Download', (src) => mantisDownloadCopy(src), 'Saves a copy of this picture wherever you pick', ['image'], true, true);
 registerMediaButton('Send to Edit', (src) => mantisSendToEdit(src), 'Opens this picture in the Mantis Edit tab', ['image'], true, true);
 
 // ---------------- Legend for the progress bars ----------------

@@ -831,6 +831,8 @@
         "Upscaling": "拡大中",
         "Finishing": "仕上げ中",
         "Working": "処理中",
-        "Saved to Finished and downloaded as": "「完成」に保存してダウンロードしました。名前:"
+        "Saves a copy of this picture wherever you pick": "この画像のコピーを好きな場所に保存",
+        "Pick where to save it in the window that opens...": "開いたウィンドウで保存先を選んでください...",
+        "Saved a copy to": "コピーの保存先:"
     }
 }

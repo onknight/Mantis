@@ -831,6 +831,8 @@
         "Upscaling": "Opschalen",
         "Finishing": "Afronden",
         "Working": "Bezig",
-        "Saved to Finished and downloaded as": "Opgeslagen in Klaar en gedownload als"
+        "Saves a copy of this picture wherever you pick": "Slaat een kopie van deze afbeelding op waar jij wilt",
+        "Pick where to save it in the window that opens...": "Kies in het venster dat opent waar je hem opslaat...",
+        "Saved a copy to": "Kopie opgeslagen in"
     }
 }

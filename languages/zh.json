@@ -831,6 +831,8 @@
         "Upscaling": "放大中",
         "Finishing": "收尾中",
         "Working": "处理中",
-        "Saved to Finished and downloaded as": "已保存到“完成”并下载为"
+        "Saves a copy of this picture wherever you pick": "把这张图片的副本保存到你选择的位置",
+        "Pick where to save it in the window that opens...": "请在打开的窗口中选择保存位置...",
+        "Saved a copy to": "副本已保存到"
     }
 }

@@ -831,6 +831,8 @@
         "Upscaling": "Büyütülüyor",
         "Finishing": "Bitiriliyor",
         "Working": "Çalışıyor",
-        "Saved to Finished and downloaded as": "Bitenler'e kaydedildi ve indirildi, adı"
+        "Saves a copy of this picture wherever you pick": "Bu resmin bir kopyasını istediğiniz yere kaydeder",
+        "Pick where to save it in the window that opens...": "Açılan pencerede nereye kaydedileceğini seçin...",
+        "Saved a copy to": "Kopya şuraya kaydedildi:"
     }
 }

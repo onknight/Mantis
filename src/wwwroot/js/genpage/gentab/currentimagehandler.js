@@ -1508,6 +1508,19 @@ function appendImage(container, imageSrc, batchId, textPreview, metadata = '', t
     img.addEventListener(isVideo ? 'loadeddata' : 'load', () => {
         if (batchId != "folder") {
             let ratio = (img.naturalWidth || img.videoWidth) / (img.naturalHeight || img.videoHeight);
+            if (div.dataset.is_placeholder) {
+                // Mantis: size the waiting card like the picture that's coming (from its width and height), not like the model's icon, so it doesn't jump.
+                try {
+                    let params = JSON.parse(metadata || '{}').sui_image_params || {};
+                    let w = parseFloat(params.width), h = parseFloat(params.height);
+                    if (w > 0 && h > 0) {
+                        ratio = w / h;
+                    }
+                }
+                catch (e) {
+                    // Keep the icon's shape.
+                }
+            }
             div.style.width = `calc(${roundToStr(ratio * 10, 2)}rem + 2px)`;
         }
     });

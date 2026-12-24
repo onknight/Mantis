@@ -830,6 +830,7 @@
         "Reading the prompt": "Đang đọc prompt",
         "Upscaling": "Đang phóng to",
         "Finishing": "Đang hoàn tất",
-        "Working": "Đang xử lý"
+        "Working": "Đang xử lý",
+        "Saved to Finished and downloaded as": "Đã lưu vào Hoàn thành và tải về với tên"
     }
 }

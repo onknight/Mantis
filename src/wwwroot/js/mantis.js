@@ -786,9 +786,21 @@ function mantisSaveToFinished() {
         'Override Outpath Format': `${mantisFinishedFolder}/${day}/${fileName}`
     }, res => {
         done();
+        // Also download a copy under the same name, so it lands in your Downloads folder ready for Paint Shop, printing or sharing.
+        try {
+            let link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `${fileName}.png`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+        catch (e) {
+            console.log('Mantis download copy: ' + e);
+        }
         if (button) {
             let rect = button.getBoundingClientRect();
-            doNoticePopover(`Saved to Finished as "${fileName}"`, 'notice-pop-green', rect.left, rect.bottom + 10);
+            doNoticePopover(mantisT('Saved to Finished and downloaded as') + ` "${fileName}"`, 'notice-pop-green', rect.left, rect.bottom + 10);
         }
         mantisRefreshFinished();
     }, 0, (e) => {

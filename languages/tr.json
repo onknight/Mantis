@@ -830,6 +830,7 @@
         "Reading the prompt": "İstem okunuyor",
         "Upscaling": "Büyütülüyor",
         "Finishing": "Bitiriliyor",
-        "Working": "Çalışıyor"
+        "Working": "Çalışıyor",
+        "Saved to Finished and downloaded as": "Bitenler'e kaydedildi ve indirildi, adı"
     }
 }

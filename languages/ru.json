@@ -830,6 +830,7 @@
         "Reading the prompt": "Чтение запроса",
         "Upscaling": "Увеличение",
         "Finishing": "Завершение",
-        "Working": "Работа"
+        "Working": "Работа",
+        "Saved to Finished and downloaded as": "Сохранено в «Готовые» и скачано как"
     }
 }

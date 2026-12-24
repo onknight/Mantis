@@ -830,6 +830,7 @@
         "Reading the prompt": "Prompt lesen",
         "Upscaling": "Hochskalieren",
         "Finishing": "Abschließen",
-        "Working": "Arbeitet"
+        "Working": "Arbeitet",
+        "Saved to Finished and downloaded as": "Unter Fertig gespeichert und heruntergeladen als"
     }
 }

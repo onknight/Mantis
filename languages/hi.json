@@ -830,6 +830,7 @@
         "Reading the prompt": "प्रॉम्प्ट पढ़ रहा है",
         "Upscaling": "बड़ा कर रहा है",
         "Finishing": "पूरा कर रहा है",
-        "Working": "काम चल रहा है"
+        "Working": "काम चल रहा है",
+        "Saved to Finished and downloaded as": "पूर्ण में सहेजा और डाउनलोड किया गया, नाम"
     }
 }

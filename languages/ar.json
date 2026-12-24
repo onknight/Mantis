@@ -830,6 +830,7 @@
         "Reading the prompt": "قراءة الوصف",
         "Upscaling": "تكبير",
         "Finishing": "إنهاء",
-        "Working": "جارٍ العمل"
+        "Working": "جارٍ العمل",
+        "Saved to Finished and downloaded as": "تم الحفظ في المكتملة وتنزيله باسم"
     }
 }

@@ -830,6 +830,7 @@
         "Reading the prompt": "プロンプトを読み込み中",
         "Upscaling": "拡大中",
         "Finishing": "仕上げ中",
-        "Working": "処理中"
+        "Working": "処理中",
+        "Saved to Finished and downloaded as": "「完成」に保存してダウンロードしました。名前:"
     }
 }

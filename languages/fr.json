@@ -830,6 +830,7 @@
         "Reading the prompt": "Lecture du prompt",
         "Upscaling": "Agrandissement",
         "Finishing": "Finition",
-        "Working": "En cours"
+        "Working": "En cours",
+        "Saved to Finished and downloaded as": "Enregistré dans Terminés et téléchargé sous"
     }
 }

@@ -830,6 +830,7 @@
         "Reading the prompt": "读取提示词",
         "Upscaling": "放大中",
         "Finishing": "收尾中",
-        "Working": "处理中"
+        "Working": "处理中",
+        "Saved to Finished and downloaded as": "已保存到“完成”并下载为"
     }
 }

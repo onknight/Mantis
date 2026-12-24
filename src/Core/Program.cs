@@ -639,6 +639,23 @@ public class Program
             Logs.SaveLogsToFileOnce();
         }
         Logs.Info("Process should end now.");
+        if (code == 42)
+        {
+            // Mantis: on a restart (including Update and Restart), wipe the command window so the new start begins on a clean screen.
+            // Everything is still in the Logs tab of the new start, and errors from before a crash are in the log file if saving logs is on.
+            try
+            {
+                if (!Console.IsOutputRedirected)
+                {
+                    Console.Clear();
+                    Console.WriteLine("Restarting Mantis...");
+                }
+            }
+            catch (Exception)
+            {
+                // No real console to clear (for example when run as a service). Nothing to do.
+            }
+        }
     }
 
     #region settings

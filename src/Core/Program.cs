@@ -118,6 +118,23 @@ public class Program
         SpecialTools.Internationalize(); // Fix for MS's broken localization
         BsonMapper.Global.EmptyStringToNull = false; // Fix for LiteDB's broken handling of empty strings
         ServicePointManager.DefaultConnectionLimit = 1000; // MS default limit is really low here
+        // Mantis: if this start follows a restart (Restart Server, or Update and Restart), wipe the command window first.
+        // A crash leaves no note, so crash errors stay on screen.
+        try
+        {
+            if (File.Exists("src/bin/mantis_restarting"))
+            {
+                File.Delete("src/bin/mantis_restarting");
+                if (!Console.IsOutputRedirected)
+                {
+                    Console.Clear();
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // No real console to clear. Nothing to do.
+        }
         Logs.Init($"=== Mantis 2.0.2 Starting at {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss} ===");
         Utilities.LoadTimer timer = new();
         AssemblyLoadContext.Default.Unloading += (_) => Shutdown();
@@ -641,19 +658,15 @@ public class Program
         Logs.Info("Process should end now.");
         if (code == 42)
         {
-            // Mantis: on a restart (including Update and Restart), wipe the command window so the new start begins on a clean screen.
-            // Everything is still in the Logs tab of the new start, and errors from before a crash are in the log file if saving logs is on.
+            // Mantis: leave a note for the next start, which wipes the command window so it begins on a clean screen.
+            // (Clearing here at shutdown wasn't reliable: the process can end before it gets this far.)
             try
             {
-                if (!Console.IsOutputRedirected)
-                {
-                    Console.Clear();
-                    Console.WriteLine("Restarting Mantis...");
-                }
+                File.WriteAllText("src/bin/mantis_restarting", "1");
             }
             catch (Exception)
             {
-                // No real console to clear (for example when run as a service). Nothing to do.
+                // Can't leave the note, so the window just won't be cleared this time.
             }
         }
     }

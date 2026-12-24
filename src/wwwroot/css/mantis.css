@@ -745,3 +745,13 @@
     font-size: 0.8rem;
     white-space: nowrap;
 }
+
+/* The placeholder card shown before the first preview (a blurred model icon) can be narrow, which crams the stage tag and percentage.
+   Give it a steady, picture-like width from the start so nothing jumps or squishes. */
+#current_image_batch .image-block-placeholder {
+    min-width: 17.8rem;
+}
+#current_image_batch .image-block-placeholder img {
+    width: 100%;
+    object-fit: cover;
+}

@@ -752,20 +752,20 @@ public static class AdminAPI
         }
         else
         {
-            if (pullResult.Contains("error: ") && pullResult.Contains("files would be overwritten by merge:"))
+            if (pullResult.Contains("would be overwritten by merge"))
             {
-                didFail($"Update for folder '{folder}' failed: git pull failed because you have local changes to source files.\nPlease remove them, or enable Aggressive Updates.");
+                didFail($"Update for folder '{folder}' failed: git pull stopped because a file you changed on this PC is also changed in the update.\nCheck the server log to see which file, then sort it out in a command window (git status).");
                 return;
             }
             else if (pullResult.Contains("You are not currently on a branch"))
             {
-                didFail($"Update for folder '{folder}' failed: git pull failed with a 'not currently on a branch' message.\nPlease swap to the master branch, or enable Aggressive Updates.");
+                didFail($"Update for folder '{folder}' failed: this copy is not on the master branch.\nIn a command window in the Mantis folder, run: git checkout master");
                 return;
             }
             else if (pullResult.EndsWith("Aborting"))
             {
                 Logs.Warning($"Git refused to pull updates for folder '{folder}' and aborted, with message: {pullResult}");
-                didFail($"Update for folder '{folder}' failed: git aborted for an unknown reason. Check server logs for details.\nPlease swap to the master branch, or enable Aggressive Updates.");
+                didFail($"Update for folder '{folder}' failed: git aborted for an unknown reason. Check the server log (Warning) for git's exact message.");
                 return;
             }
         }

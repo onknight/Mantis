@@ -833,6 +833,7 @@
         "Working": "काम चल रहा है",
         "Saves a copy of this picture wherever you pick": "इस चित्र की कॉपी जहाँ चाहें वहाँ सहेजें",
         "Pick where to save it in the window that opens...": "खुलने वाली विंडो में सहेजने की जगह चुनें...",
-        "Saved a copy to": "कॉपी यहाँ सहेजी गई:"
+        "Saved a copy to": "कॉपी यहाँ सहेजी गई:",
+        "Saved to Finished. Would you like to download a copy now?": "पूर्ण में सहेजा गया। क्या अभी एक कॉपी डाउनलोड करनी है?"
     }
 }

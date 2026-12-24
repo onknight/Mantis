@@ -833,6 +833,7 @@
         "Working": "処理中",
         "Saves a copy of this picture wherever you pick": "この画像のコピーを好きな場所に保存",
         "Pick where to save it in the window that opens...": "開いたウィンドウで保存先を選んでください...",
-        "Saved a copy to": "コピーの保存先:"
+        "Saved a copy to": "コピーの保存先:",
+        "Saved to Finished. Would you like to download a copy now?": "「完成」に保存しました。今すぐコピーをダウンロードしますか？"
     }
 }

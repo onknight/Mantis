@@ -833,6 +833,7 @@
         "Working": "A trabalhar",
         "Saves a copy of this picture wherever you pick": "Guarda uma cópia desta imagem onde quiser",
         "Pick where to save it in the window that opens...": "Escolha onde guardar na janela que se abre...",
-        "Saved a copy to": "Cópia guardada em"
+        "Saved a copy to": "Cópia guardada em",
+        "Saved to Finished. Would you like to download a copy now?": "Guardado em Concluídos. Quer transferir uma cópia agora?"
     }
 }

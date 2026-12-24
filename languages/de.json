@@ -833,6 +833,7 @@
         "Working": "Arbeitet",
         "Saves a copy of this picture wherever you pick": "Speichert eine Kopie dieses Bildes, wo du willst",
         "Pick where to save it in the window that opens...": "Wähle im Fenster, das sich öffnet, den Speicherort...",
-        "Saved a copy to": "Kopie gespeichert unter"
+        "Saved a copy to": "Kopie gespeichert unter",
+        "Saved to Finished. Would you like to download a copy now?": "Unter Fertig gespeichert. Möchtest du jetzt eine Kopie herunterladen?"
     }
 }

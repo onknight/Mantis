@@ -791,6 +791,11 @@ function mantisSaveToFinished() {
             doNoticePopover(`Saved to Finished as "${fileName}"`, 'notice-pop-green', rect.left, rect.bottom + 10);
         }
         mantisRefreshFinished();
+        // Offer to save a copy somewhere else now. If not, the Download button on the picture does it any time later.
+        let saved = res && res.images && res.images[0] ? res.images[0].image : null;
+        if (saved && confirm(mantisT('Saved to Finished. Would you like to download a copy now?'))) {
+            mantisDownloadCopy(saved);
+        }
     }, 0, (e) => {
         done();
         showError(`Could not save to Finished: ${e}`);

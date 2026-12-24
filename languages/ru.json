@@ -833,6 +833,7 @@
         "Working": "Работа",
         "Saves a copy of this picture wherever you pick": "Сохраняет копию картинки туда, куда вы выберете",
         "Pick where to save it in the window that opens...": "Выберите, куда сохранить, в открывшемся окне...",
-        "Saved a copy to": "Копия сохранена в"
+        "Saved a copy to": "Копия сохранена в",
+        "Saved to Finished. Would you like to download a copy now?": "Сохранено в «Готовые». Скачать копию сейчас?"
     }
 }

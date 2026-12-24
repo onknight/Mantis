@@ -833,6 +833,7 @@
         "Working": "En cours",
         "Saves a copy of this picture wherever you pick": "Enregistre une copie de cette image où vous voulez",
         "Pick where to save it in the window that opens...": "Choisissez où l'enregistrer dans la fenêtre qui s'ouvre...",
-        "Saved a copy to": "Copie enregistrée dans"
+        "Saved a copy to": "Copie enregistrée dans",
+        "Saved to Finished. Would you like to download a copy now?": "Enregistré dans Terminés. Voulez-vous télécharger une copie maintenant ?"
     }
 }

@@ -833,6 +833,7 @@
         "Working": "Arbetar",
         "Saves a copy of this picture wherever you pick": "Sparar en kopia av bilden där du vill",
         "Pick where to save it in the window that opens...": "Välj var den ska sparas i fönstret som öppnas...",
-        "Saved a copy to": "Kopia sparad i"
+        "Saved a copy to": "Kopia sparad i",
+        "Saved to Finished. Would you like to download a copy now?": "Sparad i Färdiga. Vill du ladda ner en kopia nu?"
     }
 }

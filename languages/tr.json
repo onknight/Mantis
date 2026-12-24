@@ -833,6 +833,7 @@
         "Working": "Çalışıyor",
         "Saves a copy of this picture wherever you pick": "Bu resmin bir kopyasını istediğiniz yere kaydeder",
         "Pick where to save it in the window that opens...": "Açılan pencerede nereye kaydedileceğini seçin...",
-        "Saved a copy to": "Kopya şuraya kaydedildi:"
+        "Saved a copy to": "Kopya şuraya kaydedildi:",
+        "Saved to Finished. Would you like to download a copy now?": "Bitenler'e kaydedildi. Şimdi bir kopya indirmek ister misiniz?"
     }
 }

@@ -833,6 +833,7 @@
         "Working": "Đang xử lý",
         "Saves a copy of this picture wherever you pick": "Lưu một bản sao của ảnh này vào nơi bạn chọn",
         "Pick where to save it in the window that opens...": "Chọn nơi lưu trong cửa sổ hiện ra...",
-        "Saved a copy to": "Đã lưu bản sao tại"
+        "Saved a copy to": "Đã lưu bản sao tại",
+        "Saved to Finished. Would you like to download a copy now?": "Đã lưu vào Hoàn thành. Bạn có muốn tải một bản sao ngay không?"
     }
 }

@@ -833,6 +833,7 @@
         "Working": "Bezig",
         "Saves a copy of this picture wherever you pick": "Slaat een kopie van deze afbeelding op waar jij wilt",
         "Pick where to save it in the window that opens...": "Kies in het venster dat opent waar je hem opslaat...",
-        "Saved a copy to": "Kopie opgeslagen in"
+        "Saved a copy to": "Kopie opgeslagen in",
+        "Saved to Finished. Would you like to download a copy now?": "Opgeslagen in Klaar. Wil je nu een kopie downloaden?"
     }
 }

@@ -833,6 +833,7 @@
         "Working": "جارٍ العمل",
         "Saves a copy of this picture wherever you pick": "يحفظ نسخة من هذه الصورة في أي مكان تختاره",
         "Pick where to save it in the window that opens...": "اختر مكان الحفظ في النافذة التي تفتح...",
-        "Saved a copy to": "تم حفظ نسخة في"
+        "Saved a copy to": "تم حفظ نسخة في",
+        "Saved to Finished. Would you like to download a copy now?": "تم الحفظ في المكتملة. هل تريد تنزيل نسخة الآن؟"
     }
 }

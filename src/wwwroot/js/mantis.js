@@ -1625,6 +1625,14 @@ function mantisUpdateProgressPercents() {
         if (label.innerText != text) {
             label.innerText = text;
         }
+        // The number is the whole-picture progress, so it takes that bar's colour (whatever the theme makes it).
+        let barColor = getComputedStyle(overall).backgroundColor;
+        if (barColor && barColor != 'rgba(0, 0, 0, 0)' && label.dataset.color != barColor) {
+            label.dataset.color = barColor;
+            label.style.color = barColor;
+            label.style.borderColor = barColor;
+            label.style.textShadow = `0 0 6px ${barColor}`;
+        }
     }
 }
 setInterval(mantisUpdateProgressPercents, 250);

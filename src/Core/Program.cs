@@ -203,28 +203,19 @@ public class Program
         Extensions.PrepExtensions().Wait();
         if (ServerSettings.Maintenance.CheckForUpdates)
         {
+            // Mantis checks its own GitHub repo (the one it was installed from) for new changes, not SwarmUI's.
             waitFor.Add(Utilities.RunCheckedTask(async () =>
             {
-                await Utilities.RunGitProcess("fetch");
-                string refs = await Utilities.RunGitProcess("tag --sort=-creatordate");
-                string[] tags = [.. refs.Split('\n').Where(t => !string.IsNullOrWhiteSpace(t) && t.Contains('-') && Version.TryParse(t.Before('-'), out _)).Select(t => t.Trim()).OrderByDescending(t => Version.Parse(t.Before('-')))];
-                Version local = Version.Parse(Utilities.Version);
-                string[] newer = [.. tags.Where(t => Version.Parse(t.Before('-')) > local)];
-                if (newer.Any())
+                JObject updates = await AdminAPI.GetUpdatesDataFor(Environment.CurrentDirectory, true);
+                int count = updates is null ? 0 : updates.Value<int>("count");
+                if (count <= 0)
                 {
-                    string url = $"{Utilities.RepoRoot}/releases/tag/{newer[0]}";
-                    Logs.Warning($"A new version of SwarmUI is available: {newer[0]}! You are running version {Utilities.Version}, this is {newer.Length} release(s) behind. See release notes at {url}");
-                    VersionUpdateMessageShort = $"Update available: {newer[0]} (you are running {Utilities.Version}, this is {newer.Length} release(s) behind):\nSee release notes at <a target=\"_blank\" href=\"{url}\">{url}</a>";
-                    VersionUpdateMessage = $"{VersionUpdateMessageShort}\nThere is a button available to automatically apply the update on the <a href=\"#Settings-Server\" onclick=\"getRequiredElementById('servertabbutton').click();getRequiredElementById('serverinfotabbutton').click();\">Server Info Tab</a>.";
+                    Logs.Init("Mantis is up to date.");
+                    return;
                 }
-                else if (tags.IsEmpty())
-                {
-                    Logs.Error($"Mantis could not check for SwarmUI updates (that is fine, Mantis does not update itself from SwarmUI).");
-                }
-                else
-                {
-                    Logs.Init($"Mantis is built on SwarmUI {Utilities.Version}; the newest SwarmUI release is {tags[0]}.");
-                }
+                Logs.Warning($"A Mantis update is available: {count} new change(s) on GitHub. Use 'Update and Restart Server' on the Server Info tab to get it.");
+                VersionUpdateMessageShort = $"Mantis update available: {count} new change(s) on GitHub.";
+                VersionUpdateMessage = $"{VersionUpdateMessageShort}\nClick 'Check For Updates' then 'Update and Restart Server' on the <a href=\"#Settings-Server\" onclick=\"getRequiredElementById('servertabbutton').click();getRequiredElementById('serverinfotabbutton').click();\">Server Info Tab</a> to download it and restart Mantis.";
             }, "check for updates"));
         }
         waitFor.Add(Utilities.RunCheckedTask(async () =>

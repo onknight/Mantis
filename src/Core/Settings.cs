@@ -46,6 +46,9 @@ public class Settings : AutoConfiguration
     [ManualSettingsOptions(Impl = null, Vals = ["none", "web", "firefox", "install", "app"])]
     public string LaunchMode = "install";
 
+    [ConfigComment("If checked, Mantis opens a new browser tab every time it restarts (Restart Server, or Update and Restart), not just on a fresh start.\nLeft unchecked, a restart just reconnects the tab you already have.")]
+    public bool OpenNewTabOnRestart = false;
+
     [ConfigComment("If set true, some additional debugging data will be attached where relevant, such as in image metadata.")]
     public bool AddDebugData = false;
 

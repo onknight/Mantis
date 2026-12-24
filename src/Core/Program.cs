@@ -378,7 +378,7 @@ public class Program
                 return;
             }
             Thread.Sleep(500);
-            if (MantisCameFromRestart && LaunchMode.Trim().ToLowerFast() != "install")
+            if (MantisCameFromRestart && !ServerSettings.OpenNewTabOnRestart && LaunchMode.Trim().ToLowerFast() != "install")
             {
                 // Mantis: the browser tab from before the restart is still open, so don't open another one. Just refresh that tab.
                 Logs.Init("Restarted, so not opening a new browser tab. Refresh the Mantis tab you already have.");

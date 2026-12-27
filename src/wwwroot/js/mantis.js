@@ -2619,7 +2619,7 @@ function mantisUpdateBaseFilter(target) {
     let choice = mantisBaseChoice(target.type);
     let header = browser.headerBar || document.getElementById(`${target.id}-header`);
     if (header) {
-        let select = header.querySelector('.mantis-base-filter');
+        let select = header.querySelector('.mantis-base-filter:not(.mantis-kind-filter)');
         if (!select) {
             select = document.createElement('select');
             select.className = 'mantis-base-filter';
@@ -2689,3 +2689,116 @@ function mantisWatchBaseFilters() {
     }
 }
 setInterval(mantisWatchBaseFilters, 1500);
+
+// ---------------- Show all models, only picture models, or only video models, in the Models and LoRAs lists ----------------
+
+/** For each list, the compatibility class ID of each model by name. */
+let mantisCompatByName = {};
+
+/** Returns 'video' or 'picture' for a model, or null when its kind isn't known. Unknown models are never hidden. */
+function mantisModelKind(compatId) {
+    let compat = compatId && typeof modelsHelpers != 'undefined' ? modelsHelpers.compatClasses[compatId] : null;
+    if (!compat || compat.isAudioModel) {
+        return null;
+    }
+    // The Cosmos Predict2 "t2i" classes are marked as video, but they make pictures.
+    if (compat.id.includes('-t2i-')) {
+        return 'picture';
+    }
+    return compat.isText2Video || compat.isImage2Video ? 'video' : 'picture';
+}
+
+/** The kind chosen for a list: 'picture', 'video', or '' for all. */
+function mantisKindChoice(type) {
+    try {
+        return localStorage.getItem(`mantis_kind_filter_${type}`) || '';
+    }
+    catch (e) {
+        return '';
+    }
+}
+
+/** Hooks into one list so each model's compatibility class is noted when its card is made, then redraws once. */
+function mantisHookKindFilter(target) {
+    let wrapper = target.wrapper();
+    if (!wrapper || !wrapper.modelDescribeCallbacks || wrapper.mantisKindHooked) {
+        return;
+    }
+    wrapper.mantisKindHooked = true;
+    mantisCompatByName[target.type] = {};
+    wrapper.modelDescribeCallbacks.push((result, model) => {
+        if (model && model.data) {
+            mantisCompatByName[target.type][model.name] = model.data.compat_class;
+        }
+    });
+    if (wrapper.browser && wrapper.browser.rerender) {
+        wrapper.browser.rerender();
+    }
+}
+
+/** Keeps the All / Pictures / Video dropdown and the hidden cards in step for one list. */
+function mantisUpdateKindFilter(target) {
+    let wrapper = target.wrapper();
+    if (!wrapper || !wrapper.browser || !wrapper.browser.contentDiv) {
+        return;
+    }
+    let browser = wrapper.browser;
+    let choice = mantisKindChoice(target.type);
+    let header = browser.headerBar || document.getElementById(`${target.id}-header`);
+    if (header) {
+        let select = header.querySelector('.mantis-kind-filter');
+        if (!select) {
+            select = document.createElement('select');
+            select.className = 'mantis-base-filter mantis-kind-filter';
+            select.title = mantisT('Show everything, only models that make pictures, or only models that make video');
+            for (let [value, label] of [['', 'Pictures and video'], ['picture', 'Pictures only'], ['video', 'Video only']]) {
+                let option = document.createElement('option');
+                option.value = value;
+                option.innerText = mantisT(label);
+                select.appendChild(option);
+            }
+            select.addEventListener('change', () => {
+                try {
+                    localStorage.setItem(`mantis_kind_filter_${target.type}`, select.value);
+                }
+                catch (e) {
+                    // Just won't be remembered.
+                }
+                mantisWatchKindFilters();
+            });
+            let baseSelect = header.querySelector('.mantis-base-filter:not(.mantis-kind-filter)');
+            if (baseSelect) {
+                baseSelect.before(select);
+            }
+            else {
+                header.prepend(select);
+            }
+        }
+        if (select.value != choice) {
+            select.value = choice;
+        }
+        select.classList.toggle('mantis-base-filter-on', choice != '');
+    }
+    let compats = mantisCompatByName[target.type] || {};
+    for (let card of browser.contentDiv.children) {
+        if (!card.dataset || !card.dataset.name) {
+            continue;
+        }
+        let kind = mantisModelKind(compats[card.dataset.name]);
+        card.classList.toggle('mantis-kind-hidden', choice != '' && kind != null && kind != choice);
+    }
+}
+
+/** Runs every so often, since the lists rebuild themselves. Never lets an error reach the rest of the page. */
+function mantisWatchKindFilters() {
+    for (let target of mantisBaseTargets) {
+        try {
+            mantisHookKindFilter(target);
+            mantisUpdateKindFilter(target);
+        }
+        catch (e) {
+            console.log('Mantis kind filter: ' + e);
+        }
+    }
+}
+setInterval(mantisWatchKindFilters, 1500);

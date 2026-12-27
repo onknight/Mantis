@@ -728,7 +728,8 @@
 .mantis-base-filter-on {
     outline: 2px solid var(--emphasis);
 }
-.mantis-base-hidden {
+.mantis-base-hidden,
+.mantis-kind-hidden {
     display: none !important;
 }
 

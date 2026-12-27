@@ -86,6 +86,7 @@ The bar above the lists shows the current **Model** and **Current LoRAs** (with 
 - **☆ on each card:** click it to make that model or LoRA a favourite. It turns gold.
 - **★ Favourites:** shows just your starred ones. Click it again to see everything. The Favourites view and the full list each remember their own card size.
 - **⇚ arrow:** slides the folder tree (Root and its folders) away so the cards use the full width. **⇛** brings it back. Each list remembers its own choice.
+- **Pictures and video / Pictures only / Video only:** shows only models that make that kind of thing. Models Mantis doesn't recognise always stay in view.
 - **Cards / Small Cards / Thumbnails:** changes how the cards look.
 - **↻** refreshes the list, **⇑** goes up a folder, **Depth** sets how many folder levels to show, and **Filter...** searches by name.
 - **Sort** and **Reverse** change the order.
